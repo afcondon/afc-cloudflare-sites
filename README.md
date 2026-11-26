@@ -22,6 +22,7 @@ Renamed from `hylograph-sites` on 2026-04-24 to reflect its actual role (it hold
 | `triggerfish-odonus/` | odonus.trigger-fish.app | `trigger-fish-odonus` | ✗ (`quartermaster publish`) ⁵ | — |
 | `triggerfish-elsewhere/` | balistes., selene., limulus., conspicillum., quadrat., www.trigger-fish.app | `trigger-fish-elsewhere` | ✗ (`quartermaster publish`) ⁵ | — |
 | _(external — `music/harmonia/site/`)_ | harmonia.andrewcondon.com (+ harmonia-c8x.pages.dev) | `harmonia` | ✗ (manual wrangler; source in `purescript-harmonia`, not a subdir here) | — |
+| _(external — `flow-engines/site/`)_ | flow-engines.hylograph.net (+ hylograph-flow-engines.pages.dev) | `hylograph-flow-engines` | ✗ (`quartermaster publish`; source in the private `flow-engines` repository, built to `site/dist` by `node build.mjs`; `noindex`) | — |
 | _(external — `code-typography/rebus/demo/`)_ | rebus.hylograph.net ⁴ | `hylograph-rebus` | ✗ (`quartermaster publish`; source in `purescript-rebus`, not a subdir here) | — |
 
 ¹ signal-box is the Polyglot flagship demo ("Make Illegal States Unrepresentable", static, five pages). Its CF project name and git-connected status are assumed/unconfirmed — verify before relying on them.
