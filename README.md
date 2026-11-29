@@ -28,7 +28,7 @@ Renamed from `hylograph-sites` on 2026-04-24 to reflect its actual role (it hold
 
 ¹ signal-box is the Polyglot flagship demo ("Make Illegal States Unrepresentable", static, five pages). Its CF project name and git-connected status are assumed/unconfirmed — verify before relying on them.
 
-³ zoo is **The Morphism Zoo** (source: `purescript-hylograph-showcases/psd3-prim-zoo-mosh`, tracker #81) — a guide to recursion schemes in two registers: a children's-book treatment with a page per creature, and an "Anatomical Museum" that typesets the same eight schemes as a Tufte paper. Entirely static, no backend. **The artifact is staged and verified rendering locally, but the CF Pages project does not exist yet** — `hylograph-zoo` is the intended name, following the `hylograph-*` convention, and the custom domain still needs attaching. Rebuild with `spago bundle` in the source repo, then copy `public/{index.html,style.css,bundle.js}` here.
+³ zoo is **The Morphism Zoo** (source: `purescript-hylograph-showcases/morphism-zoo`, tracker #81) — a guide to recursion schemes in two registers: a children's-book treatment with a page per creature, and an "Anatomical Museum" that typesets the same eight schemes as a Tufte paper. Entirely static, no backend. **The artifact is staged and verified rendering locally, but the CF Pages project does not exist yet** — `hylograph-zoo` is the intended name, following the `hylograph-*` convention, and the custom domain still needs attaching. Rebuild with `spago bundle` in the source repo, then copy `public/{index.html,style.css,bundle.js}` here.
 
 ⁴ rebus is the demo page for **Rebus** (`code-typography/rebus`, GitHub
 [`afcondon/purescript-rebus`](https://github.com/afcondon/purescript-rebus)), the
