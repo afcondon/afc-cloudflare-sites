@@ -16,7 +16,7 @@ Renamed from `hylograph-sites` on 2026-04-24 to reflect its actual role (it hold
 | `signal-box/` | signal-box.hylograph.net | `signal-box` ¹ | TBD ¹ | #234 |
 | `widgets/` | widgets.hylograph.net ² | `hylograph-widgets` | ✗ (manual wrangler) | #244 |
 | `liquid-purescript/` | liquid-purescript.hylograph.net | `liquid-purescript` | ✗ (`quartermaster publish`) | #247 |
-| `zoo/` | zoo.hylograph.net ³ | `hylograph-zoo` ³ | ✗ (not yet created) | #266 |
+| `zoo/` | zoo.hylograph.net ³ | `hylograph-zoo` | ✗ (manual wrangler) | #266 |
 | `triggerfish/` | trigger-fish.app | `trigger-fish-app` | ✗ (`quartermaster publish`) ⁵ | — |
 | `triggerfish-vetula/` | vetula.trigger-fish.app | `trigger-fish-vetula` | ✗ (`quartermaster publish`) ⁵ | — |
 | `triggerfish-odonus/` | odonus.trigger-fish.app | `trigger-fish-odonus` | ✗ (`quartermaster publish`) ⁵ | — |
@@ -28,7 +28,7 @@ Renamed from `hylograph-sites` on 2026-04-24 to reflect its actual role (it hold
 
 ¹ signal-box is the Polyglot flagship demo ("Make Illegal States Unrepresentable", static, five pages). Its CF project name and git-connected status are assumed/unconfirmed — verify before relying on them.
 
-³ zoo is **The Morphism Zoo** (source: `purescript-hylograph-showcases/morphism-zoo`, tracker #81) — a guide to recursion schemes in two registers: a children's-book treatment with a page per creature, and an "Anatomical Museum" that typesets the same eight schemes as a Tufte paper. Entirely static, no backend. **The artifact is staged and verified rendering locally, but the CF Pages project does not exist yet** — `hylograph-zoo` is the intended name, following the `hylograph-*` convention, and the custom domain still needs attaching. Rebuild with `spago bundle` in the source repo, then copy `public/{index.html,style.css,bundle.js}` here.
+³ zoo is **The Morphism Zoo** (source: `purescript-hylograph-showcases/morphism-zoo`, tracker #81): the recursion schemes of `matryoshka`, each with a Story (children's book, Tenniel plates), a Watch (step-by-step playback) and an Anatomy (Tufte/Sigil) view. It's entirely static. First published 2026-11-29. To rebuild, run `make bundle plates` in the source repo, then copy `public/{index.html,style.css,bundle.js}`, `public/vendor/*.css`, `public/plates/web/*.jpg` and `public/plates/CREDITS.md` here, keeping the same layout. Don't copy the 2400 px originals. Deploy with `npx wrangler pages deploy zoo --project-name hylograph-zoo --branch main`.
 
 ⁴ rebus is the demo page for **Rebus** (`code-typography/rebus`, GitHub
 [`afcondon/purescript-rebus`](https://github.com/afcondon/purescript-rebus)), the
