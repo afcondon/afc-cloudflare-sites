@@ -321,6 +321,20 @@ p code, li code, td code {
   font-size: 0.82rem;
 }
 
+/* a named soundness trap: an UNSAFE an unsound shortcut would bless */
+.trap {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 0.1em 0.45em;
+  border-radius: 2px;
+  vertical-align: 0.1em;
+}
+
 /* ── Roadmap phases ───────────────────────────────────────── */
 
 .phase {

@@ -30,14 +30,15 @@
     This is <code>test/golden.txt</code> — every function in the example
     corpus, run on every build. SAFE and UNSAFE cases in near-equal measure,
     on purpose: a verifier that says SAFE to everything must fail loudly here.
-    The four modules escalate — basics, composition, inductive data, arrays.
+    The six modules escalate: basics, composition, inductive data, arrays,
+    records, and a corpus of soundness traps for name capture.
   </p>
 
   <div class="stats">
-    <div class="stat"><span class="n green">22</span><span class="l">SAFE</span></div>
-    <div class="stat"><span class="n red">4</span><span class="l">UNSAFE — with counterexample</span></div>
-    <div class="stat"><span class="n">1</span><span class="l">UNSUPPORTED — deliberate mismatch</span></div>
-    <div class="stat"><span class="n">4</span><span class="l">Modules</span></div>
+    <div class="stat"><span class="n green">40</span><span class="l">SAFE</span></div>
+    <div class="stat"><span class="n red">21</span><span class="l">UNSAFE — with counterexample</span></div>
+    <div class="stat"><span class="n">7</span><span class="l">UNSUPPORTED — refused, never guessed</span></div>
+    <div class="stat"><span class="n">6</span><span class="l">Modules</span></div>
   </div>
 
   <!-- ── Demo ───────────────────────────────────────────────── -->
@@ -95,13 +96,76 @@
     </table>
   </section>
 
+  <!-- ── Records ──────────────────────────────────────────── -->
+  <section class="module-block">
+    <div class="module-head"><h3>Records</h3><span class="file">field refinements, update, patterns, data invariants · Records.purs / Records.lps</span></div>
+    <table class="verdicts">
+      <tr><td class="fn"><code>lowOf</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note"><code>target_temp - hysteresis &gt;= 20</code> from the refined fields of a <code>ValidZone</code>.</td></tr>
+      <tr><td class="fn"><code>lowTooStrong</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note">The same body claiming <code>&gt;= 21</code>. <span class="cx">at Records.purs:18:18 · counterexample: target 50, hysteresis 30</span></td></tr>
+      <tr><td class="fn"><code>mk</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">A record literal, matched by label.</td></tr>
+      <tr><td class="fn"><code>mkSwapped</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note"><span class="trap">trap</span> Literal fields written in the other order. Matching by position instead of by label would pass it. <span class="cx">at Records.purs:26:17 · counterexample: x = 3, y = 2</span></td></tr>
+      <tr><td class="fn"><code>swapAB</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note"><code>r { a = r.b, b = r.a }</code>: every new value is read from the old record.</td></tr>
+      <tr><td class="fn"><code>swapCaptured</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note"><span class="trap">trap</span> Alias capture in update. Applying the updates one at a time would let <code>b = r.a</code> read the new <code>a</code>. <span class="cx">at Records.purs:34:18</span></td></tr>
+      <tr><td class="fn"><code>bumpA</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">The field the update does not name is carried over.</td></tr>
+      <tr><td class="fn"><code>bumpClaimsB</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note"><span class="trap">trap</span> An update leaking into a field it does not name. <span class="cx">at Records.purs:40:17</span></td></tr>
+      <tr><td class="fn"><code>sumPat</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">A record pattern <code>{ a, b }</code> binds refined fields.</td></tr>
+      <tr><td class="fn"><code>sumPatBad</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note"><code>a</code> is unrefined, so the sum may be negative. <span class="cx">at Records.purs:48:22 · counterexample: a = -1, b = 0</span></td></tr>
+      <tr><td class="fn"><code>firstOf</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">The spec is a view: it names <code>a</code>; the PureScript type is an open row.</td></tr>
+      <tr><td class="fn"><code>callWide</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">A wider literal, <code>{ a: n, c: true }</code>, passed where the view names <code>a</code>.</td></tr>
+      <tr><td class="fn"><code>needsPos</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">Helper: requires <code>a &gt; 0</code>.</td></tr>
+      <tr><td class="fn"><code>callNeg</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note">Calls <code>needsPos</code> with <code>a: 0</code> through the wider literal. <span class="cx">at Records.purs:62:13</span></td></tr>
+      <tr><td class="fn"><code>reset</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">Helper: sets <code>b</code> to 0; its spec says nothing about <code>b</code>.</td></tr>
+      <tr><td class="fn"><code>keepsB</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note"><span class="trap">trap</span> A frame rule beyond the spec. Nothing about <code>b</code> may survive a call whose spec is silent about it. <span class="cx">at Records.purs:71:12</span></td></tr>
+      <tr><td class="fn"><code>decode</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">A decoder, sound, complete and faithful <em>by field name</em>: an accepted row carries every column it was given.</td></tr>
+      <tr><td class="fn"><code>decodeSwapped</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note"><span class="trap">trap</span> <code>id</code> and <code>hysteresis</code> swapped. Soundness and completeness both hold; only faithfulness by name fails it. <span class="cx">at Records.purs:86:5</span></td></tr>
+      <tr><td class="fn"><code>checkZone</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">A constructor field’s refinement is a data invariant, proved where <code>Checked</code> is built.</td></tr>
+      <tr><td class="fn"><code>checkZoneLax</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note"><span class="trap">trap</span> An invariant left unchecked at construction: hysteresis is never tested. <span class="cx">at Records.purs:101:55</span></td></tr>
+      <tr><td class="fn"><code>lowOfChecked</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">Matching <code>Checked</code> gives the invariant back as a fact.</td></tr>
+      <tr><td class="fn"><code>lowOfCheckedBad</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note">The same, claiming <code>&gt;= 21</code>. <span class="cx">at Records.purs:111:16</span></td></tr>
+      <tr><td class="fn"><code>clearWindow</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">An update inside a constructor argument that keeps the invariant.</td></tr>
+      <tr><td class="fn"><code>zeroHysteresis</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note">An update that breaks it: hysteresis 0. <span class="cx">at Records.purs:124:16</span></td></tr>
+      <tr><td class="fn"><code>viaRowSynonym</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note"><code>Record Fields</code>, with <code>type Fields = ( a :: Int, b :: Int )</code>, expands.</td></tr>
+      <tr><td class="fn"><code>forge</code></td><td class="vb"><span class="badge unknown">Unsupported</span></td><td class="note">No spec, and it builds <code>Checked</code>, whose fields carry an invariant. Reported <strong>not verified</strong> rather than left silently unchecked.</td></tr>
+      <tr><td class="fn"><code>viaOpenSynonym</code></td><td class="vb"><span class="badge unknown">Unsupported</span></td><td class="note">A synonym with arguments cannot be resolved to a record, so the view cannot be checked against it: refused.</td></tr>
+      <tr><td class="fn"><code>viaNewtype</code></td><td class="vb"><span class="badge unknown">Unsupported</span></td><td class="note">A newtype is not a record.</td></tr>
+      <tr><td class="fn"><code>missingField</code></td><td class="vb"><span class="badge unknown">Unsupported</span></td><td class="note">The spec names a field the PureScript type does not have. Caught by the <code>docs.json</code> cross-check.</td></tr>
+      <tr><td class="fn"><code>readsOutside</code></td><td class="vb"><span class="badge unknown">Unsupported</span></td><td class="note">The code reads a field outside the spec’s view. Refused, not guessed at.</td></tr>
+      <tr><td class="fn"><code>withName</code></td><td class="vb"><span class="badge unknown">Unsupported</span></td><td class="note">A <code>String</code> field cannot be embedded in the logic.</td></tr>
+    </table>
+  </section>
+
+  <!-- ── Capture ────────────────────────────────────────────── -->
+  <section class="module-block">
+    <div class="module-head"><h3>Capture</h3><span class="file">name capture in spec instantiation · Capture.purs / Capture.lps</span></div>
+    <table class="verdicts">
+      <tr><td class="fn"><code>zero</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note"><span class="trap">trap</span> <code>zero _ = 0</code> against <code>{ n : Int } -&gt; { v : Int | v == n }</code>. The compiler names the wildcard <code>v</code>, which captured the result binder. <span class="cx">at Capture.purs:10:10 · counterexample: v = 1</span></td></tr>
+      <tr><td class="fn"><code>first</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note"><span class="trap">trap</span> The same capture, through a second argument. <span class="cx">at Capture.purs:13:13</span></td></tr>
+      <tr><td class="fn"><code>firstNamed</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note">Named parameters, never captured: the control case. <span class="cx">at Capture.purs:16:18</span></td></tr>
+      <tr><td class="fn"><code>geq</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">Helper: <code>{ x : Int } -&gt; { y : Int | y &gt;= x } -&gt; Int</code>.</td></tr>
+      <tr><td class="fn"><code>callCap</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note"><span class="trap">trap</span> Instantiating <code>geq</code>’s spec one binder at a time turns <code>y &gt;= x</code> into <code>y &gt;= y</code>. <span class="cx">at Capture.purs:23:13 · counterexample: y = 4</span></td></tr>
+      <tr><td class="fn"><code>inc</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">Helper: <code>{ r : Int | r == x + 1 }</code>.</td></tr>
+      <tr><td class="fn"><code>callRes</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note"><span class="trap">trap</span> The caller’s <code>r</code> captured by <code>inc</code>’s result binder: the fact becomes <code>n == n + 1</code>, from which anything follows. <span class="cx">at Capture.purs:30:13</span></td></tr>
+      <tr><td class="fn"><code>shadow</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">A shadowed name, handled correctly.</td></tr>
+      <tr><td class="fn"><code>fstOf</code></td><td class="vb"><span class="badge safe">Safe</span></td><td class="note">A measure over a two-field constructor.</td></tr>
+      <tr><td class="fn"><code>sndOf</code></td><td class="vb"><span class="badge unsafe">Unsafe</span></td><td class="note"><span class="trap">trap</span> The measure equation instantiated one parameter at a time makes <code>pfst</code> the second field. <span class="cx">at Capture.purs:43:17</span></td></tr>
+    </table>
+  </section>
+
   <div class="note-box">
     <p style="margin:0"><strong>Why the failures are the point.</strong> Each
     UNSAFE case is a working function that would compile and run — it's the
     <em>refinement</em> it fails, and the tool pins the failing span and hands
-    back an input that breaks it. <code>once</code>, the lone UNSUPPORTED, is a
-    spec that has drifted from its type; the tool refuses to solve rather than
-    guess. Nothing here is a silent pass.</p>
+    back an input that breaks it. Every UNSUPPORTED is a refusal: a spec that
+    has drifted from its type, a field outside the spec’s view, a value the
+    logic cannot hold, or a builder with no spec. The tool declines to solve
+    rather than guess.</p>
+    <p style="margin:12px 0 0">A row marked <span class="trap">trap</span> is an
+    UNSAFE that a specific tempting but unsound shortcut would turn SAFE. The
+    Records corpus and its traps were written before the implementation. The
+    Capture traps were written after a review found that shortcut in the
+    verifier itself, where it had been since Phase 1:
+    <code>zero _ = 0</code> was proved to return its argument. Each Capture
+    trap was SAFE before the fix and is UNSAFE after it.</p>
   </div>
 
   <footer>

@@ -73,10 +73,10 @@ bad :: Int -> Nat</code></pre>
 
   <!-- ── Stats ──────────────────────────────────────────────── -->
   <div class="stats">
-    <div class="stat"><span class="n green">22</span><span class="l">Functions proved SAFE</span></div>
-    <div class="stat"><span class="n red">4</span><span class="l">Refuted with a counterexample</span></div>
-    <div class="stat"><span class="n">4</span><span class="l">Example modules</span></div>
-    <div class="stat"><span class="n">QF_LIA</span><span class="l">Decidable logic — Z3 never guesses</span></div>
+    <div class="stat"><span class="n green">40</span><span class="l">Functions proved SAFE</span></div>
+    <div class="stat"><span class="n red">21</span><span class="l">Refuted with a counterexample</span></div>
+    <div class="stat"><span class="n">6</span><span class="l">Example modules</span></div>
+    <div class="stat"><span class="n">QF_UFLIA</span><span class="l">Quantifier-free, decidable — Z3 never guesses</span></div>
   </div>
 
   <!-- ── Why ────────────────────────────────────────────────── -->
@@ -124,13 +124,15 @@ bad :: Int -> Nat</code></pre>
     <h2><span class="idx">02</span>What it does <em>not</em> claim</h2>
     <p class="wide">
       Honesty is a feature. This verifies a <strong>fragment</strong>:
-      first-order <code>Int</code> / <code>Boolean</code> / measured-data code.
+      first-order <code>Int</code> / <code>Boolean</code> / record / measured-data
+      code. A record is seen through a view: a spec names the fields it
+      refines, by name.
     </p>
     <div class="note-box">
       <p style="margin:0"><strong>Everything outside the fragment reports
       <span class="badge unknown">Unsupported</span></strong>, never a silent
-      pass. Higher-order functions, type classes, and row-polymorphic records
-      are <a href="roadmap.html">roadmap</a>, not shipped. And an
+      pass. Higher-order functions, type classes, and row polymorphism beyond
+      reading a record through a view are <a href="roadmap.html">roadmap</a>, not shipped. And an
       <code>assume</code> spec is <em>trusted</em>, not checked — a stated axiom
       for imported or FFI functions, taken on faith and marked as such wherever
       it appears.</p>

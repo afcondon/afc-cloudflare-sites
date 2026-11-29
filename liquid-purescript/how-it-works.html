@@ -160,19 +160,22 @@ result       = sat,  model  n = 0     →  UNSAFE at Demo.purs:9:9</code></pre>
         <h3>Sound, sometimes imprecise</h3>
         <p>An application of an unknown function, or a <code>let</code> the logic
         can't embed, becomes a fresh unconstrained variable. The tool may reject
-        good code (imprecision), but it will never bless bad code inside the
-        trusted fragment. The logic stays in <strong>QF_LIA</strong> —
-        quantifier-free linear integer arithmetic — so Z3 is a decision
-        procedure, never a heuristic; “unknown” is not a possible answer.</p>
+        good code (imprecision), but it must never bless bad code inside the
+        trusted fragment. Once it did, through name capture (below); that is
+        now fixed and held by a corpus of traps. The logic stays
+        quantifier-free, linear integer arithmetic plus uninterpreted functions
+        for measures and record fields (<strong>QF_UFLIA</strong>), so Z3 is a
+        decision procedure, never a heuristic; “unknown” is not a possible
+        answer.</p>
       </div>
     </div>
   </section>
 
   <!-- ── Bugs worth telling ─────────────────────────────────── -->
   <section>
-    <h2><span class="idx">04</span>Two bugs worth telling</h2>
-    <p class="wide">The build turned up two failures that are really facts about
-      the boundary being crossed — worth keeping.</p>
+    <h2><span class="idx">04</span>Three bugs worth telling</h2>
+    <p class="wide">The build turned up three failures worth keeping. Two are facts
+      about the boundary being crossed; the third was a soundness bug.</p>
 
     <h3>The parser that ate a keyword</h3>
     <p class="wide">
@@ -194,6 +197,22 @@ result       = sat,  model  n = 0     →  UNSAFE at Demo.purs:9:9</code></pre>
       <code>length</code> is visible to the logic. The lesson generalises: the
       text boundary to the solver is a foreign namespace, and crossing it means
       respecting its reserved words.
+    </p>
+
+    <h3>The wildcard that proved too much</h3>
+    <p class="wide">
+      The compiler names an unnamed parameter <code>_</code> as <code>v</code>.
+      Spec binders were substituted one at a time, and the result binder kept
+      its spec name, so in <code>zero _ = 0</code> checked against
+      <code>{ n : Int } -&gt; { v : Int | v == n }</code> the parameter
+      captured the result binder, and the verifier proved that
+      <code>zero</code> returns its argument. The same capture happened at call
+      sites and in measure equations. It had been there since Phase 1, and the
+      corpus never tripped it, because no one had thought to write that case.
+      An adversarial review of the records work found it. Instantiation is now
+      simultaneous, the result binder is renamed to a name code cannot have,
+      and the <code>Capture</code> corpus holds five traps that were SAFE
+      before the fix and are UNSAFE after it.
     </p>
   </section>
 

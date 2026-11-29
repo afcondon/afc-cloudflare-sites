@@ -84,8 +84,40 @@
           <code>count</code> / <code>append</code> / <code>singleton</code> and
           refutes <code>badCount</code>; <code>Arrays</code> proves literal
           lengths, growth, and valid indexing, and refutes <code>badMid</code>.
-          Remaining: selector-style field access, flat records, polymorphic
-          element sorts.</p>
+          Remaining: polymorphic element sorts. (Field access and records,
+          also listed here in July, shipped in November: see below.)</p>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="ph-id"><span class="tag">Records</span><span class="st done">Shipped · 2026-11-28</span></div>
+      <div>
+        <h3>Field-refined records</h3>
+        <p class="wide">A record type is a base, and each field may carry a
+          refinement. <code>r.label</code> works in specs and in code. A spec’s
+          record type is a <strong>view</strong>: the PureScript type may have
+          more fields, or an open row, and a function that reads a field outside
+          the view is refused, not guessed at. Record literals are matched by
+          label; <strong>update</strong> reads every new value from the old
+          record and carries over the viewed fields it does not name; record
+          <strong>patterns</strong> bind refined fields. A constructor field’s
+          refinement is a <strong>data invariant</strong>: an obligation where
+          the constructor is applied, a fact where it is matched, and a function
+          with no spec that builds such a value is reported as not verified.
+          Each record is one opaque SMT sort and each field an uninterpreted
+          selector, so the logic is still quantifier-free. The
+          <code>docs.json</code> cross-check now reads records, expands type and
+          row synonyms across modules, and fails closed on a newtype.</p>
+        <p class="caption">Status 2026-11-28: the corpus was written before the
+          implementation: 12 SAFE, 11 UNSAFE, 6 UNSUPPORTED, six named traps, all
+          refuting. Earlier verdicts unchanged. The use that asked for it: the
+          decoder in <a href="https://langro-dehul-san.hylograph.net">the
+          Many-Notations exhibit</a>, now proved faithful <em>by field name</em>,
+          which catches a swap of two columns of the same type that positional
+          specs let through.</p>
+        <p class="caption">Found in review the same day, and fixed: spec
+          instantiation could capture names, unsoundly, since Phase 1. See
+          <a href="#validation">the validation section</a>.</p>
       </div>
     </div>
 
@@ -102,20 +134,21 @@
     <div class="phase">
       <div class="ph-id"><span class="tag">Phase 4</span><span class="st open">Open research</span></div>
       <div>
-        <h3>Type classes &amp; row-polymorphic records</h3>
-        <p class="wide">Bounded refinements, per-instance specs, and refinements
-          over row-polymorphic records. Genuinely open — the metatheory here
-          isn't settled. <strong>Not built yet</strong>, and described as
-          research, not a promise.</p>
+        <h3>Type classes &amp; row polymorphism beyond views</h3>
+        <p class="wide">Bounded refinements and per-instance specs; and, for
+          rows, everything past reading through a view: refinements that travel
+          through a function that extends or updates an open row. Genuinely open:
+          the metatheory here isn't settled. <strong>Not built yet</strong>, and
+          described as research, not a promise.</p>
       </div>
     </div>
   </section>
 
   <!-- ── Research validation ────────────────────────────────── -->
-  <section>
+  <section id="validation">
     <h2><span class="idx">02</span>Validating research without a peer reviewer</h2>
     <p class="wide">
-      The open work — row-polymorphic record refinements especially — is in
+      The open work — row polymorphism beyond views especially — is in
       scope to attempt, under one honest constraint: there is no expert on hand
       to referee the metatheory. So the acceptance test is not a proof. It is a
       <strong>human-checkable test corpus</strong>.
@@ -145,6 +178,30 @@
       This is differential-conformance thinking: an executable, inspectable
       artifact standing in for the review we don't have. The corpus outlives any
       one implementation attempt.</p>
+    </div>
+
+    <h3 style="margin-top:2rem">The plan, used once: records</h3>
+    <p class="wide">The records corpus was written first, every verdict a
+      reader’s judgement, with six traps: matching literal fields by position,
+      alias capture in update, an update leaking into fields it does not name,
+      a frame rule beyond the spec, a decoder with two columns swapped, and an
+      invariant left unchecked at construction. The implementation passed it
+      with every trap refuting.</p>
+    <p class="wide">Then a second agent reviewed the branch adversarially and
+      found something the corpus could not: a soundness bug in the verifier
+      itself, there since Phase 1. Spec binders were substituted one at a time,
+      so a parameter the compiler names <code>v</code> (from <code>_</code>)
+      captured a result binder also called <code>v</code>, and
+      <code>zero _ = 0</code> was proved to return its argument. Instantiation
+      is now simultaneous and the result binder is renamed to a name code
+      cannot have. The bug became a corpus of its own,
+      <a href="verdicts.html">Capture</a>: five traps, each SAFE before the fix
+      and UNSAFE after.</p>
+    <div class="note-box" style="border-left-color:var(--unsafe)">
+      <p style="margin:0"><strong>What that taught.</strong> A corpus catches
+      the shortcuts someone thought to name. Review is what finds the ones
+      nobody did, and each one it finds becomes a named trap, so the corpus
+      holds it from then on. Both are part of the contract now.</p>
     </div>
   </section>
 

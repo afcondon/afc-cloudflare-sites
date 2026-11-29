@@ -48,17 +48,20 @@
       <tr><td class="lhs">rtype</td><td class="rhs"><code>::= "{" VARID ":" base "|" pred "}"</code> &nbsp;— refined base<br>
         <code>&nbsp;| base</code> &nbsp;— unrefined (pred = true)<br>
         <code>&nbsp;| CONID</code> &nbsp;— alias reference</td></tr>
-      <tr><td class="lhs">base</td><td class="rhs"><code>::= "Int" | "Boolean" | CONID</code> &nbsp;(datatype) <code>| "Array"</code></td></tr>
+      <tr><td class="lhs">base</td><td class="rhs"><code>::= "Int" | "Boolean" | CONID</code> &nbsp;(datatype) <code>| "Array"</code><br>
+        <code>&nbsp;| "{" field { "," field } "}"</code> &nbsp;— record view</td></tr>
+      <tr><td class="lhs">field</td><td class="rhs"><code>::= VARID "::" rtype</code> &nbsp;— a field, refined or not</td></tr>
       <tr><td class="lhs">pred</td><td class="rhs"><code>::= pred ("&&" | "||") pred | "not" pred | "(" pred ")"</code><br>
         <code>&nbsp;| term ("==" | "/=" | "<" | "<=" | ">" | ">=") term</code><br>
         <code>&nbsp;| "true" | "false"</code></td></tr>
       <tr><td class="lhs">term</td><td class="rhs"><code>::= term ("+" | "-") term | term "*" term</code> &nbsp;(literal·var only)<br>
-        <code>&nbsp;| INT | VARID | measure-app | "(" term ")"</code></td></tr>
+        <code>&nbsp;| INT | VARID | VARID "." VARID</code> &nbsp;(field)<code> | measure-app | "(" term ")"</code></td></tr>
     </table>
     <p class="caption" style="margin-top:0.9rem">
       The slice logic is <strong>QF_LIA + Bool</strong>; multiplication of two
       variables is rejected when the spec is parsed. Measures widen it to
-      <strong>QF_UFLIA</strong> — the “UF” is the uninterpreted measure function.
+      <strong>QF_UFLIA</strong> — the “UF” is the uninterpreted measure function,
+      and each record field is one more uninterpreted function, a selector.
     </p>
   </section>
 
@@ -163,6 +166,52 @@ mid :: { xs : Array | length xs > 0 }
       refutes with the empty array. See them both on the
       <a href="verdicts.html">verdicts</a> page.
     </p>
+  </section>
+
+  <!-- ── Records ────────────────────────────────────────────── -->
+  <section>
+    <h2><span class="idx">06</span>Records — refined by field name</h2>
+    <p class="wide">A record type in a spec is a <strong>view</strong>: it names
+      the fields the spec cares about, each with its own refinement, and the
+      PureScript type may have more fields or an open row. Fields are read with
+      <code>r.label</code> in specs as in code, so a spec says which column is
+      which by name, never by position.</p>
+    <pre><code>type ValidZone = { id :: Int
+                 , target_temp :: { v : Int | 50 &lt;= v &amp;&amp; v &lt;= 300 }
+                 , hysteresis  :: { v : Int | 1 &lt;= v &amp;&amp; v &lt;= 30 }
+                 , window_open :: Boolean }
+
+lowOf :: ValidZone -&gt; { v : Int | v &gt;= 20 }
+
+swapAB :: { r : { a :: Int, b :: Int } }
+       -&gt; { v : { a :: Int, b :: Int } | v.a == r.b &amp;&amp; v.b == r.a }</code></pre>
+    <p class="caption" style="margin-top:0.7rem">
+      <code>lowOf z = z.target_temp - z.hysteresis</code> proves from the two
+      refined fields. <code>swapAB r = r { a = r.b, b = r.a }</code> proves
+      because an update reads every new value from the old record; doing the
+      updates one at a time would be alias capture, and a named trap in the
+      corpus refutes exactly that.
+    </p>
+    <div class="two-col" style="margin-top:1.4rem">
+      <div>
+        <h3>Data invariants</h3>
+        <p>A refinement on a constructor’s field is an invariant of the
+          datatype. It is an obligation wherever the constructor is applied and
+          a fact wherever it is matched. Declare
+          <code>data Checked = Unchecked | Checked ValidZone</code>, and every
+          function that builds a <code>Checked</code> must prove the fields are
+          in range; a builder with no spec is reported as not verified.</p>
+      </div>
+      <div>
+        <h3>What a view does not give</h3>
+        <p>Reading a field outside the view is refused, not guessed at. No frame
+          rule beyond what a callee’s spec states: if its spec is silent about a
+          field, nothing about that field survives the call. A
+          <code>String</code> field cannot be held by the logic, and a newtype
+          is not a record. Each of these is a row on the
+          <a href="verdicts.html">verdicts</a> page.</p>
+      </div>
+    </div>
   </section>
 
   <footer>
