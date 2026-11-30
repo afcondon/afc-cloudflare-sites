@@ -325,10 +325,10 @@
   };
   var applySecond = function(dictApply) {
     var apply1 = apply(dictApply);
-    var map32 = map(dictApply.Functor0());
+    var map33 = map(dictApply.Functor0());
     return function(a2) {
       return function(b2) {
-        return apply1(map32($$const(identity2))(a2))(b2);
+        return apply1(map33($$const(identity2))(a2))(b2);
       };
     };
   };
@@ -338,7 +338,7 @@
     return dict.pure;
   };
   var unless = function(dictApplicative) {
-    var pure18 = pure(dictApplicative);
+    var pure19 = pure(dictApplicative);
     return function(v) {
       return function(v1) {
         if (!v) {
@@ -346,7 +346,7 @@
         }
         ;
         if (v) {
-          return pure18(unit);
+          return pure19(unit);
         }
         ;
         throw new Error("Failed pattern match at Control.Applicative (line 68, column 1 - line 68, column 65): " + [v.constructor.name, v1.constructor.name]);
@@ -354,7 +354,7 @@
     };
   };
   var when = function(dictApplicative) {
-    var pure18 = pure(dictApplicative);
+    var pure19 = pure(dictApplicative);
     return function(v) {
       return function(v1) {
         if (v) {
@@ -362,7 +362,7 @@
         }
         ;
         if (!v) {
-          return pure18(unit);
+          return pure19(unit);
         }
         ;
         throw new Error("Failed pattern match at Control.Applicative (line 63, column 1 - line 63, column 63): " + [v.constructor.name, v1.constructor.name]);
@@ -371,10 +371,10 @@
   };
   var liftA1 = function(dictApplicative) {
     var apply5 = apply(dictApplicative.Apply0());
-    var pure18 = pure(dictApplicative);
+    var pure19 = pure(dictApplicative);
     return function(f) {
       return function(a2) {
-        return apply5(pure18(f))(a2);
+        return apply5(pure19(f))(a2);
       };
     };
   };
@@ -451,24 +451,24 @@
 
   // output/Control.Monad/index.js
   var unlessM = function(dictMonad) {
-    var bind11 = bind(dictMonad.Bind1());
+    var bind17 = bind(dictMonad.Bind1());
     var unless2 = unless(dictMonad.Applicative0());
     return function(mb) {
       return function(m) {
-        return bind11(mb)(function(b2) {
+        return bind17(mb)(function(b2) {
           return unless2(b2)(m);
         });
       };
     };
   };
   var ap = function(dictMonad) {
-    var bind11 = bind(dictMonad.Bind1());
-    var pure18 = pure(dictMonad.Applicative0());
+    var bind17 = bind(dictMonad.Bind1());
+    var pure19 = pure(dictMonad.Applicative0());
     return function(f) {
       return function(a2) {
-        return bind11(f)(function(f$prime) {
-          return bind11(a2)(function(a$prime) {
-            return pure18(f$prime(a$prime));
+        return bind17(f)(function(f$prime) {
+          return bind17(a2)(function(a$prime) {
+            return pure19(f$prime(a$prime));
           });
         });
       };
@@ -578,10 +578,10 @@
             eqRecord: function(v) {
               return function(ra) {
                 return function(rb) {
-                  var tail = eqRecord1($$Proxy.value)(ra)(rb);
+                  var tail2 = eqRecord1($$Proxy.value)(ra)(rb);
                   var key2 = reflectSymbol2($$Proxy.value);
                   var get3 = unsafeGet(key2);
-                  return eq33(get3(ra))(get3(rb)) && tail;
+                  return eq33(get3(ra))(get3(rb)) && tail2;
                 };
               };
             }
@@ -1583,13 +1583,13 @@
   };
   var traverse_ = function(dictApplicative) {
     var applySecond2 = applySecond(dictApplicative.Apply0());
-    var pure18 = pure(dictApplicative);
+    var pure19 = pure(dictApplicative);
     return function(dictFoldable) {
       var foldr22 = foldr(dictFoldable);
       return function(f) {
         return foldr22(function($454) {
           return applySecond2(f($454));
-        })(pure18(unit));
+        })(pure19(unit));
       };
     };
   };
@@ -1691,12 +1691,12 @@
   var foldMapDefaultR = function(dictFoldable) {
     var foldr22 = foldr(dictFoldable);
     return function(dictMonoid) {
-      var append17 = append(dictMonoid.Semigroup0());
+      var append18 = append(dictMonoid.Semigroup0());
       var mempty2 = mempty(dictMonoid);
       return function(f) {
         return foldr22(function(x) {
           return function(acc) {
-            return append17(f(x))(acc);
+            return append18(f(x))(acc);
           };
         })(mempty2);
       };
@@ -1798,23 +1798,23 @@
       };
     }
     return function(apply5) {
-      return function(map32) {
-        return function(pure18) {
+      return function(map33) {
+        return function(pure19) {
           return function(f) {
             return function(array) {
               function go2(bot, top3) {
                 switch (top3 - bot) {
                   case 0:
-                    return pure18([]);
+                    return pure19([]);
                   case 1:
-                    return map32(array1)(f(array[bot]));
+                    return map33(array1)(f(array[bot]));
                   case 2:
-                    return apply5(map32(array2)(f(array[bot])))(f(array[bot + 1]));
+                    return apply5(map33(array2)(f(array[bot])))(f(array[bot + 1]));
                   case 3:
-                    return apply5(apply5(map32(array3)(f(array[bot])))(f(array[bot + 1])))(f(array[bot + 2]));
+                    return apply5(apply5(map33(array3)(f(array[bot])))(f(array[bot + 1])))(f(array[bot + 2]));
                   default:
                     var pivot = bot + Math.floor((top3 - bot) / 4) * 2;
-                    return apply5(map32(concat2)(go2(bot, pivot)))(go2(pivot, top3));
+                    return apply5(map33(concat2)(go2(bot, pivot)))(go2(pivot, top3));
                 }
               }
               return go2(0, array.length);
@@ -2079,12 +2079,12 @@
   };
   var foldl2 = /* @__PURE__ */ foldl(foldableArray);
   var foldM = function(dictMonad) {
-    var pure18 = pure(dictMonad.Applicative0());
+    var pure19 = pure(dictMonad.Applicative0());
     var bind17 = bind(dictMonad.Bind1());
     return function(f) {
       return function(b2) {
         return runFn3(unconsImpl)(function(v) {
-          return pure18(b2);
+          return pure19(b2);
         })(function(a2) {
           return function(as) {
             return bind17(f(b2)(a2))(function(b$prime) {
@@ -2553,7 +2553,7 @@
   };
   var splitAngle = function(w) {
     return function(weights) {
-      var span4 = w.a1 - w.a0;
+      var span5 = w.a1 - w.a0;
       var parts = shares(weights);
       return zipWith(function(start2) {
         return function(part) {
@@ -2562,8 +2562,8 @@
             cy: w.cy,
             r0: w.r0,
             r1: w.r1,
-            a0: w.a0 + start2 * span4,
-            a1: w.a0 + (start2 + part) * span4
+            a0: w.a0 + start2 * span5,
+            a1: w.a0 + (start2 + part) * span5
           };
         };
       })(starts(parts))(parts);
@@ -2964,10 +2964,10 @@
       if (v instanceof Lens) {
         var dy = v.value0.to.y - v.value0.from.y;
         var dx = v.value0.to.x - v.value0.from.x;
-        var length8 = sqrt(dx * dx + dy * dy);
-        var nx = -dy / max3(1e-9)(length8);
-        var sideLength = sqrt(length8 * length8 + v.value0.width * v.value0.width);
-        var ny = dx / max3(1e-9)(length8);
+        var length9 = sqrt(dx * dx + dy * dy);
+        var nx = -dy / max3(1e-9)(length9);
+        var sideLength = sqrt(length9 * length9 + v.value0.width * v.value0.width);
+        var ny = dx / max3(1e-9)(length9);
         var side = function(sign2) {
           return function(t) {
             var half = v.value0.width / 2 * sin(pi * t) * sign2;
@@ -3088,13 +3088,13 @@
   var foldMapWithIndexDefaultR = function(dictFoldableWithIndex) {
     var foldrWithIndex1 = foldrWithIndex(dictFoldableWithIndex);
     return function(dictMonoid) {
-      var append17 = append(dictMonoid.Semigroup0());
+      var append18 = append(dictMonoid.Semigroup0());
       var mempty2 = mempty(dictMonoid);
       return function(f) {
         return foldrWithIndex1(function(i2) {
           return function(x) {
             return function(acc) {
-              return append17(f(i2)(x))(acc);
+              return append18(f(i2)(x))(acc);
             };
           };
         })(mempty2);
@@ -3885,7 +3885,7 @@
     },
     foldMap: function(dictMonoid) {
       var mempty2 = mempty(dictMonoid);
-      var append17 = append(dictMonoid.Semigroup0());
+      var append18 = append(dictMonoid.Semigroup0());
       return function(f) {
         var go2 = function(v) {
           if (v instanceof Leaf) {
@@ -3893,7 +3893,7 @@
           }
           ;
           if (v instanceof Node) {
-            return append17(go2(v.value4))(append17(f(v.value3))(go2(v.value5)));
+            return append18(go2(v.value4))(append18(f(v.value3))(go2(v.value5)));
           }
           ;
           throw new Error("Failed pattern match at Data.Map.Internal (line 181, column 10 - line 184, column 28): " + [v.constructor.name]);
@@ -6170,9 +6170,9 @@
     return function(weights) {
       var total = sum3(weights);
       var outer2 = w.r1 * w.r1;
-      var span4 = outer2 - w.r0 * w.r0;
+      var span5 = outer2 - w.r0 * w.r0;
       var radiusAt = function(c) {
-        return sqrt(max6(0)(outer2 - span4 * c / max6(1e-9)(total)));
+        return sqrt(max6(0)(outer2 - span5 * c / max6(1e-9)(total)));
       };
       var cumulative = scanl(add1)(0)(weights);
       var tops = append3([w.r1])(map7(radiusAt)(dropEnd(1)(cumulative)));
@@ -7598,6 +7598,9 @@
   })();
 
   // output/Data.String.CodeUnits/foreign.js
+  var toCharArray = function(s) {
+    return s.split("");
+  };
   var singleton5 = function(c) {
     return c;
   };
@@ -8076,10 +8079,10 @@
       return genus(v.rest) + " pura";
     }
     ;
-    var names = append4(map9(function(v1) {
+    var names2 = append4(map9(function(v1) {
       return v1.form;
     })(v.bands))([v.rest]);
-    var species = drop(1)(names);
+    var species = drop(1)(names2);
     var first = fromMaybe(1)(map13(function(v1) {
       return v1.levels;
     })(head(v.bands)));
@@ -8114,7 +8117,7 @@
         };
       })(species));
     })();
-    var body2 = fromMaybe(v.rest)(head(names));
+    var body2 = fromMaybe(v.rest)(head(names2));
     return capitalise(genus(body2)) + (" " + (epithets + variety));
   };
 
@@ -9683,9 +9686,9 @@
   var specimens = /* @__PURE__ */ (function() {
     var specimen = function(text6) {
       return bind4(parse(text6))(function(r) {
-        var names = formsOf(r);
-        return bind4(head(names))(function(body2) {
-          return bind4(index(names)(1))(function(grows) {
+        var names2 = formsOf(r);
+        return bind4(head(names2))(function(body2) {
+          return bind4(index(names2)(1))(function(grows) {
             return pure4({
               recipe: r,
               genus: genus(body2),
@@ -9841,6 +9844,320 @@
   // output/Chimera.Data.Libraries/index.js
   var libraries = /* @__PURE__ */ branch("hylograph")([/* @__PURE__ */ branch("hawser")([/* @__PURE__ */ leaf("Bytes")(74), /* @__PURE__ */ leaf("Document")(47), /* @__PURE__ */ leaf("Http")(576), /* @__PURE__ */ leaf("Json")(129), /* @__PURE__ */ leaf("Message")(226), /* @__PURE__ */ leaf("OpenApi")(119), /* @__PURE__ */ leaf("Osc")(187), /* @__PURE__ */ leaf("Value")(299)]), /* @__PURE__ */ branch("hylograph-canvas")([/* @__PURE__ */ branch("Canvas")([/* @__PURE__ */ leaf("Zoom")(134)]), /* @__PURE__ */ leaf("Canvas")(196)]), /* @__PURE__ */ branch("hylograph-components")([/* @__PURE__ */ leaf("Annotation")(304), /* @__PURE__ */ leaf("Axis")(224), /* @__PURE__ */ leaf("BarChart")(351), /* @__PURE__ */ leaf("Binning")(113), /* @__PURE__ */ leaf("BoxPlot")(434), /* @__PURE__ */ leaf("Frame")(62), /* @__PURE__ */ leaf("Heatmap")(229), /* @__PURE__ */ leaf("Layout")(36), /* @__PURE__ */ leaf("Legend")(249), /* @__PURE__ */ leaf("LinePlot")(297), /* @__PURE__ */ leaf("LineStyle")(24), /* @__PURE__ */ leaf("Mark")(110), /* @__PURE__ */ leaf("PieChart")(184), /* @__PURE__ */ leaf("ScatterPlot")(302), /* @__PURE__ */ leaf("Series")(61), /* @__PURE__ */ leaf("Theme")(52), /* @__PURE__ */ leaf("Treemap")(368)]), /* @__PURE__ */ branch("hylograph-forces")([/* @__PURE__ */ branch("Forces")([/* @__PURE__ */ leaf("Center")(53), /* @__PURE__ */ leaf("Cohesion")(75), /* @__PURE__ */ leaf("Collide")(319), /* @__PURE__ */ leaf("Contain")(265), /* @__PURE__ */ leaf("Directional")(214), /* @__PURE__ */ leaf("Group")(40), /* @__PURE__ */ leaf("Link")(178), /* @__PURE__ */ leaf("Linkage")(116), /* @__PURE__ */ leaf("ManyBody")(453), /* @__PURE__ */ leaf("Measure")(162), /* @__PURE__ */ leaf("Node")(66), /* @__PURE__ */ leaf("Position")(62), /* @__PURE__ */ leaf("Quadtree")(171), /* @__PURE__ */ leaf("Radial")(67), /* @__PURE__ */ leaf("Random")(67), /* @__PURE__ */ leaf("RectCollide")(499), /* @__PURE__ */ leaf("Snapshot")(63), /* @__PURE__ */ branch("ThreeD")([/* @__PURE__ */ leaf("Center")(75), /* @__PURE__ */ leaf("Collide")(313), /* @__PURE__ */ leaf("Link")(189), /* @__PURE__ */ leaf("ManyBody")(350), /* @__PURE__ */ leaf("Node")(52), /* @__PURE__ */ leaf("Octree")(337), /* @__PURE__ */ leaf("Position")(77), /* @__PURE__ */ leaf("Radial")(87), /* @__PURE__ */ leaf("Tick")(131)]), /* @__PURE__ */ leaf("ThreeD")(141), /* @__PURE__ */ leaf("Tick")(136), /* @__PURE__ */ leaf("Towards")(61)]), /* @__PURE__ */ leaf("Forces")(218)]), /* @__PURE__ */ branch("hylograph-graph")([/* @__PURE__ */ branch("Data.Graph")([/* @__PURE__ */ leaf("Algorithms")(986), /* @__PURE__ */ leaf("Decomposition")(451), /* @__PURE__ */ leaf("InducedTree")(176), /* @__PURE__ */ leaf("Layout")(381), /* @__PURE__ */ leaf("Matching")(67), /* @__PURE__ */ branch("Pathfinding")([/* @__PURE__ */ leaf("Traced")(351)]), /* @__PURE__ */ leaf("Pathfinding")(309), /* @__PURE__ */ leaf("Types")(119), /* @__PURE__ */ branch("Weighted")([/* @__PURE__ */ leaf("DAG")(250)]), /* @__PURE__ */ leaf("Weighted")(155)]), /* @__PURE__ */ branch("Hylograph.Data")([/* @__PURE__ */ leaf("DAGTree")(350)])]), /* @__PURE__ */ branch("hylograph-graph-json")([/* @__PURE__ */ branch("JSON")([/* @__PURE__ */ leaf("Adapters")(98), /* @__PURE__ */ leaf("Diagnostics")(140), /* @__PURE__ */ leaf("Sim")(168)]), /* @__PURE__ */ leaf("JSON")(469)]), /* @__PURE__ */ branch("hylograph-layout")([/* @__PURE__ */ branch("Abacus")([/* @__PURE__ */ leaf("Types")(303)]), /* @__PURE__ */ leaf("Abacus")(486), /* @__PURE__ */ branch("Adjacency")([/* @__PURE__ */ leaf("Layout")(156), /* @__PURE__ */ leaf("Types")(70)]), /* @__PURE__ */ leaf("Adjacency")(26), /* @__PURE__ */ leaf("BlockCutTree")(280), /* @__PURE__ */ branch("Chord")([/* @__PURE__ */ leaf("Layout")(202), /* @__PURE__ */ leaf("Types")(72)]), /* @__PURE__ */ leaf("Chord")(31), /* @__PURE__ */ branch("Hierarchy")([/* @__PURE__ */ leaf("Cluster")(288), /* @__PURE__ */ leaf("Core")(225), /* @__PURE__ */ branch("EdgeBundle")([/* @__PURE__ */ leaf("Bilink")(222), /* @__PURE__ */ leaf("BundleCurve")(282), /* @__PURE__ */ leaf("Hierarchy")(274), /* @__PURE__ */ leaf("RadialCluster")(170), /* @__PURE__ */ leaf("Types")(144)]), /* @__PURE__ */ leaf("EdgeBundle")(265), /* @__PURE__ */ leaf("Link")(214), /* @__PURE__ */ leaf("Pack")(863), /* @__PURE__ */ leaf("Partition")(443), /* @__PURE__ */ leaf("Placed")(242), /* @__PURE__ */ leaf("Tree")(834), /* @__PURE__ */ leaf("TreeStyle")(109), /* @__PURE__ */ leaf("Treemap")(445), /* @__PURE__ */ leaf("Types")(108)]), /* @__PURE__ */ branch("Pattern")([/* @__PURE__ */ leaf("Adapters")(115), /* @__PURE__ */ leaf("Types")(71)]), /* @__PURE__ */ leaf("Pattern")(1178), /* @__PURE__ */ branch("Sankey")([/* @__PURE__ */ leaf("BackEdge")(100), /* @__PURE__ */ leaf("CSV")(49), /* @__PURE__ */ leaf("Compute")(1093), /* @__PURE__ */ leaf("ComputeWithSteps")(51), /* @__PURE__ */ leaf("Lanes")(176), /* @__PURE__ */ leaf("Path")(121), /* @__PURE__ */ leaf("Types")(374), /* @__PURE__ */ leaf("Whole")(163)]), /* @__PURE__ */ branch("StateMachine")([/* @__PURE__ */ leaf("Layout")(414), /* @__PURE__ */ leaf("Path")(101), /* @__PURE__ */ leaf("Tree")(104), /* @__PURE__ */ leaf("Types")(100)]), /* @__PURE__ */ leaf("StateMachine")(40), /* @__PURE__ */ leaf("TidyDag")(193)]), /* @__PURE__ */ branch("hylograph-layout-components")([/* @__PURE__ */ leaf("Sankey")(347)]), /* @__PURE__ */ branch("hylograph-music")([/* @__PURE__ */ leaf("Attributes")(84), /* @__PURE__ */ branch("Internal")([/* @__PURE__ */ leaf("FFI")(39)]), /* @__PURE__ */ branch("Interpreter")([/* @__PURE__ */ leaf("WebAudio")(200)])]), /* @__PURE__ */ branch("hylograph-onion")([/* @__PURE__ */ leaf("Hats")(162), /* @__PURE__ */ leaf("PathData")(33), /* @__PURE__ */ leaf("Plotter")(148), /* @__PURE__ */ leaf("Prng")(50), /* @__PURE__ */ leaf("Shape")(65), /* @__PURE__ */ leaf("Watercolour")(295)]), /* @__PURE__ */ branch("hylograph-optics")([/* @__PURE__ */ branch("Optics")([/* @__PURE__ */ leaf("Graph")(185), /* @__PURE__ */ leaf("Tree")(169)]), /* @__PURE__ */ leaf("Optics")(48)]), /* @__PURE__ */ branch("hylograph-selection")([/* @__PURE__ */ branch("Data")([/* @__PURE__ */ leaf("DependencyGraph")(54)]), /* @__PURE__ */ branch("Hylograph")([/* @__PURE__ */ leaf("Attribute")(262), /* @__PURE__ */ branch("Behavior")([/* @__PURE__ */ leaf("Types")(491)]), /* @__PURE__ */ leaf("Behavior")(198), /* @__PURE__ */ branch("Brush")([/* @__PURE__ */ leaf("Brush")(181), /* @__PURE__ */ leaf("FFI")(104), /* @__PURE__ */ leaf("Types")(106)]), /* @__PURE__ */ leaf("Classify")(79), /* @__PURE__ */ branch("Data")([/* @__PURE__ */ branch("Graph")([/* @__PURE__ */ leaf("Algorithms")(212)]), /* @__PURE__ */ leaf("Graph")(252), /* @__PURE__ */ leaf("Node")(96), /* @__PURE__ */ leaf("Tree")(155)]), /* @__PURE__ */ branch("Element")([/* @__PURE__ */ leaf("Types")(139)]), /* @__PURE__ */ branch("Expr")([/* @__PURE__ */ leaf("Animation")(462), /* @__PURE__ */ leaf("Attr")(98), /* @__PURE__ */ leaf("Datum")(44), /* @__PURE__ */ leaf("Expr")(91), /* @__PURE__ */ leaf("Friendly")(826), /* @__PURE__ */ leaf("Integration")(198), /* @__PURE__ */ branch("Interpreter")([/* @__PURE__ */ leaf("CodeGen")(158), /* @__PURE__ */ leaf("Eval")(337), /* @__PURE__ */ leaf("Meta")(227), /* @__PURE__ */ leaf("PureSVG")(189), /* @__PURE__ */ leaf("SVG")(229)]), /* @__PURE__ */ branch("Path")([/* @__PURE__ */ leaf("Generators")(188)]), /* @__PURE__ */ leaf("Path")(168), /* @__PURE__ */ leaf("Sugar")(175), /* @__PURE__ */ leaf("Units")(69)]), /* @__PURE__ */ branch("Foreign")([/* @__PURE__ */ leaf("Types")(76)]), /* @__PURE__ */ branch("HATS")([/* @__PURE__ */ leaf("Friendly")(197), /* @__PURE__ */ leaf("InterpreterTick")(803), /* @__PURE__ */ leaf("Transitions")(221)]), /* @__PURE__ */ leaf("HATS")(761), /* @__PURE__ */ branch("Interaction")([/* @__PURE__ */ leaf("Brush")(173), /* @__PURE__ */ leaf("Coordinated")(334), /* @__PURE__ */ leaf("Pointer")(245), /* @__PURE__ */ leaf("Zoom")(251)]), /* @__PURE__ */ branch("Internal")([/* @__PURE__ */ leaf("Attribute")(19), /* @__PURE__ */ branch("Behavior")([/* @__PURE__ */ leaf("FFI")(406), /* @__PURE__ */ leaf("Types")(19)]), /* @__PURE__ */ branch("Element")([/* @__PURE__ */ leaf("Operations")(124), /* @__PURE__ */ leaf("Types")(19)]), /* @__PURE__ */ leaf("FFI")(27), /* @__PURE__ */ branch("Transition")([/* @__PURE__ */ leaf("FFI")(73), /* @__PURE__ */ leaf("Manager")(522), /* @__PURE__ */ leaf("Scene")(126), /* @__PURE__ */ leaf("Types")(19)]), /* @__PURE__ */ leaf("Types")(19)]), /* @__PURE__ */ branch("Interpreter")([/* @__PURE__ */ leaf("English")(136), /* @__PURE__ */ leaf("Mermaid")(232), /* @__PURE__ */ leaf("MetaHATS")(673), /* @__PURE__ */ branch("SemiQuine")([/* @__PURE__ */ leaf("TreeToCode")(195), /* @__PURE__ */ leaf("Types")(118)]), /* @__PURE__ */ leaf("SemiQuine")(224)]), /* @__PURE__ */ branch("Scale")([/* @__PURE__ */ leaf("ColorSchemes")(123), /* @__PURE__ */ leaf("FP")(224), /* @__PURE__ */ leaf("Interpolation")(168), /* @__PURE__ */ leaf("Pure")(650), /* @__PURE__ */ leaf("Sequential")(1027)]), /* @__PURE__ */ leaf("Scale")(126), /* @__PURE__ */ branch("Shape")([/* @__PURE__ */ leaf("Arc")(167), /* @__PURE__ */ leaf("Pie")(131), /* @__PURE__ */ leaf("Polygon")(166)]), /* @__PURE__ */ leaf("Tooltip")(192), /* @__PURE__ */ leaf("Transform")(249), /* @__PURE__ */ branch("Transition")([/* @__PURE__ */ leaf("Types")(192)]), /* @__PURE__ */ branch("Unified")([/* @__PURE__ */ leaf("Attribute")(220), /* @__PURE__ */ leaf("DataDSL")(300), /* @__PURE__ */ leaf("Display")(427), /* @__PURE__ */ leaf("Sugar")(163)]), /* @__PURE__ */ leaf("Unified")(103)])]), /* @__PURE__ */ branch("hylograph-simulation")([/* @__PURE__ */ branch("Config")([/* @__PURE__ */ leaf("Force")(304), /* @__PURE__ */ leaf("Scene")(199)]), /* @__PURE__ */ branch("ForceEngine")([/* @__PURE__ */ leaf("Core")(382), /* @__PURE__ */ leaf("Demo")(128), /* @__PURE__ */ leaf("Events")(157), /* @__PURE__ */ leaf("Links")(182), /* @__PURE__ */ leaf("Registry")(180), /* @__PURE__ */ leaf("Render")(156), /* @__PURE__ */ branch("Setup")([/* @__PURE__ */ leaf("WASM")(817)]), /* @__PURE__ */ leaf("Setup")(1417), /* @__PURE__ */ leaf("Simulation")(792), /* @__PURE__ */ leaf("Types")(175), /* @__PURE__ */ leaf("WASM")(816), /* @__PURE__ */ leaf("WASMEngine")(402)]), /* @__PURE__ */ leaf("ForceEngine")(131), /* @__PURE__ */ branch("Scene")([/* @__PURE__ */ leaf("Engine")(355), /* @__PURE__ */ leaf("Handle")(387), /* @__PURE__ */ leaf("Rules")(162), /* @__PURE__ */ leaf("Types")(143)]), /* @__PURE__ */ branch("Simulation")([/* @__PURE__ */ leaf("Consumers")(47), /* @__PURE__ */ leaf("Emitter")(168), /* @__PURE__ */ leaf("HATS")(125), /* @__PURE__ */ leaf("Scene")(60), /* @__PURE__ */ leaf("Stepped")(493)]), /* @__PURE__ */ leaf("Simulation")(513), /* @__PURE__ */ branch("Transition")([/* @__PURE__ */ leaf("Example")(116)])]), /* @__PURE__ */ branch("hylograph-simulation-core")([/* @__PURE__ */ leaf("Engine")(357), /* @__PURE__ */ leaf("Tick")(252), /* @__PURE__ */ leaf("Types")(140)]), /* @__PURE__ */ branch("hylograph-simulation-halogen")([/* @__PURE__ */ leaf("Halogen")(126)]), /* @__PURE__ */ branch("hylograph-transitions")([/* @__PURE__ */ leaf("Consumers")(70), /* @__PURE__ */ leaf("Coordinator")(210), /* @__PURE__ */ leaf("Easing")(175), /* @__PURE__ */ leaf("Engine")(349), /* @__PURE__ */ leaf("Interpolate")(257), /* @__PURE__ */ leaf("RAF")(43), /* @__PURE__ */ leaf("Tick")(440)]), /* @__PURE__ */ branch("sigil")([/* @__PURE__ */ branch("Sigil")([/* @__PURE__ */ leaf("Color")(123), /* @__PURE__ */ leaf("Examples")(274), /* @__PURE__ */ leaf("Html")(978), /* @__PURE__ */ leaf("Parse")(214), /* @__PURE__ */ branch("Svg")([/* @__PURE__ */ leaf("Attrs")(91), /* @__PURE__ */ leaf("Emit")(104), /* @__PURE__ */ branch("Layout")([/* @__PURE__ */ leaf("ADT")(215), /* @__PURE__ */ leaf("ClassDef")(309), /* @__PURE__ */ leaf("Siglet")(111), /* @__PURE__ */ leaf("Signature")(166), /* @__PURE__ */ leaf("Sparkline")(91)]), /* @__PURE__ */ leaf("Layout")(596), /* @__PURE__ */ leaf("Measure")(224), /* @__PURE__ */ leaf("Types")(53)]), /* @__PURE__ */ leaf("Text")(115), /* @__PURE__ */ leaf("Types")(41)]), /* @__PURE__ */ leaf("Sigil")(36)]), /* @__PURE__ */ branch("sigil-hats")([/* @__PURE__ */ leaf("Hats")(118)])]);
 
+  // output/Chimera.Data.Names/index.js
+  var names = /* @__PURE__ */ (function() {
+    return [new Tuple("bars", "skull-dice-star"), new Tuple("bars:1/cabinet", "bell-flask-bus"), new Tuple("bars:1/cabinet:1/bars", "plane-guitar-meteor"), new Tuple("bars:1/cabinet:1/dendrogram", "umbrella-feather-cloud"), new Tuple("bars:1/cabinet:1/espalier", "book-fish-tree"), new Tuple("bars:1/cabinet:1/fan", "cat-compass-ship"), new Tuple("bars:1/cabinet:1/flower", "heart-snowflake-spa"), new Tuple("bars:1/cabinet:1/icicle", "hippo-bell-dice"), new Tuple("bars:1/cabinet:1/mosaic", "bicycle-fire-bomb"), new Tuple("bars:1/cabinet:1/necklace", "dice-fish-mountain"), new Tuple("bars:1/cabinet:1/onion", "moon-gem-key"), new Tuple("bars:1/cabinet:1/outline", "crown-dice-heart"), new Tuple("bars:1/cabinet:1/pack", "sun-drum-feather"), new Tuple("bars:1/cabinet:1/radial", "fire-guitar-spider"), new Tuple("bars:1/cabinet:1/spiral", "fish-plane-tornado"), new Tuple("bars:1/cabinet:1/sunburst", "spa-bus-plug"), new Tuple("bars:1/cabinet:1/tree", "tree-gem-dragon"), new Tuple("bars:1/cabinet:1/treemap", "tractor-ship-flask"), new Tuple("bars:1/dendrogram", "fire-seedling-snowflake"), new Tuple("bars:1/dendrogram:1/bars", "heart-spa-cube"), new Tuple("bars:1/dendrogram:1/cabinet", "guitar-atom-key"), new Tuple("bars:1/dendrogram:1/espalier", "bell-bath-car"), new Tuple("bars:1/dendrogram:1/fan", "dragon-gem-music"), new Tuple("bars:1/dendrogram:1/flower", "meteor-star-key"), new Tuple("bars:1/dendrogram:1/icicle", "hammer-cow-bomb"), new Tuple("bars:1/dendrogram:1/mosaic", "plug-car-music"), new Tuple("bars:1/dendrogram:1/necklace", "anchor-sun-bug"), new Tuple("bars:1/dendrogram:1/onion", "tree-seedling-spa"), new Tuple("bars:1/dendrogram:1/outline", "lock-brain-eye"), new Tuple("bars:1/dendrogram:1/pack", "heart-tractor-cube"), new Tuple("bars:1/dendrogram:1/radial", "bell-heart-bicycle"), new Tuple("bars:1/dendrogram:1/spiral", "feather-heart-moon"), new Tuple("bars:1/dendrogram:1/sunburst", "frog-ambulance-cloud"), new Tuple("bars:1/dendrogram:1/tree", "seedling-plug-anchor"), new Tuple("bars:1/dendrogram:1/treemap", "leaf-bomb-bell"), new Tuple("bars:1/espalier", "cloud-bus-key"), new Tuple("bars:1/espalier:1/bars", "tornado-skull-seedling"), new Tuple("bars:1/espalier:1/cabinet", "ghost-plane-bug"), new Tuple("bars:1/espalier:1/dendrogram", "spa-ambulance-wrench"), new Tuple("bars:1/espalier:1/fan", "tornado-meteor-gear"), new Tuple("bars:1/espalier:1/flower", "tractor-fire-bicycle"), new Tuple("bars:1/espalier:1/icicle", "eye-dragon-tractor"), new Tuple("bars:1/espalier:1/mosaic", "frog-spa-gem"), new Tuple("bars:1/espalier:1/necklace", "dragon-flask-dice"), new Tuple("bars:1/espalier:1/onion", "fish-anchor-tornado"), new Tuple("bars:1/espalier:1/outline", "tornado-lock-bath"), new Tuple("bars:1/espalier:1/pack", "fire-moon-ambulance"), new Tuple("bars:1/espalier:1/radial", "music-gear-mountain"), new Tuple("bars:1/espalier:1/spiral", "star-bath-spider"), new Tuple("bars:1/espalier:1/sunburst", "crown-truck-leaf"), new Tuple("bars:1/espalier:1/tree", "car-brain-leaf"), new Tuple("bars:1/espalier:1/treemap", "cat-fish-snowflake"), new Tuple("bars:1/fan", "leaf-spider-bicycle"), new Tuple("bars:1/fan:1/bars", "dice-tornado-car"), new Tuple("bars:1/fan:1/cabinet", "hippo-bus-eye"), new Tuple("bars:1/fan:1/dendrogram", "truck-bomb-crown"), new Tuple("bars:1/fan:1/espalier", "dragon-bug-fish"), new Tuple("bars:1/fan:1/flower", "gear-heart-fish"), new Tuple("bars:1/fan:1/icicle", "plug-frog-dove"), new Tuple("bars:1/fan:1/mosaic", "guitar-rocket-tree"), new Tuple("bars:1/fan:1/necklace", "leaf-ambulance-ship"), new Tuple("bars:1/fan:1/onion", "bus-bath-eye"), new Tuple("bars:1/fan:1/outline", "skull-fire-cow"), new Tuple("bars:1/fan:1/pack", "ambulance-bug-book"), new Tuple("bars:1/fan:1/radial", "frog-cow-spider"), new Tuple("bars:1/fan:1/spiral", "plug-crown-brain"), new Tuple("bars:1/fan:1/sunburst", "wrench-hammer-cube"), new Tuple("bars:1/fan:1/tree", "brain-seedling-rocket"), new Tuple("bars:1/fan:1/treemap", "hippo-meteor-tractor"), new Tuple("bars:1/flower", "bug-spa-sun"), new Tuple("bars:1/flower:1/bars", "bell-crown-plane"), new Tuple("bars:1/flower:1/cabinet", "dog-bus-moon"), new Tuple("bars:1/flower:1/dendrogram", "crown-spider-map"), new Tuple("bars:1/flower:1/espalier", "ambulance-umbrella-spider"), new Tuple("bars:1/flower:1/fan", "rocket-hippo-cube"), new Tuple("bars:1/flower:1/icicle", "gear-atom-tractor"), new Tuple("bars:1/flower:1/mosaic", "anchor-key-bath"), new Tuple("bars:1/flower:1/necklace", "gear-tornado-frog"), new Tuple("bars:1/flower:1/onion", "crow-cloud-spa"), new Tuple("bars:1/flower:1/outline", "brain-skull-cloud"), new Tuple("bars:1/flower:1/pack", "snowflake-ship-star"), new Tuple("bars:1/flower:1/radial", "snowflake-bath-frog"), new Tuple("bars:1/flower:1/spiral", "car-cloud-anchor"), new Tuple("bars:1/flower:1/sunburst", "lock-crow-gem"), new Tuple("bars:1/flower:1/tree", "bomb-key-drum"), new Tuple("bars:1/flower:1/treemap", "drum-anchor-tractor"), new Tuple("bars:1/icicle", "plug-feather-wrench"), new Tuple("bars:1/icicle:1/bars", "cow-mountain-moon"), new Tuple("bars:1/icicle:1/cabinet", "dog-fish-tornado"), new Tuple("bars:1/icicle:1/dendrogram", "umbrella-leaf-cloud"), new Tuple("bars:1/icicle:1/espalier", "car-crown-tree"), new Tuple("bars:1/icicle:1/fan", "ambulance-plug-star"), new Tuple("bars:1/icicle:1/flower", "ambulance-rocket-skull"), new Tuple("bars:1/icicle:1/mosaic", "bicycle-fish-atom"), new Tuple("bars:1/icicle:1/necklace", "rocket-spider-ghost"), new Tuple("bars:1/icicle:1/onion", "hippo-horse-book"), new Tuple("bars:1/icicle:1/outline", "mountain-moon-key"), new Tuple("bars:1/icicle:1/pack", "flask-bath-cat"), new Tuple("bars:1/icicle:1/radial", "spider-seedling-mountain"), new Tuple("bars:1/icicle:1/spiral", "spider-plug-car"), new Tuple("bars:1/icicle:1/sunburst", "sun-cloud-ambulance"), new Tuple("bars:1/icicle:1/tree", "mountain-drum-lock"), new Tuple("bars:1/icicle:1/treemap", "leaf-plug-atom"), new Tuple("bars:1/mosaic", "ship-ambulance-map"), new Tuple("bars:1/mosaic:1/bars", "rocket-bug-cube"), new Tuple("bars:1/mosaic:1/cabinet", "snowflake-cube-key"), new Tuple("bars:1/mosaic:1/dendrogram", "drum-tree-mountain"), new Tuple("bars:1/mosaic:1/espalier", "star-horse-seedling"), new Tuple("bars:1/mosaic:1/fan", "wrench-meteor-car"), new Tuple("bars:1/mosaic:1/flower", "cow-dove-hippo"), new Tuple("bars:1/mosaic:1/icicle", "horse-truck-key"), new Tuple("bars:1/mosaic:1/necklace", "key-dog-flask"), new Tuple("bars:1/mosaic:1/onion", "atom-bomb-compass"), new Tuple("bars:1/mosaic:1/outline", "moon-compass-umbrella"), new Tuple("bars:1/mosaic:1/pack", "ambulance-bomb-plane"), new Tuple("bars:1/mosaic:1/radial", "dog-tornado-lock"), new Tuple("bars:1/mosaic:1/spiral", "dove-flask-fish"), new Tuple("bars:1/mosaic:1/sunburst", "drum-snowflake-plane"), new Tuple("bars:1/mosaic:1/tree", "bolt-crown-plug"), new Tuple("bars:1/mosaic:1/treemap", "horse-dice-brain"), new Tuple("bars:1/necklace", "dragon-bell-star"), new Tuple("bars:1/necklace:1/bars", "horse-lock-gear"), new Tuple("bars:1/necklace:1/cabinet", "drum-cat-bath"), new Tuple("bars:1/necklace:1/dendrogram", "cube-leaf-crown"), new Tuple("bars:1/necklace:1/espalier", "ambulance-tree-crow"), new Tuple("bars:1/necklace:1/fan", "eye-gem-ghost"), new Tuple("bars:1/necklace:1/flower", "star-snowflake-car"), new Tuple("bars:1/necklace:1/icicle", "star-bell-spa"), new Tuple("bars:1/necklace:1/mosaic", "dog-bell-crow"), new Tuple("bars:1/necklace:1/onion", "gem-plug-feather"), new Tuple("bars:1/necklace:1/outline", "sun-bolt-anchor"), new Tuple("bars:1/necklace:1/pack", "umbrella-lock-seedling"), new Tuple("bars:1/necklace:1/radial", "bus-dove-bicycle"), new Tuple("bars:1/necklace:1/spiral", "key-flask-leaf"), new Tuple("bars:1/necklace:1/sunburst", "sun-atom-book"), new Tuple("bars:1/necklace:1/tree", "hippo-eye-drum"), new Tuple("bars:1/necklace:1/treemap", "cow-tree-ship"), new Tuple("bars:1/onion", "gear-snowflake-bug"), new Tuple("bars:1/onion:1/bars", "heart-tree-umbrella"), new Tuple("bars:1/onion:1/cabinet", "ambulance-compass-cube"), new Tuple("bars:1/onion:1/dendrogram", "map-spider-plane"), new Tuple("bars:1/onion:1/espalier", "compass-frog-drum"), new Tuple("bars:1/onion:1/fan", "bell-spider-cloud"), new Tuple("bars:1/onion:1/flower", "tree-spa-map"), new Tuple("bars:1/onion:1/icicle", "map-truck-dice"), new Tuple("bars:1/onion:1/mosaic", "gem-plug-spider"), new Tuple("bars:1/onion:1/necklace", "bell-brain-plane"), new Tuple("bars:1/onion:1/outline", "dice-tree-spa"), new Tuple("bars:1/onion:1/pack", "car-umbrella-drum"), new Tuple("bars:1/onion:1/radial", "atom-spider-guitar"), new Tuple("bars:1/onion:1/spiral", "ambulance-rocket-compass"), new Tuple("bars:1/onion:1/sunburst", "feather-tractor-skull"), new Tuple("bars:1/onion:1/tree", "atom-bomb-rocket"), new Tuple("bars:1/onion:1/treemap", "horse-lock-book"), new Tuple("bars:1/outline", "plug-bus-eye"), new Tuple("bars:1/outline:1/bars", "meteor-feather-dove"), new Tuple("bars:1/outline:1/cabinet", "bolt-sun-bug"), new Tuple("bars:1/outline:1/dendrogram", "car-dice-map"), new Tuple("bars:1/outline:1/espalier", "book-car-bus"), new Tuple("bars:1/outline:1/fan", "map-sun-hammer"), new Tuple("bars:1/outline:1/flower", "ghost-truck-bus"), new Tuple("bars:1/outline:1/icicle", "cat-cow-gear"), new Tuple("bars:1/outline:1/mosaic", "flask-truck-leaf"), new Tuple("bars:1/outline:1/necklace", "bicycle-umbrella-map"), new Tuple("bars:1/outline:1/onion", "cube-plane-bell"), new Tuple("bars:1/outline:1/pack", "dice-seedling-bicycle"), new Tuple("bars:1/outline:1/radial", "dog-seedling-sun"), new Tuple("bars:1/outline:1/spiral", "dragon-sun-tornado"), new Tuple("bars:1/outline:1/sunburst", "frog-crow-dice"), new Tuple("bars:1/outline:1/tree", "atom-snowflake-frog"), new Tuple("bars:1/outline:1/treemap", "crown-hammer-bath"), new Tuple("bars:1/pack", "guitar-plug-leaf"), new Tuple("bars:1/pack:1/bars", "map-cloud-tractor"), new Tuple("bars:1/pack:1/cabinet", "crown-atom-ship"), new Tuple("bars:1/pack:1/dendrogram", "drum-book-moon"), new Tuple("bars:1/pack:1/espalier", "crown-hammer-skull"), new Tuple("bars:1/pack:1/fan", "star-car-fish"), new Tuple("bars:1/pack:1/flower", "ghost-snowflake-cube"), new Tuple("bars:1/pack:1/icicle", "mountain-frog-leaf"), new Tuple("bars:1/pack:1/mosaic", "car-truck-seedling"), new Tuple("bars:1/pack:1/necklace", "tree-car-dog"), new Tuple("bars:1/pack:1/onion", "truck-meteor-moon"), new Tuple("bars:1/pack:1/outline", "eye-star-heart"), new Tuple("bars:1/pack:1/radial", "gear-heart-seedling"), new Tuple("bars:1/pack:1/spiral", "dog-gem-bath"), new Tuple("bars:1/pack:1/sunburst", "gear-leaf-truck"), new Tuple("bars:1/pack:1/tree", "dog-horse-book"), new Tuple("bars:1/pack:1/treemap", "cow-bolt-crow"), new Tuple("bars:1/radial", "frog-ghost-horse"), new Tuple("bars:1/radial:1/bars", "fire-cube-heart"), new Tuple("bars:1/radial:1/cabinet", "dove-spider-cat"), new Tuple("bars:1/radial:1/dendrogram", "bug-book-gem"), new Tuple("bars:1/radial:1/espalier", "drum-map-plane"), new Tuple("bars:1/radial:1/fan", "bolt-mountain-fire"), new Tuple("bars:1/radial:1/flower", "flask-plug-bicycle"), new Tuple("bars:1/radial:1/icicle", "seedling-star-truck"), new Tuple("bars:1/radial:1/mosaic", "skull-bug-crow"), new Tuple("bars:1/radial:1/necklace", "cow-tornado-snowflake"), new Tuple("bars:1/radial:1/onion", "dove-wrench-leaf"), new Tuple("bars:1/radial:1/outline", "dove-flask-drum"), new Tuple("bars:1/radial:1/pack", "crown-wrench-flask"), new Tuple("bars:1/radial:1/spiral", "cloud-cow-bus"), new Tuple("bars:1/radial:1/sunburst", "sun-leaf-bolt"), new Tuple("bars:1/radial:1/tree", "book-tornado-dice"), new Tuple("bars:1/radial:1/treemap", "ship-hammer-crown"), new Tuple("bars:1/spiral", "mountain-lock-wrench"), new Tuple("bars:1/spiral:1/bars", "ambulance-cube-hippo"), new Tuple("bars:1/spiral:1/cabinet", "book-truck-crow"), new Tuple("bars:1/spiral:1/dendrogram", "snowflake-ambulance-bell"), new Tuple("bars:1/spiral:1/espalier", "lock-feather-mountain"), new Tuple("bars:1/spiral:1/fan", "plug-dove-cloud"), new Tuple("bars:1/spiral:1/flower", "meteor-heart-leaf"), new Tuple("bars:1/spiral:1/icicle", "dog-frog-bus"), new Tuple("bars:1/spiral:1/mosaic", "star-dog-horse"), new Tuple("bars:1/spiral:1/necklace", "tree-meteor-snowflake"), new Tuple("bars:1/spiral:1/onion", "sun-tractor-compass"), new Tuple("bars:1/spiral:1/outline", "sun-book-bicycle"), new Tuple("bars:1/spiral:1/pack", "bicycle-cloud-bus"), new Tuple("bars:1/spiral:1/radial", "bomb-horse-cow"), new Tuple("bars:1/spiral:1/sunburst", "leaf-cow-dice"), new Tuple("bars:1/spiral:1/tree", "crown-map-meteor"), new Tuple("bars:1/spiral:1/treemap", "spa-bug-frog"), new Tuple("bars:1/sunburst", "star-dog-bicycle"), new Tuple("bars:1/sunburst:1/bars", "car-bath-key"), new Tuple("bars:1/sunburst:1/cabinet", "music-hammer-book"), new Tuple("bars:1/sunburst:1/dendrogram", "car-moon-meteor"), new Tuple("bars:1/sunburst:1/espalier", "ghost-flask-bolt"), new Tuple("bars:1/sunburst:1/fan", "bicycle-hippo-star"), new Tuple("bars:1/sunburst:1/flower", "bath-dragon-hippo"), new Tuple("bars:1/sunburst:1/icicle", "truck-spa-wrench"), new Tuple("bars:1/sunburst:1/mosaic", "dove-dragon-hammer"), new Tuple("bars:1/sunburst:1/necklace", "frog-seedling-brain"), new Tuple("bars:1/sunburst:1/onion", "umbrella-bug-meteor"), new Tuple("bars:1/sunburst:1/outline", "hippo-mountain-sun"), new Tuple("bars:1/sunburst:1/pack", "cat-sun-book"), new Tuple("bars:1/sunburst:1/radial", "ship-sun-lock"), new Tuple("bars:1/sunburst:1/spiral", "sun-umbrella-dog"), new Tuple("bars:1/sunburst:1/tree", "dice-plane-hammer"), new Tuple("bars:1/sunburst:1/treemap", "feather-bicycle-hammer"), new Tuple("bars:1/tree", "dragon-car-hammer"), new Tuple("bars:1/tree:1/bars", "cat-dove-umbrella"), new Tuple("bars:1/tree:1/cabinet", "dog-umbrella-snowflake"), new Tuple("bars:1/tree:1/dendrogram", "tree-cloud-bomb"), new Tuple("bars:1/tree:1/espalier", "plane-key-drum"), new Tuple("bars:1/tree:1/fan", "drum-tornado-plane"), new Tuple("bars:1/tree:1/flower", "gear-bell-ghost"), new Tuple("bars:1/tree:1/icicle", "bug-eye-compass"), new Tuple("bars:1/tree:1/mosaic", "fire-hippo-cube"), new Tuple("bars:1/tree:1/necklace", "skull-frog-book"), new Tuple("bars:1/tree:1/onion", "bus-dove-tractor"), new Tuple("bars:1/tree:1/outline", "umbrella-spider-leaf"), new Tuple("bars:1/tree:1/pack", "brain-music-feather"), new Tuple("bars:1/tree:1/radial", "rocket-moon-dog"), new Tuple("bars:1/tree:1/spiral", "bug-moon-tornado"), new Tuple("bars:1/tree:1/sunburst", "brain-gear-feather"), new Tuple("bars:1/tree:1/treemap", "bus-ghost-bell"), new Tuple("bars:1/treemap", "seedling-moon-music"), new Tuple("bars:1/treemap:1/bars", "meteor-bath-fire"), new Tuple("bars:1/treemap:1/cabinet", "seedling-mountain-frog"), new Tuple("bars:1/treemap:1/dendrogram", "umbrella-skull-heart"), new Tuple("bars:1/treemap:1/espalier", "seedling-skull-map"), new Tuple("bars:1/treemap:1/fan", "spa-meteor-bicycle"), new Tuple("bars:1/treemap:1/flower", "hippo-seedling-gem"), new Tuple("bars:1/treemap:1/icicle", "crow-spa-dragon"), new Tuple("bars:1/treemap:1/mosaic", "bug-cloud-ghost"), new Tuple("bars:1/treemap:1/necklace", "bomb-seedling-compass"), new Tuple("bars:1/treemap:1/onion", "bus-fish-cow"), new Tuple("bars:1/treemap:1/outline", "bath-heart-horse"), new Tuple("bars:1/treemap:1/pack", "leaf-dice-spa"), new Tuple("bars:1/treemap:1/radial", "skull-bug-cat"), new Tuple("bars:1/treemap:1/spiral", "map-ship-music"), new Tuple("bars:1/treemap:1/sunburst", "gem-dog-book"), new Tuple("bars:1/treemap:1/tree", "ghost-rocket-tree"), new Tuple("bars:2/cabinet", "skull-plug-rocket"), new Tuple("bars:2/dendrogram", "drum-frog-gem"), new Tuple("bars:2/espalier", "spa-map-dove"), new Tuple("bars:2/fan", "cat-dove-snowflake"), new Tuple("bars:2/flower", "spa-music-gem"), new Tuple("bars:2/icicle", "mountain-key-plug"), new Tuple("bars:2/mosaic", "car-brain-meteor"), new Tuple("bars:2/necklace", "anchor-bicycle-bus"), new Tuple("bars:2/onion", "book-tornado-cow"), new Tuple("bars:2/outline", "eye-bicycle-compass"), new Tuple("bars:2/pack", "anchor-seedling-moon"), new Tuple("bars:2/radial", "gear-meteor-crow"), new Tuple("bars:2/spiral", "plane-guitar-snowflake"), new Tuple("bars:2/sunburst", "ambulance-cube-sun"), new Tuple("bars:2/tree", "truck-ambulance-atom"), new Tuple("bars:2/treemap", "frog-dove-tree"), new Tuple("cabinet", "bus-map-star"), new Tuple("cabinet:1/bars", "book-bicycle-spider"), new Tuple("cabinet:1/bars:1/cabinet", "meteor-crow-spider"), new Tuple("cabinet:1/bars:1/dendrogram", "mountain-feather-frog"), new Tuple("cabinet:1/bars:1/espalier", "brain-hippo-bell"), new Tuple("cabinet:1/bars:1/fan", "eye-spa-dice"), new Tuple("cabinet:1/bars:1/flower", "hammer-gem-ship"), new Tuple("cabinet:1/bars:1/icicle", "skull-bomb-plug"), new Tuple("cabinet:1/bars:1/mosaic", "bolt-lock-bell"), new Tuple("cabinet:1/bars:1/necklace", "meteor-gem-wrench"), new Tuple("cabinet:1/bars:1/onion", "cube-horse-dice"), new Tuple("cabinet:1/bars:1/outline", "flask-crown-gem"), new Tuple("cabinet:1/bars:1/pack", "tornado-anchor-fire"), new Tuple("cabinet:1/bars:1/radial", "bug-dog-heart"), new Tuple("cabinet:1/bars:1/spiral", "crow-hammer-skull"), new Tuple("cabinet:1/bars:1/sunburst", "truck-meteor-bell"), new Tuple("cabinet:1/bars:1/tree", "heart-ship-anchor"), new Tuple("cabinet:1/bars:1/treemap", "anchor-umbrella-ambulance"), new Tuple("cabinet:1/dendrogram", "atom-crow-bus"), new Tuple("cabinet:1/dendrogram:1/bars", "snowflake-dog-gear"), new Tuple("cabinet:1/dendrogram:1/cabinet", "dove-ghost-meteor"), new Tuple("cabinet:1/dendrogram:1/espalier", "compass-lock-plane"), new Tuple("cabinet:1/dendrogram:1/fan", "car-seedling-brain"), new Tuple("cabinet:1/dendrogram:1/flower", "frog-cat-tornado"), new Tuple("cabinet:1/dendrogram:1/icicle", "plane-guitar-ship"), new Tuple("cabinet:1/dendrogram:1/mosaic", "skull-key-bell"), new Tuple("cabinet:1/dendrogram:1/necklace", "bell-moon-brain"), new Tuple("cabinet:1/dendrogram:1/onion", "mountain-umbrella-ghost"), new Tuple("cabinet:1/dendrogram:1/outline", "tornado-umbrella-bell"), new Tuple("cabinet:1/dendrogram:1/pack", "umbrella-fish-map"), new Tuple("cabinet:1/dendrogram:1/radial", "key-horse-snowflake"), new Tuple("cabinet:1/dendrogram:1/spiral", "rocket-gear-bug"), new Tuple("cabinet:1/dendrogram:1/sunburst", "moon-music-plug"), new Tuple("cabinet:1/dendrogram:1/tree", "ghost-horse-brain"), new Tuple("cabinet:1/dendrogram:1/treemap", "spider-crown-gear"), new Tuple("cabinet:1/espalier", "fish-eye-snowflake"), new Tuple("cabinet:1/espalier:1/bars", "anchor-bug-compass"), new Tuple("cabinet:1/espalier:1/cabinet", "music-seedling-umbrella"), new Tuple("cabinet:1/espalier:1/dendrogram", "bicycle-horse-hammer"), new Tuple("cabinet:1/espalier:1/fan", "wrench-drum-meteor"), new Tuple("cabinet:1/espalier:1/flower", "star-ghost-fire"), new Tuple("cabinet:1/espalier:1/icicle", "crown-tornado-skull"), new Tuple("cabinet:1/espalier:1/mosaic", "dog-dove-frog"), new Tuple("cabinet:1/espalier:1/necklace", "cat-guitar-spa"), new Tuple("cabinet:1/espalier:1/onion", "music-gem-bolt"), new Tuple("cabinet:1/espalier:1/outline", "key-bug-cow"), new Tuple("cabinet:1/espalier:1/pack", "umbrella-compass-tree"), new Tuple("cabinet:1/espalier:1/radial", "plug-frog-skull"), new Tuple("cabinet:1/espalier:1/spiral", "key-gem-compass"), new Tuple("cabinet:1/espalier:1/sunburst", "brain-leaf-snowflake"), new Tuple("cabinet:1/espalier:1/tree", "truck-seedling-guitar"), new Tuple("cabinet:1/espalier:1/treemap", "flask-bicycle-snowflake"), new Tuple("cabinet:1/fan", "plane-horse-snowflake"), new Tuple("cabinet:1/fan:1/bars", "atom-bolt-hippo"), new Tuple("cabinet:1/fan:1/cabinet", "cow-sun-skull"), new Tuple("cabinet:1/fan:1/dendrogram", "dragon-map-spider"), new Tuple("cabinet:1/fan:1/espalier", "tornado-brain-horse"), new Tuple("cabinet:1/fan:1/flower", "feather-tractor-dog"), new Tuple("cabinet:1/fan:1/icicle", "car-frog-ghost"), new Tuple("cabinet:1/fan:1/mosaic", "bicycle-ship-dog"), new Tuple("cabinet:1/fan:1/necklace", "dog-fish-truck"), new Tuple("cabinet:1/fan:1/onion", "wrench-feather-tornado"), new Tuple("cabinet:1/fan:1/outline", "spider-bath-dove"), new Tuple("cabinet:1/fan:1/pack", "car-frog-ambulance"), new Tuple("cabinet:1/fan:1/radial", "heart-fish-horse"), new Tuple("cabinet:1/fan:1/spiral", "dove-mountain-truck"), new Tuple("cabinet:1/fan:1/sunburst", "snowflake-music-dog"), new Tuple("cabinet:1/fan:1/tree", "eye-cat-wrench"), new Tuple("cabinet:1/fan:1/treemap", "map-rocket-bolt"), new Tuple("cabinet:1/flower", "tornado-bolt-seedling"), new Tuple("cabinet:1/flower:1/bars", "dice-umbrella-anchor"), new Tuple("cabinet:1/flower:1/cabinet", "book-bell-meteor"), new Tuple("cabinet:1/flower:1/dendrogram", "bomb-dragon-ambulance"), new Tuple("cabinet:1/flower:1/espalier", "fire-bicycle-cube"), new Tuple("cabinet:1/flower:1/fan", "meteor-ship-crow"), new Tuple("cabinet:1/flower:1/icicle", "moon-meteor-cat"), new Tuple("cabinet:1/flower:1/mosaic", "frog-gem-dragon"), new Tuple("cabinet:1/flower:1/necklace", "star-bolt-cow"), new Tuple("cabinet:1/flower:1/onion", "hippo-ambulance-brain"), new Tuple("cabinet:1/flower:1/outline", "frog-bomb-cow"), new Tuple("cabinet:1/flower:1/pack", "drum-dice-frog"), new Tuple("cabinet:1/flower:1/radial", "ghost-dog-bath"), new Tuple("cabinet:1/flower:1/spiral", "bath-bomb-heart"), new Tuple("cabinet:1/flower:1/sunburst", "seedling-ambulance-music"), new Tuple("cabinet:1/flower:1/tree", "gear-cat-spa"), new Tuple("cabinet:1/flower:1/treemap", "sun-moon-ghost"), new Tuple("cabinet:1/icicle", "frog-moon-compass"), new Tuple("cabinet:1/icicle:1/bars", "ghost-bicycle-bolt"), new Tuple("cabinet:1/icicle:1/cabinet", "seedling-gear-bug"), new Tuple("cabinet:1/icicle:1/dendrogram", "bug-spa-tree"), new Tuple("cabinet:1/icicle:1/espalier", "dove-bug-bus"), new Tuple("cabinet:1/icicle:1/fan", "ambulance-horse-anchor"), new Tuple("cabinet:1/icicle:1/flower", "fire-flask-lock"), new Tuple("cabinet:1/icicle:1/mosaic", "guitar-plug-ghost"), new Tuple("cabinet:1/icicle:1/necklace", "wrench-seedling-compass"), new Tuple("cabinet:1/icicle:1/onion", "flask-cube-map"), new Tuple("cabinet:1/icicle:1/outline", "feather-ship-truck"), new Tuple("cabinet:1/icicle:1/pack", "crown-fire-wrench"), new Tuple("cabinet:1/icicle:1/radial", "cloud-plug-meteor"), new Tuple("cabinet:1/icicle:1/spiral", "cow-hippo-flask"), new Tuple("cabinet:1/icicle:1/sunburst", "dragon-flask-umbrella"), new Tuple("cabinet:1/icicle:1/tree", "heart-tractor-bicycle"), new Tuple("cabinet:1/icicle:1/treemap", "tornado-horse-bus"), new Tuple("cabinet:1/mosaic", "spa-plug-bolt"), new Tuple("cabinet:1/mosaic:1/bars", "fire-snowflake-moon"), new Tuple("cabinet:1/mosaic:1/cabinet", "leaf-mountain-car"), new Tuple("cabinet:1/mosaic:1/dendrogram", "horse-sun-fish"), new Tuple("cabinet:1/mosaic:1/espalier", "truck-bomb-spa"), new Tuple("cabinet:1/mosaic:1/fan", "ship-ambulance-anchor"), new Tuple("cabinet:1/mosaic:1/flower", "crown-skull-plug"), new Tuple("cabinet:1/mosaic:1/icicle", "dove-rocket-music"), new Tuple("cabinet:1/mosaic:1/necklace", "tractor-mountain-cow"), new Tuple("cabinet:1/mosaic:1/onion", "skull-dragon-spider"), new Tuple("cabinet:1/mosaic:1/outline", "compass-crow-seedling"), new Tuple("cabinet:1/mosaic:1/pack", "tornado-music-bath"), new Tuple("cabinet:1/mosaic:1/radial", "crow-cube-gear"), new Tuple("cabinet:1/mosaic:1/spiral", "eye-dragon-meteor"), new Tuple("cabinet:1/mosaic:1/sunburst", "star-fish-guitar"), new Tuple("cabinet:1/mosaic:1/tree", "crow-anchor-cow"), new Tuple("cabinet:1/mosaic:1/treemap", "rocket-music-bus"), new Tuple("cabinet:1/necklace", "skull-hippo-guitar"), new Tuple("cabinet:1/necklace:1/bars", "tornado-horse-eye"), new Tuple("cabinet:1/necklace:1/cabinet", "sun-dog-mountain"), new Tuple("cabinet:1/necklace:1/dendrogram", "snowflake-gear-guitar"), new Tuple("cabinet:1/necklace:1/espalier", "compass-lock-bolt"), new Tuple("cabinet:1/necklace:1/fan", "plug-key-plane"), new Tuple("cabinet:1/necklace:1/flower", "book-dragon-ship"), new Tuple("cabinet:1/necklace:1/icicle", "tornado-ambulance-fire"), new Tuple("cabinet:1/necklace:1/mosaic", "heart-plane-fish"), new Tuple("cabinet:1/necklace:1/onion", "skull-drum-meteor"), new Tuple("cabinet:1/necklace:1/outline", "fire-lock-dragon"), new Tuple("cabinet:1/necklace:1/pack", "crow-heart-wrench"), new Tuple("cabinet:1/necklace:1/radial", "compass-wrench-key"), new Tuple("cabinet:1/necklace:1/spiral", "meteor-gem-spa"), new Tuple("cabinet:1/necklace:1/sunburst", "cloud-gear-compass"), new Tuple("cabinet:1/necklace:1/tree", "drum-tractor-crow"), new Tuple("cabinet:1/necklace:1/treemap", "star-guitar-mountain"), new Tuple("cabinet:1/onion", "sun-tree-moon"), new Tuple("cabinet:1/onion:1/bars", "mountain-hippo-dog"), new Tuple("cabinet:1/onion:1/cabinet", "cube-bell-book"), new Tuple("cabinet:1/onion:1/dendrogram", "truck-crow-feather"), new Tuple("cabinet:1/onion:1/espalier", "brain-fish-fire"), new Tuple("cabinet:1/onion:1/fan", "cat-drum-horse"), new Tuple("cabinet:1/onion:1/flower", "dog-mountain-flask"), new Tuple("cabinet:1/onion:1/icicle", "tornado-rocket-snowflake"), new Tuple("cabinet:1/onion:1/mosaic", "plane-ship-hippo"), new Tuple("cabinet:1/onion:1/necklace", "umbrella-dice-bomb"), new Tuple("cabinet:1/onion:1/outline", "plug-ambulance-tractor"), new Tuple("cabinet:1/onion:1/pack", "brain-car-tractor"), new Tuple("cabinet:1/onion:1/radial", "bath-drum-ship"), new Tuple("cabinet:1/onion:1/spiral", "tornado-hammer-snowflake"), new Tuple("cabinet:1/onion:1/sunburst", "bicycle-meteor-skull"), new Tuple("cabinet:1/onion:1/tree", "key-bug-bolt"), new Tuple("cabinet:1/onion:1/treemap", "hammer-bug-key"), new Tuple("cabinet:1/outline", "tractor-dice-car"), new Tuple("cabinet:1/outline:1/bars", "ghost-music-plug"), new Tuple("cabinet:1/outline:1/cabinet", "plug-gem-cloud"), new Tuple("cabinet:1/outline:1/dendrogram", "crown-rocket-hammer"), new Tuple("cabinet:1/outline:1/espalier", "mountain-seedling-tree"), new Tuple("cabinet:1/outline:1/fan", "plane-wrench-leaf"), new Tuple("cabinet:1/outline:1/flower", "spider-fish-tornado"), new Tuple("cabinet:1/outline:1/icicle", "cloud-snowflake-bus"), new Tuple("cabinet:1/outline:1/mosaic", "eye-tree-gem"), new Tuple("cabinet:1/outline:1/necklace", "feather-hammer-seedling"), new Tuple("cabinet:1/outline:1/onion", "leaf-bomb-compass"), new Tuple("cabinet:1/outline:1/pack", "leaf-key-compass"), new Tuple("cabinet:1/outline:1/radial", "cat-hammer-gem"), new Tuple("cabinet:1/outline:1/spiral", "star-snowflake-skull"), new Tuple("cabinet:1/outline:1/sunburst", "umbrella-bolt-guitar"), new Tuple("cabinet:1/outline:1/tree", "drum-cube-bath"), new Tuple("cabinet:1/outline:1/treemap", "eye-gear-skull"), new Tuple("cabinet:1/pack", "umbrella-frog-atom"), new Tuple("cabinet:1/pack:1/bars", "flask-ship-seedling"), new Tuple("cabinet:1/pack:1/cabinet", "tractor-gem-bolt"), new Tuple("cabinet:1/pack:1/dendrogram", "fire-star-dice"), new Tuple("cabinet:1/pack:1/espalier", "dragon-rocket-wrench"), new Tuple("cabinet:1/pack:1/fan", "ship-dice-bus"), new Tuple("cabinet:1/pack:1/flower", "dragon-wrench-bell"), new Tuple("cabinet:1/pack:1/icicle", "fire-book-tractor"), new Tuple("cabinet:1/pack:1/mosaic", "rocket-sun-spa"), new Tuple("cabinet:1/pack:1/necklace", "drum-ship-bicycle"), new Tuple("cabinet:1/pack:1/onion", "bicycle-drum-compass"), new Tuple("cabinet:1/pack:1/outline", "skull-meteor-lock"), new Tuple("cabinet:1/pack:1/radial", "hippo-sun-fish"), new Tuple("cabinet:1/pack:1/spiral", "crown-rocket-sun"), new Tuple("cabinet:1/pack:1/sunburst", "crow-cow-horse"), new Tuple("cabinet:1/pack:1/tree", "bolt-flask-bicycle"), new Tuple("cabinet:1/pack:1/treemap", "moon-cow-plane"), new Tuple("cabinet:1/radial", "map-ship-gear"), new Tuple("cabinet:1/radial:1/bars", "hippo-star-cat"), new Tuple("cabinet:1/radial:1/cabinet", "car-spa-bus"), new Tuple("cabinet:1/radial:1/dendrogram", "moon-dice-crow"), new Tuple("cabinet:1/radial:1/espalier", "fire-seedling-star"), new Tuple("cabinet:1/radial:1/fan", "heart-bath-frog"), new Tuple("cabinet:1/radial:1/flower", "bug-map-crown"), new Tuple("cabinet:1/radial:1/icicle", "leaf-dove-crown"), new Tuple("cabinet:1/radial:1/mosaic", "bicycle-ghost-sun"), new Tuple("cabinet:1/radial:1/necklace", "eye-car-skull"), new Tuple("cabinet:1/radial:1/onion", "meteor-tree-horse"), new Tuple("cabinet:1/radial:1/outline", "tractor-spider-umbrella"), new Tuple("cabinet:1/radial:1/pack", "heart-mountain-bath"), new Tuple("cabinet:1/radial:1/spiral", "wrench-tree-truck"), new Tuple("cabinet:1/radial:1/sunburst", "compass-cow-guitar"), new Tuple("cabinet:1/radial:1/tree", "heart-skull-guitar"), new Tuple("cabinet:1/radial:1/treemap", "guitar-truck-horse"), new Tuple("cabinet:1/spiral", "mountain-anchor-gem"), new Tuple("cabinet:1/spiral:1/bars", "tornado-bomb-compass"), new Tuple("cabinet:1/spiral:1/cabinet", "ambulance-ghost-eye"), new Tuple("cabinet:1/spiral:1/dendrogram", "bolt-bicycle-guitar"), new Tuple("cabinet:1/spiral:1/espalier", "atom-lock-anchor"), new Tuple("cabinet:1/spiral:1/fan", "dice-leaf-umbrella"), new Tuple("cabinet:1/spiral:1/flower", "gem-key-plug"), new Tuple("cabinet:1/spiral:1/icicle", "brain-music-cube"), new Tuple("cabinet:1/spiral:1/mosaic", "car-dragon-bug"), new Tuple("cabinet:1/spiral:1/necklace", "moon-cow-cloud"), new Tuple("cabinet:1/spiral:1/onion", "cow-crow-guitar"), new Tuple("cabinet:1/spiral:1/outline", "lock-bicycle-leaf"), new Tuple("cabinet:1/spiral:1/pack", "fire-bath-map"), new Tuple("cabinet:1/spiral:1/radial", "gem-car-bomb"), new Tuple("cabinet:1/spiral:1/sunburst", "bug-skull-fire"), new Tuple("cabinet:1/spiral:1/tree", "key-wrench-hippo"), new Tuple("cabinet:1/spiral:1/treemap", "spider-ambulance-mountain"), new Tuple("cabinet:1/sunburst", "feather-spa-cat"), new Tuple("cabinet:1/sunburst:1/bars", "flask-bath-dragon"), new Tuple("cabinet:1/sunburst:1/cabinet", "map-flask-drum"), new Tuple("cabinet:1/sunburst:1/dendrogram", "plane-star-eye"), new Tuple("cabinet:1/sunburst:1/espalier", "eye-cow-feather"), new Tuple("cabinet:1/sunburst:1/fan", "ambulance-gem-hammer"), new Tuple("cabinet:1/sunburst:1/flower", "anchor-compass-umbrella"), new Tuple("cabinet:1/sunburst:1/icicle", "sun-dog-bus"), new Tuple("cabinet:1/sunburst:1/mosaic", "truck-sun-wrench"), new Tuple("cabinet:1/sunburst:1/necklace", "car-gem-frog"), new Tuple("cabinet:1/sunburst:1/onion", "ship-gear-cow"), new Tuple("cabinet:1/sunburst:1/outline", "hammer-meteor-guitar"), new Tuple("cabinet:1/sunburst:1/pack", "cow-dice-plug"), new Tuple("cabinet:1/sunburst:1/radial", "horse-dice-crown"), new Tuple("cabinet:1/sunburst:1/spiral", "car-tree-cat"), new Tuple("cabinet:1/sunburst:1/tree", "bolt-bomb-dog"), new Tuple("cabinet:1/sunburst:1/treemap", "bicycle-map-horse"), new Tuple("cabinet:1/tree", "guitar-key-gear"), new Tuple("cabinet:1/tree:1/bars", "spa-snowflake-key"), new Tuple("cabinet:1/tree:1/cabinet", "heart-key-atom"), new Tuple("cabinet:1/tree:1/dendrogram", "rocket-dove-compass"), new Tuple("cabinet:1/tree:1/espalier", "dog-compass-dice"), new Tuple("cabinet:1/tree:1/fan", "car-plug-plane"), new Tuple("cabinet:1/tree:1/flower", "spider-gem-spa"), new Tuple("cabinet:1/tree:1/icicle", "snowflake-cow-gear"), new Tuple("cabinet:1/tree:1/mosaic", "bug-sun-tree"), new Tuple("cabinet:1/tree:1/necklace", "bus-plug-hammer"), new Tuple("cabinet:1/tree:1/onion", "hammer-bell-truck"), new Tuple("cabinet:1/tree:1/outline", "tractor-mountain-hippo"), new Tuple("cabinet:1/tree:1/pack", "music-cow-leaf"), new Tuple("cabinet:1/tree:1/radial", "cube-seedling-tractor"), new Tuple("cabinet:1/tree:1/spiral", "wrench-heart-bath"), new Tuple("cabinet:1/tree:1/sunburst", "ship-crow-truck"), new Tuple("cabinet:1/tree:1/treemap", "tornado-tractor-compass"), new Tuple("cabinet:1/treemap", "wrench-tornado-leaf"), new Tuple("cabinet:1/treemap:1/bars", "gear-wrench-car"), new Tuple("cabinet:1/treemap:1/cabinet", "bomb-tractor-bell"), new Tuple("cabinet:1/treemap:1/dendrogram", "compass-horse-dragon"), new Tuple("cabinet:1/treemap:1/espalier", "brain-wrench-eye"), new Tuple("cabinet:1/treemap:1/fan", "cow-drum-compass"), new Tuple("cabinet:1/treemap:1/flower", "leaf-seedling-anchor"), new Tuple("cabinet:1/treemap:1/icicle", "bicycle-tree-feather"), new Tuple("cabinet:1/treemap:1/mosaic", "hippo-bell-rocket"), new Tuple("cabinet:1/treemap:1/necklace", "plane-star-crow"), new Tuple("cabinet:1/treemap:1/onion", "dice-star-heart"), new Tuple("cabinet:1/treemap:1/outline", "brain-cow-rocket"), new Tuple("cabinet:1/treemap:1/pack", "dragon-brain-ambulance"), new Tuple("cabinet:1/treemap:1/radial", "ambulance-hippo-spider"), new Tuple("cabinet:1/treemap:1/spiral", "dice-dragon-book"), new Tuple("cabinet:1/treemap:1/sunburst", "anchor-tractor-heart"), new Tuple("cabinet:1/treemap:1/tree", "flask-ship-star"), new Tuple("cabinet:2/bars", "cloud-ghost-bath"), new Tuple("cabinet:2/dendrogram", "bomb-bath-horse"), new Tuple("cabinet:2/espalier", "bug-key-ship"), new Tuple("cabinet:2/fan", "mountain-seedling-bolt"), new Tuple("cabinet:2/flower", "bicycle-brain-spa"), new Tuple("cabinet:2/icicle", "hippo-map-heart"), new Tuple("cabinet:2/mosaic", "bug-tree-bolt"), new Tuple("cabinet:2/necklace", "cloud-bolt-wrench"), new Tuple("cabinet:2/onion", "car-skull-meteor"), new Tuple("cabinet:2/outline", "star-ghost-crow"), new Tuple("cabinet:2/pack", "lock-crown-plane"), new Tuple("cabinet:2/radial", "lock-music-gem"), new Tuple("cabinet:2/spiral", "moon-feather-horse"), new Tuple("cabinet:2/sunburst", "cow-anchor-cube"), new Tuple("cabinet:2/tree", "tornado-meteor-rocket"), new Tuple("cabinet:2/treemap", "ghost-sun-book"), new Tuple("dendrogram", "moon-hammer-leaf"), new Tuple("dendrogram:1/bars", "eye-bolt-flask"), new Tuple("dendrogram:1/bars:1/cabinet", "fish-seedling-drum"), new Tuple("dendrogram:1/bars:1/dendrogram", "cow-dove-gem"), new Tuple("dendrogram:1/bars:1/espalier", "brain-cat-bus"), new Tuple("dendrogram:1/bars:1/fan", "dove-fire-dice"), new Tuple("dendrogram:1/bars:1/flower", "rocket-star-brain"), new Tuple("dendrogram:1/bars:1/icicle", "spa-hippo-mountain"), new Tuple("dendrogram:1/bars:1/mosaic", "umbrella-gear-fish"), new Tuple("dendrogram:1/bars:1/necklace", "bicycle-seedling-crown"), new Tuple("dendrogram:1/bars:1/onion", "spider-ambulance-dove"), new Tuple("dendrogram:1/bars:1/outline", "book-tree-rocket"), new Tuple("dendrogram:1/bars:1/pack", "lock-eye-star"), new Tuple("dendrogram:1/bars:1/radial", "leaf-spider-guitar"), new Tuple("dendrogram:1/bars:1/spiral", "wrench-guitar-cube"), new Tuple("dendrogram:1/bars:1/sunburst", "meteor-tornado-tractor"), new Tuple("dendrogram:1/bars:1/tree", "leaf-rocket-bath"), new Tuple("dendrogram:1/bars:1/treemap", "bicycle-drum-cube"), new Tuple("dendrogram:1/cabinet", "bell-frog-lock"), new Tuple("dendrogram:1/cabinet:1/bars", "bell-atom-tornado"), new Tuple("dendrogram:1/cabinet:1/dendrogram", "tornado-dove-ambulance"), new Tuple("dendrogram:1/cabinet:1/espalier", "compass-music-fire"), new Tuple("dendrogram:1/cabinet:1/fan", "cat-compass-drum"), new Tuple("dendrogram:1/cabinet:1/flower", "star-gem-truck"), new Tuple("dendrogram:1/cabinet:1/icicle", "cube-meteor-heart"), new Tuple("dendrogram:1/cabinet:1/mosaic", "guitar-skull-dog"), new Tuple("dendrogram:1/cabinet:1/necklace", "guitar-bug-umbrella"), new Tuple("dendrogram:1/cabinet:1/onion", "spider-book-bolt"), new Tuple("dendrogram:1/cabinet:1/outline", "cube-frog-dove"), new Tuple("dendrogram:1/cabinet:1/pack", "ghost-eye-bolt"), new Tuple("dendrogram:1/cabinet:1/radial", "dragon-dog-mountain"), new Tuple("dendrogram:1/cabinet:1/spiral", "wrench-map-hammer"), new Tuple("dendrogram:1/cabinet:1/sunburst", "crow-plug-wrench"), new Tuple("dendrogram:1/cabinet:1/tree", "brain-snowflake-bus"), new Tuple("dendrogram:1/cabinet:1/treemap", "skull-rocket-hippo"), new Tuple("dendrogram:1/espalier", "frog-seedling-fish"), new Tuple("dendrogram:1/espalier:1/bars", "map-horse-leaf"), new Tuple("dendrogram:1/espalier:1/cabinet", "meteor-tornado-car"), new Tuple("dendrogram:1/espalier:1/dendrogram", "bus-bath-car"), new Tuple("dendrogram:1/espalier:1/fan", "cloud-book-hammer"), new Tuple("dendrogram:1/espalier:1/flower", "cube-skull-hammer"), new Tuple("dendrogram:1/espalier:1/icicle", "fire-rocket-bomb"), new Tuple("dendrogram:1/espalier:1/mosaic", "map-dice-leaf"), new Tuple("dendrogram:1/espalier:1/necklace", "gem-sun-seedling"), new Tuple("dendrogram:1/espalier:1/onion", "mountain-hammer-seedling"), new Tuple("dendrogram:1/espalier:1/outline", "bicycle-umbrella-leaf"), new Tuple("dendrogram:1/espalier:1/pack", "lock-fish-music"), new Tuple("dendrogram:1/espalier:1/radial", "dragon-bolt-rocket"), new Tuple("dendrogram:1/espalier:1/spiral", "wrench-plug-ambulance"), new Tuple("dendrogram:1/espalier:1/sunburst", "bath-fire-guitar"), new Tuple("dendrogram:1/espalier:1/tree", "guitar-fire-crow"), new Tuple("dendrogram:1/espalier:1/treemap", "tornado-tree-book"), new Tuple("dendrogram:1/fan", "tractor-compass-bolt"), new Tuple("dendrogram:1/fan:1/bars", "cow-skull-music"), new Tuple("dendrogram:1/fan:1/cabinet", "key-seedling-feather"), new Tuple("dendrogram:1/fan:1/dendrogram", "ship-fish-hippo"), new Tuple("dendrogram:1/fan:1/espalier", "compass-drum-guitar"), new Tuple("dendrogram:1/fan:1/flower", "feather-lock-crown"), new Tuple("dendrogram:1/fan:1/icicle", "umbrella-horse-compass"), new Tuple("dendrogram:1/fan:1/mosaic", "spider-snowflake-horse"), new Tuple("dendrogram:1/fan:1/necklace", "bell-heart-horse"), new Tuple("dendrogram:1/fan:1/onion", "seedling-hammer-moon"), new Tuple("dendrogram:1/fan:1/outline", "wrench-fish-brain"), new Tuple("dendrogram:1/fan:1/pack", "drum-moon-feather"), new Tuple("dendrogram:1/fan:1/radial", "umbrella-cloud-hippo"), new Tuple("dendrogram:1/fan:1/spiral", "crow-tree-tornado"), new Tuple("dendrogram:1/fan:1/sunburst", "crow-book-cow"), new Tuple("dendrogram:1/fan:1/tree", "cat-ghost-gear"), new Tuple("dendrogram:1/fan:1/treemap", "tornado-bicycle-music"), new Tuple("dendrogram:1/flower", "frog-ship-tree"), new Tuple("dendrogram:1/flower:1/bars", "spa-dice-skull"), new Tuple("dendrogram:1/flower:1/cabinet", "horse-cow-snowflake"), new Tuple("dendrogram:1/flower:1/dendrogram", "moon-cat-music"), new Tuple("dendrogram:1/flower:1/espalier", "spa-bell-seedling"), new Tuple("dendrogram:1/flower:1/fan", "dice-key-horse"), new Tuple("dendrogram:1/flower:1/icicle", "mountain-feather-bus"), new Tuple("dendrogram:1/flower:1/mosaic", "bolt-hammer-bus"), new Tuple("dendrogram:1/flower:1/necklace", "rocket-plane-horse"), new Tuple("dendrogram:1/flower:1/onion", "drum-sun-bomb"), new Tuple("dendrogram:1/flower:1/outline", "bath-bus-bolt"), new Tuple("dendrogram:1/flower:1/pack", "bug-bath-bicycle"), new Tuple("dendrogram:1/flower:1/radial", "gear-ghost-spider"), new Tuple("dendrogram:1/flower:1/spiral", "music-ghost-drum"), new Tuple("dendrogram:1/flower:1/sunburst", "ambulance-flask-meteor"), new Tuple("dendrogram:1/flower:1/tree", "meteor-bath-dragon"), new Tuple("dendrogram:1/flower:1/treemap", "cow-fish-moon"), new Tuple("dendrogram:1/icicle", "plane-moon-cube"), new Tuple("dendrogram:1/icicle:1/bars", "drum-hippo-guitar"), new Tuple("dendrogram:1/icicle:1/cabinet", "truck-music-dove"), new Tuple("dendrogram:1/icicle:1/dendrogram", "flask-car-cloud"), new Tuple("dendrogram:1/icicle:1/espalier", "fire-sun-guitar"), new Tuple("dendrogram:1/icicle:1/fan", "crow-frog-tractor"), new Tuple("dendrogram:1/icicle:1/flower", "dice-guitar-skull"), new Tuple("dendrogram:1/icicle:1/mosaic", "lock-spa-ship"), new Tuple("dendrogram:1/icicle:1/necklace", "ship-lock-hippo"), new Tuple("dendrogram:1/icicle:1/onion", "rocket-heart-eye"), new Tuple("dendrogram:1/icicle:1/outline", "bell-dove-spa"), new Tuple("dendrogram:1/icicle:1/pack", "cloud-rocket-hippo"), new Tuple("dendrogram:1/icicle:1/radial", "brain-bath-bolt"), new Tuple("dendrogram:1/icicle:1/spiral", "map-horse-drum"), new Tuple("dendrogram:1/icicle:1/sunburst", "ghost-frog-moon"), new Tuple("dendrogram:1/icicle:1/tree", "ghost-cloud-guitar"), new Tuple("dendrogram:1/icicle:1/treemap", "hippo-dog-spider"), new Tuple("dendrogram:1/mosaic", "frog-cat-skull"), new Tuple("dendrogram:1/mosaic:1/bars", "hammer-cube-meteor"), new Tuple("dendrogram:1/mosaic:1/cabinet", "umbrella-bomb-plug"), new Tuple("dendrogram:1/mosaic:1/dendrogram", "book-dog-eye"), new Tuple("dendrogram:1/mosaic:1/espalier", "drum-wrench-truck"), new Tuple("dendrogram:1/mosaic:1/fan", "frog-spa-fire"), new Tuple("dendrogram:1/mosaic:1/flower", "crow-umbrella-tree"), new Tuple("dendrogram:1/mosaic:1/icicle", "ship-dice-sun"), new Tuple("dendrogram:1/mosaic:1/necklace", "tornado-eye-flask"), new Tuple("dendrogram:1/mosaic:1/onion", "drum-lock-dice"), new Tuple("dendrogram:1/mosaic:1/outline", "crown-spider-tree"), new Tuple("dendrogram:1/mosaic:1/pack", "bell-ghost-drum"), new Tuple("dendrogram:1/mosaic:1/radial", "tornado-ambulance-bicycle"), new Tuple("dendrogram:1/mosaic:1/spiral", "ship-crow-atom"), new Tuple("dendrogram:1/mosaic:1/sunburst", "ambulance-umbrella-dice"), new Tuple("dendrogram:1/mosaic:1/tree", "snowflake-spider-guitar"), new Tuple("dendrogram:1/mosaic:1/treemap", "ghost-skull-gear"), new Tuple("dendrogram:1/necklace", "bug-sun-atom"), new Tuple("dendrogram:1/necklace:1/bars", "frog-cloud-brain"), new Tuple("dendrogram:1/necklace:1/cabinet", "car-dragon-plug"), new Tuple("dendrogram:1/necklace:1/dendrogram", "hippo-gem-umbrella"), new Tuple("dendrogram:1/necklace:1/espalier", "ship-crow-heart"), new Tuple("dendrogram:1/necklace:1/fan", "tree-drum-tornado"), new Tuple("dendrogram:1/necklace:1/flower", "bath-bolt-bomb"), new Tuple("dendrogram:1/necklace:1/icicle", "feather-spider-bolt"), new Tuple("dendrogram:1/necklace:1/mosaic", "horse-plane-tree"), new Tuple("dendrogram:1/necklace:1/onion", "truck-atom-flask"), new Tuple("dendrogram:1/necklace:1/outline", "eye-tree-moon"), new Tuple("dendrogram:1/necklace:1/pack", "book-cat-eye"), new Tuple("dendrogram:1/necklace:1/radial", "ghost-frog-hammer"), new Tuple("dendrogram:1/necklace:1/spiral", "gem-music-map"), new Tuple("dendrogram:1/necklace:1/sunburst", "fish-atom-rocket"), new Tuple("dendrogram:1/necklace:1/tree", "snowflake-fire-star"), new Tuple("dendrogram:1/necklace:1/treemap", "plug-gear-atom"), new Tuple("dendrogram:1/onion", "book-snowflake-ghost"), new Tuple("dendrogram:1/onion:1/bars", "snowflake-skull-atom"), new Tuple("dendrogram:1/onion:1/cabinet", "map-wrench-feather"), new Tuple("dendrogram:1/onion:1/dendrogram", "car-lock-book"), new Tuple("dendrogram:1/onion:1/espalier", "cloud-cube-hippo"), new Tuple("dendrogram:1/onion:1/fan", "star-fish-anchor"), new Tuple("dendrogram:1/onion:1/flower", "car-bath-bicycle"), new Tuple("dendrogram:1/onion:1/icicle", "gem-hammer-bus"), new Tuple("dendrogram:1/onion:1/mosaic", "umbrella-moon-dove"), new Tuple("dendrogram:1/onion:1/necklace", "fire-plane-bug"), new Tuple("dendrogram:1/onion:1/outline", "crown-tractor-drum"), new Tuple("dendrogram:1/onion:1/pack", "leaf-eye-dice"), new Tuple("dendrogram:1/onion:1/radial", "fire-star-dragon"), new Tuple("dendrogram:1/onion:1/spiral", "hammer-bath-bolt"), new Tuple("dendrogram:1/onion:1/sunburst", "skull-gear-gem"), new Tuple("dendrogram:1/onion:1/tree", "heart-snowflake-bath"), new Tuple("dendrogram:1/onion:1/treemap", "ship-horse-heart"), new Tuple("dendrogram:1/outline", "dragon-bus-lock"), new Tuple("dendrogram:1/outline:1/bars", "frog-bug-flask"), new Tuple("dendrogram:1/outline:1/cabinet", "umbrella-flask-ghost"), new Tuple("dendrogram:1/outline:1/dendrogram", "ghost-hippo-tornado"), new Tuple("dendrogram:1/outline:1/espalier", "rocket-bomb-compass"), new Tuple("dendrogram:1/outline:1/fan", "bath-heart-gem"), new Tuple("dendrogram:1/outline:1/flower", "sun-plane-plug"), new Tuple("dendrogram:1/outline:1/icicle", "feather-tractor-book"), new Tuple("dendrogram:1/outline:1/mosaic", "cat-compass-rocket"), new Tuple("dendrogram:1/outline:1/necklace", "cube-bomb-hippo"), new Tuple("dendrogram:1/outline:1/onion", "skull-flask-atom"), new Tuple("dendrogram:1/outline:1/pack", "gear-lock-rocket"), new Tuple("dendrogram:1/outline:1/radial", "flask-bath-mountain"), new Tuple("dendrogram:1/outline:1/spiral", "brain-flask-bicycle"), new Tuple("dendrogram:1/outline:1/sunburst", "map-fish-drum"), new Tuple("dendrogram:1/outline:1/tree", "gem-tree-ambulance"), new Tuple("dendrogram:1/outline:1/treemap", "cube-brain-spider"), new Tuple("dendrogram:1/pack", "plug-leaf-cat"), new Tuple("dendrogram:1/pack:1/bars", "bicycle-hippo-compass"), new Tuple("dendrogram:1/pack:1/cabinet", "music-brain-eye"), new Tuple("dendrogram:1/pack:1/dendrogram", "horse-crown-brain"), new Tuple("dendrogram:1/pack:1/espalier", "drum-tractor-snowflake"), new Tuple("dendrogram:1/pack:1/fan", "compass-cloud-bomb"), new Tuple("dendrogram:1/pack:1/flower", "hammer-hippo-book"), new Tuple("dendrogram:1/pack:1/icicle", "bomb-skull-bicycle"), new Tuple("dendrogram:1/pack:1/mosaic", "leaf-gear-mountain"), new Tuple("dendrogram:1/pack:1/necklace", "crown-crow-ship"), new Tuple("dendrogram:1/pack:1/onion", "dog-dice-snowflake"), new Tuple("dendrogram:1/pack:1/outline", "hippo-dove-anchor"), new Tuple("dendrogram:1/pack:1/radial", "cube-hippo-map"), new Tuple("dendrogram:1/pack:1/spiral", "dragon-atom-music"), new Tuple("dendrogram:1/pack:1/sunburst", "seedling-heart-book"), new Tuple("dendrogram:1/pack:1/tree", "car-crow-hippo"), new Tuple("dendrogram:1/pack:1/treemap", "feather-gear-bus"), new Tuple("dendrogram:1/radial", "mountain-bug-ship"), new Tuple("dendrogram:1/radial:1/bars", "mountain-drum-atom"), new Tuple("dendrogram:1/radial:1/cabinet", "heart-plane-cat"), new Tuple("dendrogram:1/radial:1/dendrogram", "lock-dove-star"), new Tuple("dendrogram:1/radial:1/espalier", "brain-heart-bath"), new Tuple("dendrogram:1/radial:1/fan", "snowflake-bath-music"), new Tuple("dendrogram:1/radial:1/flower", "sun-bomb-eye"), new Tuple("dendrogram:1/radial:1/icicle", "gem-crown-fish"), new Tuple("dendrogram:1/radial:1/mosaic", "ambulance-leaf-anchor"), new Tuple("dendrogram:1/radial:1/necklace", "gem-rocket-bus"), new Tuple("dendrogram:1/radial:1/onion", "bath-frog-ghost"), new Tuple("dendrogram:1/radial:1/outline", "tree-truck-dragon"), new Tuple("dendrogram:1/radial:1/pack", "plug-bug-bell"), new Tuple("dendrogram:1/radial:1/spiral", "gem-compass-spider"), new Tuple("dendrogram:1/radial:1/sunburst", "gem-bus-wrench"), new Tuple("dendrogram:1/radial:1/tree", "dog-tornado-map"), new Tuple("dendrogram:1/radial:1/treemap", "meteor-tractor-dice"), new Tuple("dendrogram:1/spiral", "cat-star-bus"), new Tuple("dendrogram:1/spiral:1/bars", "bell-bomb-heart"), new Tuple("dendrogram:1/spiral:1/cabinet", "guitar-seedling-tree"), new Tuple("dendrogram:1/spiral:1/dendrogram", "dice-rocket-tree"), new Tuple("dendrogram:1/spiral:1/espalier", "gem-bug-wrench"), new Tuple("dendrogram:1/spiral:1/fan", "bicycle-atom-brain"), new Tuple("dendrogram:1/spiral:1/flower", "gear-fish-mountain"), new Tuple("dendrogram:1/spiral:1/icicle", "compass-leaf-seedling"), new Tuple("dendrogram:1/spiral:1/mosaic", "cloud-flask-plug"), new Tuple("dendrogram:1/spiral:1/necklace", "crow-gear-dice"), new Tuple("dendrogram:1/spiral:1/onion", "horse-crow-crown"), new Tuple("dendrogram:1/spiral:1/outline", "flask-heart-cow"), new Tuple("dendrogram:1/spiral:1/pack", "music-drum-guitar"), new Tuple("dendrogram:1/spiral:1/radial", "music-brain-dog"), new Tuple("dendrogram:1/spiral:1/sunburst", "seedling-dragon-meteor"), new Tuple("dendrogram:1/spiral:1/tree", "wrench-frog-meteor"), new Tuple("dendrogram:1/spiral:1/treemap", "leaf-seedling-wrench"), new Tuple("dendrogram:1/sunburst", "leaf-heart-tree"), new Tuple("dendrogram:1/sunburst:1/bars", "dog-anchor-book"), new Tuple("dendrogram:1/sunburst:1/cabinet", "guitar-heart-umbrella"), new Tuple("dendrogram:1/sunburst:1/dendrogram", "star-wrench-ghost"), new Tuple("dendrogram:1/sunburst:1/espalier", "fire-hammer-spider"), new Tuple("dendrogram:1/sunburst:1/fan", "bath-heart-moon"), new Tuple("dendrogram:1/sunburst:1/flower", "bomb-bicycle-cat"), new Tuple("dendrogram:1/sunburst:1/icicle", "cloud-atom-dragon"), new Tuple("dendrogram:1/sunburst:1/mosaic", "cat-key-heart"), new Tuple("dendrogram:1/sunburst:1/necklace", "cat-flask-spa"), new Tuple("dendrogram:1/sunburst:1/onion", "snowflake-guitar-skull"), new Tuple("dendrogram:1/sunburst:1/outline", "leaf-truck-crow"), new Tuple("dendrogram:1/sunburst:1/pack", "car-ambulance-dragon"), new Tuple("dendrogram:1/sunburst:1/radial", "frog-rocket-brain"), new Tuple("dendrogram:1/sunburst:1/spiral", "atom-bell-cat"), new Tuple("dendrogram:1/sunburst:1/tree", "dog-ship-plane"), new Tuple("dendrogram:1/sunburst:1/treemap", "brain-drum-lock"), new Tuple("dendrogram:1/tree", "fish-guitar-feather"), new Tuple("dendrogram:1/tree:1/bars", "bicycle-heart-mountain"), new Tuple("dendrogram:1/tree:1/cabinet", "rocket-ship-frog"), new Tuple("dendrogram:1/tree:1/dendrogram", "dog-brain-star"), new Tuple("dendrogram:1/tree:1/espalier", "skull-moon-sun"), new Tuple("dendrogram:1/tree:1/fan", "drum-flask-bomb"), new Tuple("dendrogram:1/tree:1/flower", "dice-meteor-eye"), new Tuple("dendrogram:1/tree:1/icicle", "ambulance-horse-fish"), new Tuple("dendrogram:1/tree:1/mosaic", "book-moon-bus"), new Tuple("dendrogram:1/tree:1/necklace", "book-bomb-heart"), new Tuple("dendrogram:1/tree:1/onion", "frog-atom-bug"), new Tuple("dendrogram:1/tree:1/outline", "heart-hammer-dice"), new Tuple("dendrogram:1/tree:1/pack", "truck-gear-snowflake"), new Tuple("dendrogram:1/tree:1/radial", "bolt-star-ambulance"), new Tuple("dendrogram:1/tree:1/spiral", "brain-plug-map"), new Tuple("dendrogram:1/tree:1/sunburst", "cube-bug-map"), new Tuple("dendrogram:1/tree:1/treemap", "drum-anchor-gear"), new Tuple("dendrogram:1/treemap", "crown-fire-frog"), new Tuple("dendrogram:1/treemap:1/bars", "bolt-brain-bicycle"), new Tuple("dendrogram:1/treemap:1/cabinet", "spa-hammer-fish"), new Tuple("dendrogram:1/treemap:1/dendrogram", "tornado-dice-key"), new Tuple("dendrogram:1/treemap:1/espalier", "feather-bell-cow"), new Tuple("dendrogram:1/treemap:1/fan", "music-spider-hippo"), new Tuple("dendrogram:1/treemap:1/flower", "wrench-dog-skull"), new Tuple("dendrogram:1/treemap:1/icicle", "hippo-anchor-skull"), new Tuple("dendrogram:1/treemap:1/mosaic", "bolt-meteor-skull"), new Tuple("dendrogram:1/treemap:1/necklace", "bicycle-meteor-horse"), new Tuple("dendrogram:1/treemap:1/onion", "key-snowflake-wrench"), new Tuple("dendrogram:1/treemap:1/outline", "crown-flask-skull"), new Tuple("dendrogram:1/treemap:1/pack", "ghost-anchor-wrench"), new Tuple("dendrogram:1/treemap:1/radial", "flask-gear-eye"), new Tuple("dendrogram:1/treemap:1/spiral", "spider-gear-atom"), new Tuple("dendrogram:1/treemap:1/sunburst", "dragon-drum-sun"), new Tuple("dendrogram:1/treemap:1/tree", "cube-umbrella-star"), new Tuple("dendrogram:2/bars", "hippo-dice-gear"), new Tuple("dendrogram:2/cabinet", "hammer-drum-ship"), new Tuple("dendrogram:2/espalier", "umbrella-bug-horse"), new Tuple("dendrogram:2/fan", "truck-ghost-wrench"), new Tuple("dendrogram:2/flower", "lock-ship-bus"), new Tuple("dendrogram:2/icicle", "heart-skull-tornado"), new Tuple("dendrogram:2/mosaic", "feather-bus-meteor"), new Tuple("dendrogram:2/necklace", "star-rocket-mountain"), new Tuple("dendrogram:2/onion", "gem-dove-lock"), new Tuple("dendrogram:2/outline", "gem-spa-ship"), new Tuple("dendrogram:2/pack", "ship-gem-frog"), new Tuple("dendrogram:2/radial", "dice-horse-flask"), new Tuple("dendrogram:2/spiral", "bug-bicycle-ambulance"), new Tuple("dendrogram:2/sunburst", "dragon-bus-flask"), new Tuple("dendrogram:2/tree", "eye-spa-bell"), new Tuple("dendrogram:2/treemap", "bug-bath-gear"), new Tuple("espalier", "gear-ambulance-tractor"), new Tuple("espalier:1/bars", "cow-truck-cloud"), new Tuple("espalier:1/bars:1/cabinet", "bomb-cube-ambulance"), new Tuple("espalier:1/bars:1/dendrogram", "lock-music-brain"), new Tuple("espalier:1/bars:1/espalier", "bomb-dog-seedling"), new Tuple("espalier:1/bars:1/fan", "gem-dice-compass"), new Tuple("espalier:1/bars:1/flower", "feather-rocket-car"), new Tuple("espalier:1/bars:1/icicle", "cow-tornado-crown"), new Tuple("espalier:1/bars:1/mosaic", "heart-bell-spa"), new Tuple("espalier:1/bars:1/necklace", "hippo-feather-tractor"), new Tuple("espalier:1/bars:1/onion", "seedling-cloud-frog"), new Tuple("espalier:1/bars:1/outline", "bus-dove-crow"), new Tuple("espalier:1/bars:1/pack", "compass-ghost-key"), new Tuple("espalier:1/bars:1/radial", "guitar-bell-hammer"), new Tuple("espalier:1/bars:1/spiral", "fish-horse-spa"), new Tuple("espalier:1/bars:1/sunburst", "dove-gem-hippo"), new Tuple("espalier:1/bars:1/tree", "ghost-hammer-cat"), new Tuple("espalier:1/bars:1/treemap", "mountain-dice-bicycle"), new Tuple("espalier:1/cabinet", "bath-wrench-frog"), new Tuple("espalier:1/cabinet:1/bars", "ambulance-ship-crow"), new Tuple("espalier:1/cabinet:1/dendrogram", "bolt-music-bus"), new Tuple("espalier:1/cabinet:1/espalier", "moon-ambulance-tree"), new Tuple("espalier:1/cabinet:1/fan", "cat-bus-crow"), new Tuple("espalier:1/cabinet:1/flower", "lock-snowflake-frog"), new Tuple("espalier:1/cabinet:1/icicle", "atom-bath-leaf"), new Tuple("espalier:1/cabinet:1/mosaic", "truck-key-fish"), new Tuple("espalier:1/cabinet:1/necklace", "eye-tree-rocket"), new Tuple("espalier:1/cabinet:1/onion", "cube-brain-bolt"), new Tuple("espalier:1/cabinet:1/outline", "spa-mountain-meteor"), new Tuple("espalier:1/cabinet:1/pack", "guitar-mountain-eye"), new Tuple("espalier:1/cabinet:1/radial", "star-seedling-dragon"), new Tuple("espalier:1/cabinet:1/spiral", "flask-bomb-bath"), new Tuple("espalier:1/cabinet:1/sunburst", "cat-key-frog"), new Tuple("espalier:1/cabinet:1/tree", "key-guitar-feather"), new Tuple("espalier:1/cabinet:1/treemap", "brain-bus-spider"), new Tuple("espalier:1/dendrogram", "key-hippo-horse"), new Tuple("espalier:1/dendrogram:1/bars", "flask-truck-book"), new Tuple("espalier:1/dendrogram:1/cabinet", "anchor-seedling-tractor"), new Tuple("espalier:1/dendrogram:1/espalier", "fish-key-dog"), new Tuple("espalier:1/dendrogram:1/fan", "hippo-cow-feather"), new Tuple("espalier:1/dendrogram:1/flower", "crow-tree-cat"), new Tuple("espalier:1/dendrogram:1/icicle", "ship-tractor-eye"), new Tuple("espalier:1/dendrogram:1/mosaic", "hippo-guitar-cat"), new Tuple("espalier:1/dendrogram:1/necklace", "bell-spider-mountain"), new Tuple("espalier:1/dendrogram:1/onion", "crown-hammer-map"), new Tuple("espalier:1/dendrogram:1/outline", "bath-leaf-moon"), new Tuple("espalier:1/dendrogram:1/pack", "cat-crow-moon"), new Tuple("espalier:1/dendrogram:1/radial", "tornado-crow-bolt"), new Tuple("espalier:1/dendrogram:1/spiral", "ship-atom-umbrella"), new Tuple("espalier:1/dendrogram:1/sunburst", "fire-lock-truck"), new Tuple("espalier:1/dendrogram:1/tree", "dove-bicycle-tractor"), new Tuple("espalier:1/dendrogram:1/treemap", "star-brain-music"), new Tuple("espalier:1/fan", "cube-bomb-bug"), new Tuple("espalier:1/fan:1/bars", "tree-seedling-bath"), new Tuple("espalier:1/fan:1/cabinet", "moon-dragon-bath"), new Tuple("espalier:1/fan:1/dendrogram", "anchor-meteor-bomb"), new Tuple("espalier:1/fan:1/espalier", "dragon-bath-bomb"), new Tuple("espalier:1/fan:1/flower", "ambulance-brain-dog"), new Tuple("espalier:1/fan:1/icicle", "music-mountain-crown"), new Tuple("espalier:1/fan:1/mosaic", "leaf-bell-truck"), new Tuple("espalier:1/fan:1/necklace", "bug-music-eye"), new Tuple("espalier:1/fan:1/onion", "spider-key-fish"), new Tuple("espalier:1/fan:1/outline", "plug-moon-drum"), new Tuple("espalier:1/fan:1/pack", "crown-skull-leaf"), new Tuple("espalier:1/fan:1/radial", "umbrella-flask-tree"), new Tuple("espalier:1/fan:1/spiral", "truck-dragon-fish"), new Tuple("espalier:1/fan:1/sunburst", "fire-drum-bolt"), new Tuple("espalier:1/fan:1/tree", "music-bell-heart"), new Tuple("espalier:1/fan:1/treemap", "horse-ship-sun"), new Tuple("espalier:1/flower", "eye-seedling-cow"), new Tuple("espalier:1/flower:1/bars", "ship-spa-anchor"), new Tuple("espalier:1/flower:1/cabinet", "skull-plane-hammer"), new Tuple("espalier:1/flower:1/dendrogram", "compass-leaf-eye"), new Tuple("espalier:1/flower:1/espalier", "plug-ghost-bell"), new Tuple("espalier:1/flower:1/fan", "compass-car-meteor"), new Tuple("espalier:1/flower:1/icicle", "seedling-dove-spa"), new Tuple("espalier:1/flower:1/mosaic", "music-ship-mountain"), new Tuple("espalier:1/flower:1/necklace", "horse-crown-bolt"), new Tuple("espalier:1/flower:1/onion", "lock-bus-flask"), new Tuple("espalier:1/flower:1/outline", "hammer-tree-feather"), new Tuple("espalier:1/flower:1/pack", "seedling-cloud-dice"), new Tuple("espalier:1/flower:1/radial", "mountain-lock-hammer"), new Tuple("espalier:1/flower:1/spiral", "atom-snowflake-cow"), new Tuple("espalier:1/flower:1/sunburst", "gear-seedling-cat"), new Tuple("espalier:1/flower:1/tree", "map-dove-plug"), new Tuple("espalier:1/flower:1/treemap", "fish-cube-dog"), new Tuple("espalier:1/icicle", "fish-bicycle-wrench"), new Tuple("espalier:1/icicle:1/bars", "anchor-plane-skull"), new Tuple("espalier:1/icicle:1/cabinet", "snowflake-fish-bolt"), new Tuple("espalier:1/icicle:1/dendrogram", "ghost-crow-ambulance"), new Tuple("espalier:1/icicle:1/espalier", "ship-plane-ambulance"), new Tuple("espalier:1/icicle:1/fan", "bus-horse-drum"), new Tuple("espalier:1/icicle:1/flower", "bicycle-book-eye"), new Tuple("espalier:1/icicle:1/mosaic", "truck-anchor-book"), new Tuple("espalier:1/icicle:1/necklace", "cloud-gear-rocket"), new Tuple("espalier:1/icicle:1/onion", "cloud-eye-book"), new Tuple("espalier:1/icicle:1/outline", "horse-music-hippo"), new Tuple("espalier:1/icicle:1/pack", "guitar-moon-eye"), new Tuple("espalier:1/icicle:1/radial", "mountain-dog-gear"), new Tuple("espalier:1/icicle:1/spiral", "mountain-crow-bath"), new Tuple("espalier:1/icicle:1/sunburst", "cow-dog-bolt"), new Tuple("espalier:1/icicle:1/tree", "spider-bell-atom"), new Tuple("espalier:1/icicle:1/treemap", "frog-snowflake-bus"), new Tuple("espalier:1/mosaic", "cloud-bath-anchor"), new Tuple("espalier:1/mosaic:1/bars", "drum-crow-heart"), new Tuple("espalier:1/mosaic:1/cabinet", "atom-horse-hippo"), new Tuple("espalier:1/mosaic:1/dendrogram", "star-heart-car"), new Tuple("espalier:1/mosaic:1/espalier", "plug-eye-fish"), new Tuple("espalier:1/mosaic:1/fan", "cube-fish-compass"), new Tuple("espalier:1/mosaic:1/flower", "heart-sun-cloud"), new Tuple("espalier:1/mosaic:1/icicle", "meteor-flask-anchor"), new Tuple("espalier:1/mosaic:1/necklace", "bath-fish-meteor"), new Tuple("espalier:1/mosaic:1/onion", "dragon-tractor-star"), new Tuple("espalier:1/mosaic:1/outline", "bug-dice-fish"), new Tuple("espalier:1/mosaic:1/pack", "flask-bell-bug"), new Tuple("espalier:1/mosaic:1/radial", "umbrella-mountain-compass"), new Tuple("espalier:1/mosaic:1/spiral", "bomb-book-spa"), new Tuple("espalier:1/mosaic:1/sunburst", "umbrella-ambulance-tractor"), new Tuple("espalier:1/mosaic:1/tree", "bug-sun-lock"), new Tuple("espalier:1/mosaic:1/treemap", "brain-frog-hammer"), new Tuple("espalier:1/necklace", "spider-music-tornado"), new Tuple("espalier:1/necklace:1/bars", "spider-music-bicycle"), new Tuple("espalier:1/necklace:1/cabinet", "sun-gear-wrench"), new Tuple("espalier:1/necklace:1/dendrogram", "heart-music-crown"), new Tuple("espalier:1/necklace:1/espalier", "leaf-plane-ghost"), new Tuple("espalier:1/necklace:1/fan", "tree-meteor-bomb"), new Tuple("espalier:1/necklace:1/flower", "plane-frog-spa"), new Tuple("espalier:1/necklace:1/icicle", "horse-cat-seedling"), new Tuple("espalier:1/necklace:1/mosaic", "umbrella-brain-tractor"), new Tuple("espalier:1/necklace:1/onion", "flask-anchor-atom"), new Tuple("espalier:1/necklace:1/outline", "car-bicycle-truck"), new Tuple("espalier:1/necklace:1/pack", "drum-truck-bolt"), new Tuple("espalier:1/necklace:1/radial", "fish-gem-cat"), new Tuple("espalier:1/necklace:1/spiral", "heart-meteor-moon"), new Tuple("espalier:1/necklace:1/sunburst", "mountain-flask-leaf"), new Tuple("espalier:1/necklace:1/tree", "gear-leaf-skull"), new Tuple("espalier:1/necklace:1/treemap", "seedling-rocket-car"), new Tuple("espalier:1/onion", "snowflake-fish-crown"), new Tuple("espalier:1/onion:1/bars", "snowflake-tornado-map"), new Tuple("espalier:1/onion:1/cabinet", "book-leaf-car"), new Tuple("espalier:1/onion:1/dendrogram", "bomb-cloud-atom"), new Tuple("espalier:1/onion:1/espalier", "bomb-brain-cloud"), new Tuple("espalier:1/onion:1/fan", "plane-fire-lock"), new Tuple("espalier:1/onion:1/flower", "crown-plane-truck"), new Tuple("espalier:1/onion:1/icicle", "hammer-star-truck"), new Tuple("espalier:1/onion:1/mosaic", "book-gem-umbrella"), new Tuple("espalier:1/onion:1/necklace", "key-ambulance-gear"), new Tuple("espalier:1/onion:1/outline", "dragon-rocket-feather"), new Tuple("espalier:1/onion:1/pack", "eye-heart-wrench"), new Tuple("espalier:1/onion:1/radial", "tornado-spider-feather"), new Tuple("espalier:1/onion:1/spiral", "eye-dove-sun"), new Tuple("espalier:1/onion:1/sunburst", "dove-gear-gem"), new Tuple("espalier:1/onion:1/tree", "bell-music-bomb"), new Tuple("espalier:1/onion:1/treemap", "bug-guitar-sun"), new Tuple("espalier:1/outline", "bicycle-tornado-feather"), new Tuple("espalier:1/outline:1/bars", "fish-ghost-spider"), new Tuple("espalier:1/outline:1/cabinet", "ship-dragon-skull"), new Tuple("espalier:1/outline:1/dendrogram", "atom-cat-plane"), new Tuple("espalier:1/outline:1/espalier", "star-leaf-dragon"), new Tuple("espalier:1/outline:1/fan", "rocket-umbrella-music"), new Tuple("espalier:1/outline:1/flower", "drum-spa-fire"), new Tuple("espalier:1/outline:1/icicle", "tornado-cube-bomb"), new Tuple("espalier:1/outline:1/mosaic", "ship-hammer-meteor"), new Tuple("espalier:1/outline:1/necklace", "gem-guitar-atom"), new Tuple("espalier:1/outline:1/onion", "star-key-moon"), new Tuple("espalier:1/outline:1/pack", "gear-hippo-cow"), new Tuple("espalier:1/outline:1/radial", "seedling-cloud-ship"), new Tuple("espalier:1/outline:1/spiral", "cloud-bicycle-plane"), new Tuple("espalier:1/outline:1/sunburst", "rocket-bus-bomb"), new Tuple("espalier:1/outline:1/tree", "mountain-plug-crow"), new Tuple("espalier:1/outline:1/treemap", "seedling-feather-tornado"), new Tuple("espalier:1/pack", "tree-anchor-moon"), new Tuple("espalier:1/pack:1/bars", "eye-snowflake-book"), new Tuple("espalier:1/pack:1/cabinet", "wrench-fire-ambulance"), new Tuple("espalier:1/pack:1/dendrogram", "dove-wrench-bomb"), new Tuple("espalier:1/pack:1/espalier", "guitar-crow-music"), new Tuple("espalier:1/pack:1/fan", "crown-book-cow"), new Tuple("espalier:1/pack:1/flower", "eye-feather-mountain"), new Tuple("espalier:1/pack:1/icicle", "spa-feather-dice"), new Tuple("espalier:1/pack:1/mosaic", "umbrella-plug-dice"), new Tuple("espalier:1/pack:1/necklace", "tractor-spider-rocket"), new Tuple("espalier:1/pack:1/onion", "dog-cube-music"), new Tuple("espalier:1/pack:1/outline", "guitar-sun-star"), new Tuple("espalier:1/pack:1/radial", "leaf-dog-bath"), new Tuple("espalier:1/pack:1/spiral", "dragon-spider-flask"), new Tuple("espalier:1/pack:1/sunburst", "map-mountain-spa"), new Tuple("espalier:1/pack:1/tree", "cube-mountain-gem"), new Tuple("espalier:1/pack:1/treemap", "flask-lock-dice"), new Tuple("espalier:1/radial", "gem-moon-music"), new Tuple("espalier:1/radial:1/bars", "dog-gear-guitar"), new Tuple("espalier:1/radial:1/cabinet", "cat-bolt-ghost"), new Tuple("espalier:1/radial:1/dendrogram", "tree-fire-tornado"), new Tuple("espalier:1/radial:1/espalier", "eye-compass-seedling"), new Tuple("espalier:1/radial:1/fan", "dove-compass-crow"), new Tuple("espalier:1/radial:1/flower", "cloud-frog-guitar"), new Tuple("espalier:1/radial:1/icicle", "spider-umbrella-anchor"), new Tuple("espalier:1/radial:1/mosaic", "bell-bug-bolt"), new Tuple("espalier:1/radial:1/necklace", "spa-flask-gear"), new Tuple("espalier:1/radial:1/onion", "gem-ghost-car"), new Tuple("espalier:1/radial:1/outline", "mountain-guitar-tornado"), new Tuple("espalier:1/radial:1/pack", "tornado-eye-meteor"), new Tuple("espalier:1/radial:1/spiral", "eye-key-star"), new Tuple("espalier:1/radial:1/sunburst", "snowflake-cow-bicycle"), new Tuple("espalier:1/radial:1/tree", "cow-crow-bell"), new Tuple("espalier:1/radial:1/treemap", "compass-sun-crown"), new Tuple("espalier:1/spiral", "dog-tractor-bus"), new Tuple("espalier:1/spiral:1/bars", "cloud-rocket-dog"), new Tuple("espalier:1/spiral:1/cabinet", "wrench-ambulance-compass"), new Tuple("espalier:1/spiral:1/dendrogram", "fire-truck-wrench"), new Tuple("espalier:1/spiral:1/espalier", "gear-anchor-bomb"), new Tuple("espalier:1/spiral:1/fan", "bicycle-horse-fire"), new Tuple("espalier:1/spiral:1/flower", "dove-sun-atom"), new Tuple("espalier:1/spiral:1/icicle", "umbrella-drum-map"), new Tuple("espalier:1/spiral:1/mosaic", "crow-book-bolt"), new Tuple("espalier:1/spiral:1/necklace", "moon-umbrella-wrench"), new Tuple("espalier:1/spiral:1/onion", "dragon-cloud-dog"), new Tuple("espalier:1/spiral:1/outline", "fire-cloud-book"), new Tuple("espalier:1/spiral:1/pack", "map-anchor-star"), new Tuple("espalier:1/spiral:1/radial", "hammer-eye-hippo"), new Tuple("espalier:1/spiral:1/sunburst", "cube-skull-fish"), new Tuple("espalier:1/spiral:1/tree", "compass-bicycle-star"), new Tuple("espalier:1/spiral:1/treemap", "star-feather-key"), new Tuple("espalier:1/sunburst", "brain-crown-map"), new Tuple("espalier:1/sunburst:1/bars", "gear-drum-rocket"), new Tuple("espalier:1/sunburst:1/cabinet", "cloud-anchor-hippo"), new Tuple("espalier:1/sunburst:1/dendrogram", "frog-spider-dove"), new Tuple("espalier:1/sunburst:1/espalier", "cow-umbrella-dove"), new Tuple("espalier:1/sunburst:1/fan", "spa-hammer-atom"), new Tuple("espalier:1/sunburst:1/flower", "bicycle-bug-eye"), new Tuple("espalier:1/sunburst:1/icicle", "car-drum-horse"), new Tuple("espalier:1/sunburst:1/mosaic", "drum-cube-crown"), new Tuple("espalier:1/sunburst:1/necklace", "plane-bicycle-tractor"), new Tuple("espalier:1/sunburst:1/onion", "bomb-leaf-cube"), new Tuple("espalier:1/sunburst:1/outline", "bus-bath-cloud"), new Tuple("espalier:1/sunburst:1/pack", "music-hammer-guitar"), new Tuple("espalier:1/sunburst:1/radial", "tree-dragon-crown"), new Tuple("espalier:1/sunburst:1/spiral", "skull-bug-guitar"), new Tuple("espalier:1/sunburst:1/tree", "key-spa-mountain"), new Tuple("espalier:1/sunburst:1/treemap", "dice-bell-eye"), new Tuple("espalier:1/tree", "dice-bus-moon"), new Tuple("espalier:1/tree:1/bars", "crown-bolt-tractor"), new Tuple("espalier:1/tree:1/cabinet", "plug-star-bug"), new Tuple("espalier:1/tree:1/dendrogram", "tractor-bicycle-map"), new Tuple("espalier:1/tree:1/espalier", "atom-brain-frog"), new Tuple("espalier:1/tree:1/fan", "fire-horse-umbrella"), new Tuple("espalier:1/tree:1/flower", "leaf-hippo-anchor"), new Tuple("espalier:1/tree:1/icicle", "flask-umbrella-wrench"), new Tuple("espalier:1/tree:1/mosaic", "dragon-anchor-feather"), new Tuple("espalier:1/tree:1/necklace", "eye-star-guitar"), new Tuple("espalier:1/tree:1/onion", "frog-horse-umbrella"), new Tuple("espalier:1/tree:1/outline", "tractor-dog-fish"), new Tuple("espalier:1/tree:1/pack", "sun-atom-feather"), new Tuple("espalier:1/tree:1/radial", "drum-wrench-plane"), new Tuple("espalier:1/tree:1/spiral", "mountain-dragon-crow"), new Tuple("espalier:1/tree:1/sunburst", "music-bell-wrench"), new Tuple("espalier:1/tree:1/treemap", "snowflake-mountain-dragon"), new Tuple("espalier:1/treemap", "key-car-snowflake"), new Tuple("espalier:1/treemap:1/bars", "moon-sun-car"), new Tuple("espalier:1/treemap:1/cabinet", "spa-dove-fire"), new Tuple("espalier:1/treemap:1/dendrogram", "dice-tree-sun"), new Tuple("espalier:1/treemap:1/espalier", "feather-spa-cloud"), new Tuple("espalier:1/treemap:1/fan", "feather-book-ship"), new Tuple("espalier:1/treemap:1/flower", "meteor-bug-horse"), new Tuple("espalier:1/treemap:1/icicle", "dove-horse-dragon"), new Tuple("espalier:1/treemap:1/mosaic", "bath-spider-dragon"), new Tuple("espalier:1/treemap:1/necklace", "gem-tree-bicycle"), new Tuple("espalier:1/treemap:1/onion", "cat-rocket-wrench"), new Tuple("espalier:1/treemap:1/outline", "bath-gem-feather"), new Tuple("espalier:1/treemap:1/pack", "bath-tree-guitar"), new Tuple("espalier:1/treemap:1/radial", "key-fish-bicycle"), new Tuple("espalier:1/treemap:1/spiral", "gem-lock-tractor"), new Tuple("espalier:1/treemap:1/sunburst", "plane-lock-bicycle"), new Tuple("espalier:1/treemap:1/tree", "lock-drum-anchor"), new Tuple("espalier:2/bars", "car-guitar-feather"), new Tuple("espalier:2/cabinet", "atom-music-star"), new Tuple("espalier:2/dendrogram", "music-meteor-rocket"), new Tuple("espalier:2/fan", "plane-eye-cat"), new Tuple("espalier:2/flower", "truck-map-leaf"), new Tuple("espalier:2/icicle", "drum-cube-gem"), new Tuple("espalier:2/mosaic", "brain-bug-key"), new Tuple("espalier:2/necklace", "snowflake-plane-fish"), new Tuple("espalier:2/onion", "star-plane-book"), new Tuple("espalier:2/outline", "bug-sun-music"), new Tuple("espalier:2/pack", "wrench-crow-brain"), new Tuple("espalier:2/radial", "dog-hammer-ghost"), new Tuple("espalier:2/spiral", "skull-bolt-lock"), new Tuple("espalier:2/sunburst", "map-atom-tree"), new Tuple("espalier:2/tree", "mountain-guitar-compass"), new Tuple("espalier:2/treemap", "map-moon-hammer"), new Tuple("fan", "ambulance-bolt-gem"), new Tuple("fan:1/bars", "compass-snowflake-wrench"), new Tuple("fan:1/bars:1/cabinet", "map-book-lock"), new Tuple("fan:1/bars:1/dendrogram", "dice-dove-wrench"), new Tuple("fan:1/bars:1/espalier", "tornado-feather-car"), new Tuple("fan:1/bars:1/fan", "feather-anchor-dog"), new Tuple("fan:1/bars:1/flower", "dove-cloud-lock"), new Tuple("fan:1/bars:1/icicle", "hammer-leaf-ghost"), new Tuple("fan:1/bars:1/mosaic", "gear-ship-horse"), new Tuple("fan:1/bars:1/necklace", "snowflake-moon-plug"), new Tuple("fan:1/bars:1/onion", "anchor-umbrella-tree"), new Tuple("fan:1/bars:1/outline", "gear-bug-star"), new Tuple("fan:1/bars:1/pack", "moon-brain-meteor"), new Tuple("fan:1/bars:1/radial", "gem-eye-crown"), new Tuple("fan:1/bars:1/spiral", "dog-eye-mountain"), new Tuple("fan:1/bars:1/sunburst", "music-brain-tree"), new Tuple("fan:1/bars:1/tree", "spider-bug-umbrella"), new Tuple("fan:1/bars:1/treemap", "meteor-skull-heart"), new Tuple("fan:1/cabinet", "bicycle-gem-eye"), new Tuple("fan:1/cabinet:1/bars", "dragon-bath-sun"), new Tuple("fan:1/cabinet:1/dendrogram", "ambulance-music-eye"), new Tuple("fan:1/cabinet:1/espalier", "anchor-fire-seedling"), new Tuple("fan:1/cabinet:1/fan", "wrench-drum-frog"), new Tuple("fan:1/cabinet:1/flower", "moon-music-key"), new Tuple("fan:1/cabinet:1/icicle", "fish-cow-truck"), new Tuple("fan:1/cabinet:1/mosaic", "seedling-dragon-plug"), new Tuple("fan:1/cabinet:1/necklace", "bath-bicycle-dove"), new Tuple("fan:1/cabinet:1/onion", "ghost-spa-brain"), new Tuple("fan:1/cabinet:1/outline", "umbrella-plug-bell"), new Tuple("fan:1/cabinet:1/pack", "eye-leaf-mountain"), new Tuple("fan:1/cabinet:1/radial", "sun-cube-map"), new Tuple("fan:1/cabinet:1/spiral", "leaf-sun-umbrella"), new Tuple("fan:1/cabinet:1/sunburst", "spider-drum-seedling"), new Tuple("fan:1/cabinet:1/tree", "cow-spider-key"), new Tuple("fan:1/cabinet:1/treemap", "bomb-lock-feather"), new Tuple("fan:1/dendrogram", "bug-gear-compass"), new Tuple("fan:1/dendrogram:1/bars", "compass-ghost-drum"), new Tuple("fan:1/dendrogram:1/cabinet", "car-heart-ambulance"), new Tuple("fan:1/dendrogram:1/espalier", "key-ship-rocket"), new Tuple("fan:1/dendrogram:1/fan", "bus-leaf-drum"), new Tuple("fan:1/dendrogram:1/flower", "frog-cloud-fish"), new Tuple("fan:1/dendrogram:1/icicle", "spider-drum-heart"), new Tuple("fan:1/dendrogram:1/mosaic", "rocket-skull-seedling"), new Tuple("fan:1/dendrogram:1/necklace", "fish-cow-star"), new Tuple("fan:1/dendrogram:1/onion", "mountain-star-tornado"), new Tuple("fan:1/dendrogram:1/outline", "hammer-cow-crow"), new Tuple("fan:1/dendrogram:1/pack", "bomb-hippo-brain"), new Tuple("fan:1/dendrogram:1/radial", "skull-bath-bicycle"), new Tuple("fan:1/dendrogram:1/spiral", "plane-drum-bus"), new Tuple("fan:1/dendrogram:1/sunburst", "spa-ambulance-map"), new Tuple("fan:1/dendrogram:1/tree", "skull-ghost-tractor"), new Tuple("fan:1/dendrogram:1/treemap", "ghost-lock-tree"), new Tuple("fan:1/espalier", "sun-bell-ghost"), new Tuple("fan:1/espalier:1/bars", "cloud-tornado-leaf"), new Tuple("fan:1/espalier:1/cabinet", "book-music-tree"), new Tuple("fan:1/espalier:1/dendrogram", "car-gear-bomb"), new Tuple("fan:1/espalier:1/fan", "seedling-brain-gem"), new Tuple("fan:1/espalier:1/flower", "spa-cube-bell"), new Tuple("fan:1/espalier:1/icicle", "skull-gear-bomb"), new Tuple("fan:1/espalier:1/mosaic", "brain-bell-fire"), new Tuple("fan:1/espalier:1/necklace", "moon-tractor-bolt"), new Tuple("fan:1/espalier:1/onion", "gem-wrench-key"), new Tuple("fan:1/espalier:1/outline", "ship-hammer-ambulance"), new Tuple("fan:1/espalier:1/pack", "atom-ambulance-plane"), new Tuple("fan:1/espalier:1/radial", "brain-cow-feather"), new Tuple("fan:1/espalier:1/spiral", "feather-bath-ghost"), new Tuple("fan:1/espalier:1/sunburst", "seedling-map-book"), new Tuple("fan:1/espalier:1/tree", "truck-moon-plane"), new Tuple("fan:1/espalier:1/treemap", "cat-brain-seedling"), new Tuple("fan:1/flower", "star-sun-lock"), new Tuple("fan:1/flower:1/bars", "lock-key-brain"), new Tuple("fan:1/flower:1/cabinet", "guitar-fish-map"), new Tuple("fan:1/flower:1/dendrogram", "horse-sun-brain"), new Tuple("fan:1/flower:1/espalier", "frog-flask-meteor"), new Tuple("fan:1/flower:1/fan", "dice-spider-leaf"), new Tuple("fan:1/flower:1/icicle", "cloud-drum-bicycle"), new Tuple("fan:1/flower:1/mosaic", "flask-dice-bicycle"), new Tuple("fan:1/flower:1/necklace", "wrench-mountain-umbrella"), new Tuple("fan:1/flower:1/onion", "umbrella-music-wrench"), new Tuple("fan:1/flower:1/outline", "crow-bomb-map"), new Tuple("fan:1/flower:1/pack", "tornado-ambulance-book"), new Tuple("fan:1/flower:1/radial", "gear-horse-bicycle"), new Tuple("fan:1/flower:1/spiral", "mountain-crown-bicycle"), new Tuple("fan:1/flower:1/sunburst", "drum-bolt-skull"), new Tuple("fan:1/flower:1/tree", "dice-gem-dragon"), new Tuple("fan:1/flower:1/treemap", "crown-flask-key"), new Tuple("fan:1/icicle", "crown-skull-bug"), new Tuple("fan:1/icicle:1/bars", "bus-tornado-drum"), new Tuple("fan:1/icicle:1/cabinet", "fire-moon-plane"), new Tuple("fan:1/icicle:1/dendrogram", "bug-bolt-meteor"), new Tuple("fan:1/icicle:1/espalier", "crown-flask-rocket"), new Tuple("fan:1/icicle:1/fan", "car-bug-map"), new Tuple("fan:1/icicle:1/flower", "dove-key-spider"), new Tuple("fan:1/icicle:1/mosaic", "anchor-dragon-gem"), new Tuple("fan:1/icicle:1/necklace", "eye-leaf-truck"), new Tuple("fan:1/icicle:1/onion", "star-fish-map"), new Tuple("fan:1/icicle:1/outline", "truck-bus-meteor"), new Tuple("fan:1/icicle:1/pack", "meteor-fire-horse"), new Tuple("fan:1/icicle:1/radial", "atom-wrench-cow"), new Tuple("fan:1/icicle:1/spiral", "sun-snowflake-brain"), new Tuple("fan:1/icicle:1/sunburst", "truck-meteor-book"), new Tuple("fan:1/icicle:1/tree", "bus-cloud-gem"), new Tuple("fan:1/icicle:1/treemap", "tractor-star-spa"), new Tuple("fan:1/mosaic", "bus-rocket-skull"), new Tuple("fan:1/mosaic:1/bars", "key-tree-moon"), new Tuple("fan:1/mosaic:1/cabinet", "tree-tornado-cow"), new Tuple("fan:1/mosaic:1/dendrogram", "bomb-horse-atom"), new Tuple("fan:1/mosaic:1/espalier", "bug-tractor-meteor"), new Tuple("fan:1/mosaic:1/fan", "ambulance-fire-cube"), new Tuple("fan:1/mosaic:1/flower", "moon-star-ambulance"), new Tuple("fan:1/mosaic:1/icicle", "skull-anchor-cat"), new Tuple("fan:1/mosaic:1/necklace", "music-plug-cow"), new Tuple("fan:1/mosaic:1/onion", "bolt-meteor-map"), new Tuple("fan:1/mosaic:1/outline", "map-horse-eye"), new Tuple("fan:1/mosaic:1/pack", "anchor-atom-umbrella"), new Tuple("fan:1/mosaic:1/radial", "umbrella-plug-wrench"), new Tuple("fan:1/mosaic:1/spiral", "bicycle-plane-map"), new Tuple("fan:1/mosaic:1/sunburst", "bolt-wrench-music"), new Tuple("fan:1/mosaic:1/tree", "truck-bell-dragon"), new Tuple("fan:1/mosaic:1/treemap", "bicycle-music-bug"), new Tuple("fan:1/necklace", "snowflake-crown-fire"), new Tuple("fan:1/necklace:1/bars", "tree-bomb-fish"), new Tuple("fan:1/necklace:1/cabinet", "bug-tornado-hippo"), new Tuple("fan:1/necklace:1/dendrogram", "dove-compass-plane"), new Tuple("fan:1/necklace:1/espalier", "horse-cube-mountain"), new Tuple("fan:1/necklace:1/fan", "mountain-rocket-bug"), new Tuple("fan:1/necklace:1/flower", "spider-book-feather"), new Tuple("fan:1/necklace:1/icicle", "rocket-hippo-cat"), new Tuple("fan:1/necklace:1/mosaic", "rocket-atom-skull"), new Tuple("fan:1/necklace:1/onion", "horse-spider-sun"), new Tuple("fan:1/necklace:1/outline", "cow-bell-flask"), new Tuple("fan:1/necklace:1/pack", "dice-flask-eye"), new Tuple("fan:1/necklace:1/radial", "meteor-compass-ambulance"), new Tuple("fan:1/necklace:1/spiral", "guitar-bus-truck"), new Tuple("fan:1/necklace:1/sunburst", "dove-dice-bolt"), new Tuple("fan:1/necklace:1/tree", "snowflake-leaf-gem"), new Tuple("fan:1/necklace:1/treemap", "eye-cow-plug"), new Tuple("fan:1/onion", "atom-bus-mountain"), new Tuple("fan:1/onion:1/bars", "bath-tractor-key"), new Tuple("fan:1/onion:1/cabinet", "fish-cube-bus"), new Tuple("fan:1/onion:1/dendrogram", "bug-gear-map"), new Tuple("fan:1/onion:1/espalier", "sun-ambulance-bolt"), new Tuple("fan:1/onion:1/fan", "lock-bicycle-dragon"), new Tuple("fan:1/onion:1/flower", "atom-book-cat"), new Tuple("fan:1/onion:1/icicle", "dove-tree-umbrella"), new Tuple("fan:1/onion:1/mosaic", "bath-flask-plane"), new Tuple("fan:1/onion:1/necklace", "dice-key-moon"), new Tuple("fan:1/onion:1/outline", "feather-leaf-guitar"), new Tuple("fan:1/onion:1/pack", "hippo-eye-plug"), new Tuple("fan:1/onion:1/radial", "heart-bus-plane"), new Tuple("fan:1/onion:1/spiral", "bug-drum-mountain"), new Tuple("fan:1/onion:1/sunburst", "dragon-skull-sun"), new Tuple("fan:1/onion:1/tree", "snowflake-gem-flask"), new Tuple("fan:1/onion:1/treemap", "ship-frog-crown"), new Tuple("fan:1/outline", "feather-book-lock"), new Tuple("fan:1/outline:1/bars", "flask-bolt-crow"), new Tuple("fan:1/outline:1/cabinet", "heart-lock-cloud"), new Tuple("fan:1/outline:1/dendrogram", "compass-seedling-dice"), new Tuple("fan:1/outline:1/espalier", "ghost-car-star"), new Tuple("fan:1/outline:1/fan", "hippo-horse-compass"), new Tuple("fan:1/outline:1/flower", "horse-gear-eye"), new Tuple("fan:1/outline:1/icicle", "bolt-snowflake-dog"), new Tuple("fan:1/outline:1/mosaic", "tree-star-compass"), new Tuple("fan:1/outline:1/necklace", "moon-lock-car"), new Tuple("fan:1/outline:1/onion", "hippo-hammer-flask"), new Tuple("fan:1/outline:1/pack", "rocket-atom-seedling"), new Tuple("fan:1/outline:1/radial", "dragon-seedling-leaf"), new Tuple("fan:1/outline:1/spiral", "bolt-seedling-anchor"), new Tuple("fan:1/outline:1/sunburst", "brain-wrench-frog"), new Tuple("fan:1/outline:1/tree", "tree-bolt-star"), new Tuple("fan:1/outline:1/treemap", "umbrella-bomb-dove"), new Tuple("fan:1/pack", "bomb-horse-hippo"), new Tuple("fan:1/pack:1/bars", "bicycle-bomb-horse"), new Tuple("fan:1/pack:1/cabinet", "moon-plug-gear"), new Tuple("fan:1/pack:1/dendrogram", "book-dog-leaf"), new Tuple("fan:1/pack:1/espalier", "drum-truck-bomb"), new Tuple("fan:1/pack:1/fan", "umbrella-fire-meteor"), new Tuple("fan:1/pack:1/flower", "cat-dragon-sun"), new Tuple("fan:1/pack:1/icicle", "bus-umbrella-gear"), new Tuple("fan:1/pack:1/mosaic", "bell-fish-snowflake"), new Tuple("fan:1/pack:1/necklace", "dove-eye-leaf"), new Tuple("fan:1/pack:1/onion", "truck-fire-dice"), new Tuple("fan:1/pack:1/outline", "gem-bicycle-ship"), new Tuple("fan:1/pack:1/radial", "gear-tornado-skull"), new Tuple("fan:1/pack:1/spiral", "star-umbrella-compass"), new Tuple("fan:1/pack:1/sunburst", "dove-rocket-hammer"), new Tuple("fan:1/pack:1/tree", "wrench-hammer-guitar"), new Tuple("fan:1/pack:1/treemap", "bus-gear-plane"), new Tuple("fan:1/radial", "sun-dice-lock"), new Tuple("fan:1/radial:1/bars", "gear-bomb-plug"), new Tuple("fan:1/radial:1/cabinet", "plane-spa-atom"), new Tuple("fan:1/radial:1/dendrogram", "plane-spider-feather"), new Tuple("fan:1/radial:1/espalier", "moon-book-fish"), new Tuple("fan:1/radial:1/fan", "sun-tree-dove"), new Tuple("fan:1/radial:1/flower", "bomb-gear-tornado"), new Tuple("fan:1/radial:1/icicle", "moon-sun-gem"), new Tuple("fan:1/radial:1/mosaic", "cat-gem-bath"), new Tuple("fan:1/radial:1/necklace", "umbrella-guitar-bomb"), new Tuple("fan:1/radial:1/onion", "snowflake-gem-crow"), new Tuple("fan:1/radial:1/outline", "plane-cube-mountain"), new Tuple("fan:1/radial:1/pack", "meteor-gem-atom"), new Tuple("fan:1/radial:1/spiral", "bus-key-fire"), new Tuple("fan:1/radial:1/sunburst", "hippo-moon-anchor"), new Tuple("fan:1/radial:1/tree", "plane-seedling-spa"), new Tuple("fan:1/radial:1/treemap", "flask-anchor-book"), new Tuple("fan:1/spiral", "key-bicycle-crown"), new Tuple("fan:1/spiral:1/bars", "brain-eye-bell"), new Tuple("fan:1/spiral:1/cabinet", "seedling-ghost-plug"), new Tuple("fan:1/spiral:1/dendrogram", "cube-spider-hammer"), new Tuple("fan:1/spiral:1/espalier", "dice-spa-drum"), new Tuple("fan:1/spiral:1/fan", "crow-flask-frog"), new Tuple("fan:1/spiral:1/flower", "tree-leaf-eye"), new Tuple("fan:1/spiral:1/icicle", "rocket-plane-feather"), new Tuple("fan:1/spiral:1/mosaic", "spider-bath-moon"), new Tuple("fan:1/spiral:1/necklace", "wrench-crown-frog"), new Tuple("fan:1/spiral:1/onion", "truck-fish-hammer"), new Tuple("fan:1/spiral:1/outline", "star-hammer-moon"), new Tuple("fan:1/spiral:1/pack", "drum-skull-horse"), new Tuple("fan:1/spiral:1/radial", "snowflake-moon-fish"), new Tuple("fan:1/spiral:1/sunburst", "dice-bicycle-guitar"), new Tuple("fan:1/spiral:1/tree", "spider-frog-bus"), new Tuple("fan:1/spiral:1/treemap", "ambulance-crown-hammer"), new Tuple("fan:1/sunburst", "bomb-truck-book"), new Tuple("fan:1/sunburst:1/bars", "crow-spider-mountain"), new Tuple("fan:1/sunburst:1/cabinet", "anchor-dog-umbrella"), new Tuple("fan:1/sunburst:1/dendrogram", "dragon-frog-skull"), new Tuple("fan:1/sunburst:1/espalier", "eye-bolt-tree"), new Tuple("fan:1/sunburst:1/fan", "hammer-bug-music"), new Tuple("fan:1/sunburst:1/flower", "hippo-tornado-bell"), new Tuple("fan:1/sunburst:1/icicle", "dog-atom-fire"), new Tuple("fan:1/sunburst:1/mosaic", "map-sun-tornado"), new Tuple("fan:1/sunburst:1/necklace", "ghost-key-cloud"), new Tuple("fan:1/sunburst:1/onion", "bicycle-guitar-snowflake"), new Tuple("fan:1/sunburst:1/outline", "plug-plane-rocket"), new Tuple("fan:1/sunburst:1/pack", "car-crown-cat"), new Tuple("fan:1/sunburst:1/radial", "cow-lock-ship"), new Tuple("fan:1/sunburst:1/spiral", "map-eye-heart"), new Tuple("fan:1/sunburst:1/tree", "atom-music-compass"), new Tuple("fan:1/sunburst:1/treemap", "snowflake-ambulance-bug"), new Tuple("fan:1/tree", "mountain-moon-frog"), new Tuple("fan:1/tree:1/bars", "gem-rocket-spider"), new Tuple("fan:1/tree:1/cabinet", "tornado-star-atom"), new Tuple("fan:1/tree:1/dendrogram", "key-anchor-horse"), new Tuple("fan:1/tree:1/espalier", "ship-cat-dice"), new Tuple("fan:1/tree:1/fan", "sun-snowflake-seedling"), new Tuple("fan:1/tree:1/flower", "spa-feather-book"), new Tuple("fan:1/tree:1/icicle", "key-crown-cloud"), new Tuple("fan:1/tree:1/mosaic", "bath-brain-dragon"), new Tuple("fan:1/tree:1/necklace", "book-crown-lock"), new Tuple("fan:1/tree:1/onion", "crow-cloud-map"), new Tuple("fan:1/tree:1/outline", "brain-horse-leaf"), new Tuple("fan:1/tree:1/pack", "wrench-spider-book"), new Tuple("fan:1/tree:1/radial", "plug-flask-heart"), new Tuple("fan:1/tree:1/spiral", "fish-truck-bus"), new Tuple("fan:1/tree:1/sunburst", "cloud-moon-anchor"), new Tuple("fan:1/tree:1/treemap", "fish-cow-umbrella"), new Tuple("fan:1/treemap", "bolt-umbrella-dove"), new Tuple("fan:1/treemap:1/bars", "key-dragon-brain"), new Tuple("fan:1/treemap:1/cabinet", "music-bicycle-meteor"), new Tuple("fan:1/treemap:1/dendrogram", "bell-crown-anchor"), new Tuple("fan:1/treemap:1/espalier", "truck-guitar-ambulance"), new Tuple("fan:1/treemap:1/fan", "meteor-heart-ambulance"), new Tuple("fan:1/treemap:1/flower", "leaf-book-flask"), new Tuple("fan:1/treemap:1/icicle", "atom-music-drum"), new Tuple("fan:1/treemap:1/mosaic", "ghost-car-compass"), new Tuple("fan:1/treemap:1/necklace", "sun-ambulance-spider"), new Tuple("fan:1/treemap:1/onion", "frog-ghost-eye"), new Tuple("fan:1/treemap:1/outline", "rocket-ambulance-hippo"), new Tuple("fan:1/treemap:1/pack", "map-star-hippo"), new Tuple("fan:1/treemap:1/radial", "bug-compass-heart"), new Tuple("fan:1/treemap:1/spiral", "flask-bug-spa"), new Tuple("fan:1/treemap:1/sunburst", "fire-snowflake-dice"), new Tuple("fan:1/treemap:1/tree", "bomb-plane-map"), new Tuple("fan:2/bars", "bomb-leaf-ship"), new Tuple("fan:2/cabinet", "horse-cloud-cat"), new Tuple("fan:2/dendrogram", "crown-plane-plug"), new Tuple("fan:2/espalier", "mountain-ambulance-frog"), new Tuple("fan:2/flower", "spider-seedling-dog"), new Tuple("fan:2/icicle", "dove-bus-map"), new Tuple("fan:2/mosaic", "plane-cat-music"), new Tuple("fan:2/necklace", "cube-dice-flask"), new Tuple("fan:2/onion", "brain-mountain-ghost"), new Tuple("fan:2/outline", "snowflake-book-crow"), new Tuple("fan:2/pack", "skull-mountain-star"), new Tuple("fan:2/radial", "key-horse-dragon"), new Tuple("fan:2/spiral", "fish-snowflake-bug"), new Tuple("fan:2/sunburst", "hippo-meteor-cloud"), new Tuple("fan:2/tree", "spa-cow-plane"), new Tuple("fan:2/treemap", "tractor-drum-car"), new Tuple("flower", "compass-bell-hammer"), new Tuple("flower:1/bars", "star-bolt-bath"), new Tuple("flower:1/bars:1/cabinet", "feather-atom-bath"), new Tuple("flower:1/bars:1/dendrogram", "horse-music-fire"), new Tuple("flower:1/bars:1/espalier", "tractor-lock-heart"), new Tuple("flower:1/bars:1/fan", "bicycle-spider-cube"), new Tuple("flower:1/bars:1/flower", "dove-fish-cloud"), new Tuple("flower:1/bars:1/icicle", "truck-map-anchor"), new Tuple("flower:1/bars:1/mosaic", "dog-skull-cow"), new Tuple("flower:1/bars:1/necklace", "atom-cat-heart"), new Tuple("flower:1/bars:1/onion", "heart-plane-cloud"), new Tuple("flower:1/bars:1/outline", "bomb-umbrella-flask"), new Tuple("flower:1/bars:1/pack", "crown-fire-spider"), new Tuple("flower:1/bars:1/radial", "meteor-eye-dove"), new Tuple("flower:1/bars:1/spiral", "eye-key-gear"), new Tuple("flower:1/bars:1/sunburst", "plane-crown-crow"), new Tuple("flower:1/bars:1/tree", "eye-mountain-spa"), new Tuple("flower:1/bars:1/treemap", "rocket-bath-plug"), new Tuple("flower:1/cabinet", "drum-bolt-hammer"), new Tuple("flower:1/cabinet:1/bars", "crow-cat-lock"), new Tuple("flower:1/cabinet:1/dendrogram", "bicycle-skull-dog"), new Tuple("flower:1/cabinet:1/espalier", "rocket-plug-anchor"), new Tuple("flower:1/cabinet:1/fan", "cube-wrench-skull"), new Tuple("flower:1/cabinet:1/flower", "hippo-dove-compass"), new Tuple("flower:1/cabinet:1/icicle", "heart-horse-feather"), new Tuple("flower:1/cabinet:1/mosaic", "bolt-tornado-crown"), new Tuple("flower:1/cabinet:1/necklace", "gear-plane-seedling"), new Tuple("flower:1/cabinet:1/onion", "ship-bomb-skull"), new Tuple("flower:1/cabinet:1/outline", "dog-plug-spa"), new Tuple("flower:1/cabinet:1/pack", "heart-seedling-rocket"), new Tuple("flower:1/cabinet:1/radial", "cat-ship-feather"), new Tuple("flower:1/cabinet:1/spiral", "flask-bath-truck"), new Tuple("flower:1/cabinet:1/sunburst", "cube-tree-leaf"), new Tuple("flower:1/cabinet:1/tree", "tractor-dove-spider"), new Tuple("flower:1/cabinet:1/treemap", "sun-umbrella-key"), new Tuple("flower:1/dendrogram", "bug-dog-crow"), new Tuple("flower:1/dendrogram:1/bars", "tree-spa-atom"), new Tuple("flower:1/dendrogram:1/cabinet", "bus-feather-cow"), new Tuple("flower:1/dendrogram:1/espalier", "cow-gem-spa"), new Tuple("flower:1/dendrogram:1/fan", "snowflake-gem-crown"), new Tuple("flower:1/dendrogram:1/flower", "crow-dice-tree"), new Tuple("flower:1/dendrogram:1/icicle", "tractor-bath-crown"), new Tuple("flower:1/dendrogram:1/mosaic", "key-heart-dragon"), new Tuple("flower:1/dendrogram:1/necklace", "bus-dice-wrench"), new Tuple("flower:1/dendrogram:1/onion", "cube-bolt-dragon"), new Tuple("flower:1/dendrogram:1/outline", "fish-bath-car"), new Tuple("flower:1/dendrogram:1/pack", "bus-dove-ghost"), new Tuple("flower:1/dendrogram:1/radial", "tornado-frog-dragon"), new Tuple("flower:1/dendrogram:1/spiral", "anchor-cube-feather"), new Tuple("flower:1/dendrogram:1/sunburst", "key-feather-bell"), new Tuple("flower:1/dendrogram:1/tree", "fire-star-plug"), new Tuple("flower:1/dendrogram:1/treemap", "moon-umbrella-ghost"), new Tuple("flower:1/espalier", "fire-plane-ghost"), new Tuple("flower:1/espalier:1/bars", "spa-frog-cloud"), new Tuple("flower:1/espalier:1/cabinet", "leaf-ship-frog"), new Tuple("flower:1/espalier:1/dendrogram", "dice-meteor-horse"), new Tuple("flower:1/espalier:1/fan", "sun-rocket-mountain"), new Tuple("flower:1/espalier:1/flower", "spa-bus-sun"), new Tuple("flower:1/espalier:1/icicle", "car-compass-bomb"), new Tuple("flower:1/espalier:1/mosaic", "plane-bolt-lock"), new Tuple("flower:1/espalier:1/necklace", "bus-crown-plug"), new Tuple("flower:1/espalier:1/onion", "bath-brain-atom"), new Tuple("flower:1/espalier:1/outline", "dove-bicycle-star"), new Tuple("flower:1/espalier:1/pack", "dog-eye-bomb"), new Tuple("flower:1/espalier:1/radial", "bath-eye-lock"), new Tuple("flower:1/espalier:1/spiral", "guitar-hippo-ship"), new Tuple("flower:1/espalier:1/sunburst", "umbrella-bolt-eye"), new Tuple("flower:1/espalier:1/tree", "cloud-bug-bolt"), new Tuple("flower:1/espalier:1/treemap", "bath-gem-bicycle"), new Tuple("flower:1/fan", "skull-fire-ambulance"), new Tuple("flower:1/fan:1/bars", "brain-umbrella-sun"), new Tuple("flower:1/fan:1/cabinet", "sun-cloud-crow"), new Tuple("flower:1/fan:1/dendrogram", "dice-bug-cow"), new Tuple("flower:1/fan:1/espalier", "book-truck-fish"), new Tuple("flower:1/fan:1/flower", "heart-book-hippo"), new Tuple("flower:1/fan:1/icicle", "tree-plane-sun"), new Tuple("flower:1/fan:1/mosaic", "ship-car-feather"), new Tuple("flower:1/fan:1/necklace", "anchor-dove-tree"), new Tuple("flower:1/fan:1/onion", "bell-tractor-atom"), new Tuple("flower:1/fan:1/outline", "meteor-bicycle-key"), new Tuple("flower:1/fan:1/pack", "heart-horse-leaf"), new Tuple("flower:1/fan:1/radial", "spa-bug-crown"), new Tuple("flower:1/fan:1/spiral", "snowflake-dog-skull"), new Tuple("flower:1/fan:1/sunburst", "fire-hammer-plane"), new Tuple("flower:1/fan:1/tree", "tractor-umbrella-bomb"), new Tuple("flower:1/fan:1/treemap", "guitar-cow-bolt"), new Tuple("flower:1/icicle", "tree-star-cloud"), new Tuple("flower:1/icicle:1/bars", "frog-leaf-bath"), new Tuple("flower:1/icicle:1/cabinet", "dog-star-eye"), new Tuple("flower:1/icicle:1/dendrogram", "dice-atom-truck"), new Tuple("flower:1/icicle:1/espalier", "cloud-fish-heart"), new Tuple("flower:1/icicle:1/fan", "crown-lock-mountain"), new Tuple("flower:1/icicle:1/flower", "dice-bicycle-bomb"), new Tuple("flower:1/icicle:1/mosaic", "heart-cow-gear"), new Tuple("flower:1/icicle:1/necklace", "dragon-eye-key"), new Tuple("flower:1/icicle:1/onion", "bus-cloud-horse"), new Tuple("flower:1/icicle:1/outline", "lock-flask-cow"), new Tuple("flower:1/icicle:1/pack", "hammer-atom-plane"), new Tuple("flower:1/icicle:1/radial", "umbrella-drum-seedling"), new Tuple("flower:1/icicle:1/spiral", "brain-rocket-crow"), new Tuple("flower:1/icicle:1/sunburst", "ghost-atom-star"), new Tuple("flower:1/icicle:1/tree", "plug-meteor-book"), new Tuple("flower:1/icicle:1/treemap", "map-tree-bolt"), new Tuple("flower:1/mosaic", "spider-mountain-map"), new Tuple("flower:1/mosaic:1/bars", "brain-ambulance-meteor"), new Tuple("flower:1/mosaic:1/cabinet", "spider-tractor-hammer"), new Tuple("flower:1/mosaic:1/dendrogram", "star-music-bug"), new Tuple("flower:1/mosaic:1/espalier", "key-hammer-plane"), new Tuple("flower:1/mosaic:1/fan", "plug-bath-gear"), new Tuple("flower:1/mosaic:1/flower", "lock-anchor-cloud"), new Tuple("flower:1/mosaic:1/icicle", "cow-brain-anchor"), new Tuple("flower:1/mosaic:1/necklace", "umbrella-sun-map"), new Tuple("flower:1/mosaic:1/onion", "dice-car-horse"), new Tuple("flower:1/mosaic:1/outline", "meteor-dog-leaf"), new Tuple("flower:1/mosaic:1/pack", "bolt-ghost-plane"), new Tuple("flower:1/mosaic:1/radial", "star-moon-dove"), new Tuple("flower:1/mosaic:1/spiral", "atom-seedling-music"), new Tuple("flower:1/mosaic:1/sunburst", "spa-umbrella-horse"), new Tuple("flower:1/mosaic:1/tree", "skull-eye-brain"), new Tuple("flower:1/mosaic:1/treemap", "music-cat-spider"), new Tuple("flower:1/necklace", "eye-dragon-fish"), new Tuple("flower:1/necklace:1/bars", "lock-fire-atom"), new Tuple("flower:1/necklace:1/cabinet", "book-fire-anchor"), new Tuple("flower:1/necklace:1/dendrogram", "gem-bell-feather"), new Tuple("flower:1/necklace:1/espalier", "hammer-drum-gem"), new Tuple("flower:1/necklace:1/fan", "leaf-frog-bicycle"), new Tuple("flower:1/necklace:1/flower", "book-dog-fish"), new Tuple("flower:1/necklace:1/icicle", "cloud-bath-fish"), new Tuple("flower:1/necklace:1/mosaic", "spa-hammer-spider"), new Tuple("flower:1/necklace:1/onion", "bath-snowflake-tornado"), new Tuple("flower:1/necklace:1/outline", "tractor-rocket-wrench"), new Tuple("flower:1/necklace:1/pack", "mountain-plug-ambulance"), new Tuple("flower:1/necklace:1/radial", "bug-hammer-bath"), new Tuple("flower:1/necklace:1/spiral", "plug-map-skull"), new Tuple("flower:1/necklace:1/sunburst", "cow-truck-bell"), new Tuple("flower:1/necklace:1/tree", "moon-gem-map"), new Tuple("flower:1/necklace:1/treemap", "horse-skull-bicycle"), new Tuple("flower:1/onion", "heart-hippo-cube"), new Tuple("flower:1/onion:1/bars", "book-snowflake-bolt"), new Tuple("flower:1/onion:1/cabinet", "drum-plane-hammer"), new Tuple("flower:1/onion:1/dendrogram", "fire-tree-cat"), new Tuple("flower:1/onion:1/espalier", "anchor-spa-frog"), new Tuple("flower:1/onion:1/fan", "atom-snowflake-leaf"), new Tuple("flower:1/onion:1/flower", "bicycle-ambulance-seedling"), new Tuple("flower:1/onion:1/icicle", "plug-music-crown"), new Tuple("flower:1/onion:1/mosaic", "flask-drum-music"), new Tuple("flower:1/onion:1/necklace", "gem-cat-crow"), new Tuple("flower:1/onion:1/outline", "bath-truck-cat"), new Tuple("flower:1/onion:1/pack", "book-car-dog"), new Tuple("flower:1/onion:1/radial", "tree-crow-skull"), new Tuple("flower:1/onion:1/spiral", "cow-fish-dragon"), new Tuple("flower:1/onion:1/sunburst", "guitar-spider-bath"), new Tuple("flower:1/onion:1/tree", "snowflake-truck-bus"), new Tuple("flower:1/onion:1/treemap", "cow-car-dragon"), new Tuple("flower:1/outline", "leaf-horse-book"), new Tuple("flower:1/outline:1/bars", "hippo-atom-hammer"), new Tuple("flower:1/outline:1/cabinet", "dragon-fire-bell"), new Tuple("flower:1/outline:1/dendrogram", "bolt-cow-bicycle"), new Tuple("flower:1/outline:1/espalier", "bomb-bolt-fire"), new Tuple("flower:1/outline:1/fan", "horse-flask-cow"), new Tuple("flower:1/outline:1/flower", "brain-meteor-wrench"), new Tuple("flower:1/outline:1/icicle", "hippo-horse-dragon"), new Tuple("flower:1/outline:1/mosaic", "tractor-fire-ghost"), new Tuple("flower:1/outline:1/necklace", "sun-mountain-wrench"), new Tuple("flower:1/outline:1/onion", "bolt-umbrella-heart"), new Tuple("flower:1/outline:1/pack", "mountain-umbrella-crow"), new Tuple("flower:1/outline:1/radial", "lock-gem-fire"), new Tuple("flower:1/outline:1/spiral", "cat-heart-bolt"), new Tuple("flower:1/outline:1/sunburst", "horse-dove-sun"), new Tuple("flower:1/outline:1/tree", "eye-frog-bolt"), new Tuple("flower:1/outline:1/treemap", "atom-hippo-dove"), new Tuple("flower:1/pack", "ghost-tractor-hammer"), new Tuple("flower:1/pack:1/bars", "dove-cow-bug"), new Tuple("flower:1/pack:1/cabinet", "flask-bomb-snowflake"), new Tuple("flower:1/pack:1/dendrogram", "lock-hippo-heart"), new Tuple("flower:1/pack:1/espalier", "dragon-dice-gear"), new Tuple("flower:1/pack:1/fan", "sun-flask-atom"), new Tuple("flower:1/pack:1/flower", "ship-bug-cat"), new Tuple("flower:1/pack:1/icicle", "umbrella-crown-ship"), new Tuple("flower:1/pack:1/mosaic", "lock-wrench-tornado"), new Tuple("flower:1/pack:1/necklace", "fish-bug-ghost"), new Tuple("flower:1/pack:1/onion", "crown-dragon-bomb"), new Tuple("flower:1/pack:1/outline", "horse-tornado-plane"), new Tuple("flower:1/pack:1/radial", "leaf-frog-gear"), new Tuple("flower:1/pack:1/spiral", "gem-guitar-truck"), new Tuple("flower:1/pack:1/sunburst", "dice-bath-tree"), new Tuple("flower:1/pack:1/tree", "snowflake-cat-tornado"), new Tuple("flower:1/pack:1/treemap", "tree-atom-gem"), new Tuple("flower:1/radial", "music-hippo-hammer"), new Tuple("flower:1/radial:1/bars", "dragon-bolt-music"), new Tuple("flower:1/radial:1/cabinet", "snowflake-crown-sun"), new Tuple("flower:1/radial:1/dendrogram", "snowflake-dice-wrench"), new Tuple("flower:1/radial:1/espalier", "cube-mountain-hippo"), new Tuple("flower:1/radial:1/fan", "wrench-bomb-drum"), new Tuple("flower:1/radial:1/flower", "bell-meteor-star"), new Tuple("flower:1/radial:1/icicle", "eye-dice-heart"), new Tuple("flower:1/radial:1/mosaic", "truck-map-crown"), new Tuple("flower:1/radial:1/necklace", "lock-truck-bomb"), new Tuple("flower:1/radial:1/onion", "compass-feather-bolt"), new Tuple("flower:1/radial:1/outline", "bus-hippo-snowflake"), new Tuple("flower:1/radial:1/pack", "map-lock-gem"), new Tuple("flower:1/radial:1/spiral", "book-moon-snowflake"), new Tuple("flower:1/radial:1/sunburst", "umbrella-key-fire"), new Tuple("flower:1/radial:1/tree", "seedling-car-spa"), new Tuple("flower:1/radial:1/treemap", "tree-fire-bell"), new Tuple("flower:1/spiral", "fish-gear-car"), new Tuple("flower:1/spiral:1/bars", "hammer-plug-flask"), new Tuple("flower:1/spiral:1/cabinet", "bath-horse-leaf"), new Tuple("flower:1/spiral:1/dendrogram", "key-seedling-flask"), new Tuple("flower:1/spiral:1/espalier", "feather-bath-tornado"), new Tuple("flower:1/spiral:1/fan", "cloud-spa-cube"), new Tuple("flower:1/spiral:1/flower", "dog-snowflake-key"), new Tuple("flower:1/spiral:1/icicle", "moon-flask-dove"), new Tuple("flower:1/spiral:1/mosaic", "key-bus-fish"), new Tuple("flower:1/spiral:1/necklace", "guitar-bolt-feather"), new Tuple("flower:1/spiral:1/onion", "bug-brain-tornado"), new Tuple("flower:1/spiral:1/outline", "spider-tornado-hammer"), new Tuple("flower:1/spiral:1/pack", "map-fire-sun"), new Tuple("flower:1/spiral:1/radial", "cat-dragon-star"), new Tuple("flower:1/spiral:1/sunburst", "map-guitar-cat"), new Tuple("flower:1/spiral:1/tree", "hammer-mountain-umbrella"), new Tuple("flower:1/spiral:1/treemap", "cube-seedling-star"), new Tuple("flower:1/sunburst", "truck-bus-spa"), new Tuple("flower:1/sunburst:1/bars", "cube-music-bomb"), new Tuple("flower:1/sunburst:1/cabinet", "feather-ambulance-rocket"), new Tuple("flower:1/sunburst:1/dendrogram", "plane-tornado-ghost"), new Tuple("flower:1/sunburst:1/espalier", "ghost-tractor-key"), new Tuple("flower:1/sunburst:1/fan", "star-dove-book"), new Tuple("flower:1/sunburst:1/flower", "rocket-bath-ghost"), new Tuple("flower:1/sunburst:1/icicle", "feather-plug-spider"), new Tuple("flower:1/sunburst:1/mosaic", "ship-seedling-snowflake"), new Tuple("flower:1/sunburst:1/necklace", "bus-eye-crown"), new Tuple("flower:1/sunburst:1/onion", "book-compass-rocket"), new Tuple("flower:1/sunburst:1/outline", "plug-drum-dragon"), new Tuple("flower:1/sunburst:1/pack", "guitar-anchor-heart"), new Tuple("flower:1/sunburst:1/radial", "skull-fish-tree"), new Tuple("flower:1/sunburst:1/spiral", "gem-bomb-ship"), new Tuple("flower:1/sunburst:1/tree", "fire-umbrella-spa"), new Tuple("flower:1/sunburst:1/treemap", "plane-gem-umbrella"), new Tuple("flower:1/tree", "feather-atom-flask"), new Tuple("flower:1/tree:1/bars", "music-guitar-tree"), new Tuple("flower:1/tree:1/cabinet", "cube-bomb-spa"), new Tuple("flower:1/tree:1/dendrogram", "eye-cat-rocket"), new Tuple("flower:1/tree:1/espalier", "tractor-plane-ambulance"), new Tuple("flower:1/tree:1/fan", "bug-fire-wrench"), new Tuple("flower:1/tree:1/flower", "tree-hammer-brain"), new Tuple("flower:1/tree:1/icicle", "plane-dove-fire"), new Tuple("flower:1/tree:1/mosaic", "tornado-seedling-music"), new Tuple("flower:1/tree:1/necklace", "spa-ghost-snowflake"), new Tuple("flower:1/tree:1/onion", "bell-rocket-music"), new Tuple("flower:1/tree:1/outline", "sun-moon-leaf"), new Tuple("flower:1/tree:1/pack", "ghost-hippo-plug"), new Tuple("flower:1/tree:1/radial", "music-car-bolt"), new Tuple("flower:1/tree:1/spiral", "brain-leaf-tornado"), new Tuple("flower:1/tree:1/sunburst", "drum-spider-spa"), new Tuple("flower:1/tree:1/treemap", "gear-cloud-car"), new Tuple("flower:1/treemap", "tree-snowflake-ghost"), new Tuple("flower:1/treemap:1/bars", "cloud-book-plane"), new Tuple("flower:1/treemap:1/cabinet", "compass-cat-heart"), new Tuple("flower:1/treemap:1/dendrogram", "mountain-bus-sun"), new Tuple("flower:1/treemap:1/espalier", "anchor-bicycle-cat"), new Tuple("flower:1/treemap:1/fan", "fish-cow-wrench"), new Tuple("flower:1/treemap:1/flower", "frog-dice-brain"), new Tuple("flower:1/treemap:1/icicle", "tractor-spa-car"), new Tuple("flower:1/treemap:1/mosaic", "tractor-tree-cube"), new Tuple("flower:1/treemap:1/necklace", "leaf-cloud-rocket"), new Tuple("flower:1/treemap:1/onion", "crown-bolt-dice"), new Tuple("flower:1/treemap:1/outline", "dove-gem-leaf"), new Tuple("flower:1/treemap:1/pack", "lock-cat-dove"), new Tuple("flower:1/treemap:1/radial", "moon-star-snowflake"), new Tuple("flower:1/treemap:1/spiral", "ghost-bolt-moon"), new Tuple("flower:1/treemap:1/sunburst", "tornado-cloud-dove"), new Tuple("flower:1/treemap:1/tree", "ship-map-cat"), new Tuple("flower:2/bars", "map-hammer-umbrella"), new Tuple("flower:2/cabinet", "bicycle-frog-cow"), new Tuple("flower:2/dendrogram", "cube-wrench-frog"), new Tuple("flower:2/espalier", "atom-bolt-tree"), new Tuple("flower:2/fan", "gear-star-cube"), new Tuple("flower:2/icicle", "crow-truck-horse"), new Tuple("flower:2/mosaic", "crow-plane-dice"), new Tuple("flower:2/necklace", "dice-bell-gear"), new Tuple("flower:2/onion", "meteor-music-bath"), new Tuple("flower:2/outline", "lock-dragon-tornado"), new Tuple("flower:2/pack", "book-bell-crow"), new Tuple("flower:2/radial", "cube-ship-crow"), new Tuple("flower:2/spiral", "hippo-dove-spa"), new Tuple("flower:2/sunburst", "plane-lock-feather"), new Tuple("flower:2/tree", "crow-flask-cube"), new Tuple("flower:2/treemap", "crown-skull-anchor"), new Tuple("icicle", "bomb-atom-fire"), new Tuple("icicle:1/bars", "seedling-plane-map"), new Tuple("icicle:1/bars:1/cabinet", "wrench-truck-umbrella"), new Tuple("icicle:1/bars:1/dendrogram", "truck-book-car"), new Tuple("icicle:1/bars:1/espalier", "bus-fish-leaf"), new Tuple("icicle:1/bars:1/fan", "skull-atom-key"), new Tuple("icicle:1/bars:1/flower", "book-cat-skull"), new Tuple("icicle:1/bars:1/icicle", "dog-bicycle-bath"), new Tuple("icicle:1/bars:1/mosaic", "star-spa-atom"), new Tuple("icicle:1/bars:1/necklace", "hippo-sun-fire"), new Tuple("icicle:1/bars:1/onion", "lock-dragon-heart"), new Tuple("icicle:1/bars:1/outline", "ghost-book-spider"), new Tuple("icicle:1/bars:1/pack", "plane-leaf-ship"), new Tuple("icicle:1/bars:1/radial", "bell-music-atom"), new Tuple("icicle:1/bars:1/spiral", "dice-bolt-brain"), new Tuple("icicle:1/bars:1/sunburst", "cloud-atom-frog"), new Tuple("icicle:1/bars:1/tree", "map-bell-atom"), new Tuple("icicle:1/bars:1/treemap", "ghost-dog-mountain"), new Tuple("icicle:1/cabinet", "music-plane-compass"), new Tuple("icicle:1/cabinet:1/bars", "atom-ambulance-bath"), new Tuple("icicle:1/cabinet:1/dendrogram", "guitar-heart-plane"), new Tuple("icicle:1/cabinet:1/espalier", "fire-star-lock"), new Tuple("icicle:1/cabinet:1/fan", "cloud-sun-gem"), new Tuple("icicle:1/cabinet:1/flower", "dragon-atom-gear"), new Tuple("icicle:1/cabinet:1/icicle", "meteor-spider-seedling"), new Tuple("icicle:1/cabinet:1/mosaic", "star-cat-cloud"), new Tuple("icicle:1/cabinet:1/necklace", "skull-crown-ambulance"), new Tuple("icicle:1/cabinet:1/onion", "moon-mountain-brain"), new Tuple("icicle:1/cabinet:1/outline", "tree-leaf-cow"), new Tuple("icicle:1/cabinet:1/pack", "tree-anchor-dragon"), new Tuple("icicle:1/cabinet:1/radial", "bath-cube-snowflake"), new Tuple("icicle:1/cabinet:1/spiral", "crow-hammer-spider"), new Tuple("icicle:1/cabinet:1/sunburst", "brain-dove-cow"), new Tuple("icicle:1/cabinet:1/tree", "snowflake-dice-tornado"), new Tuple("icicle:1/cabinet:1/treemap", "heart-crown-cube"), new Tuple("icicle:1/dendrogram", "bug-hammer-eye"), new Tuple("icicle:1/dendrogram:1/bars", "bolt-guitar-skull"), new Tuple("icicle:1/dendrogram:1/cabinet", "bath-fish-heart"), new Tuple("icicle:1/dendrogram:1/espalier", "music-plug-seedling"), new Tuple("icicle:1/dendrogram:1/fan", "guitar-ambulance-crown"), new Tuple("icicle:1/dendrogram:1/flower", "tree-heart-crow"), new Tuple("icicle:1/dendrogram:1/icicle", "feather-brain-hippo"), new Tuple("icicle:1/dendrogram:1/mosaic", "dog-plug-snowflake"), new Tuple("icicle:1/dendrogram:1/necklace", "drum-key-compass"), new Tuple("icicle:1/dendrogram:1/onion", "tree-star-spa"), new Tuple("icicle:1/dendrogram:1/outline", "dice-mountain-car"), new Tuple("icicle:1/dendrogram:1/pack", "bell-crow-feather"), new Tuple("icicle:1/dendrogram:1/radial", "book-ship-umbrella"), new Tuple("icicle:1/dendrogram:1/spiral", "bomb-dog-hammer"), new Tuple("icicle:1/dendrogram:1/sunburst", "moon-wrench-ghost"), new Tuple("icicle:1/dendrogram:1/tree", "map-drum-tree"), new Tuple("icicle:1/dendrogram:1/treemap", "heart-meteor-hammer"), new Tuple("icicle:1/espalier", "spider-bath-plug"), new Tuple("icicle:1/espalier:1/bars", "eye-ambulance-dog"), new Tuple("icicle:1/espalier:1/cabinet", "frog-meteor-spider"), new Tuple("icicle:1/espalier:1/dendrogram", "plane-eye-anchor"), new Tuple("icicle:1/espalier:1/fan", "cow-dove-fire"), new Tuple("icicle:1/espalier:1/flower", "leaf-dragon-cow"), new Tuple("icicle:1/espalier:1/icicle", "dragon-mountain-crown"), new Tuple("icicle:1/espalier:1/mosaic", "plane-map-truck"), new Tuple("icicle:1/espalier:1/necklace", "drum-bomb-bicycle"), new Tuple("icicle:1/espalier:1/onion", "atom-key-brain"), new Tuple("icicle:1/espalier:1/outline", "tornado-heart-spa"), new Tuple("icicle:1/espalier:1/pack", "anchor-horse-bug"), new Tuple("icicle:1/espalier:1/radial", "seedling-cube-truck"), new Tuple("icicle:1/espalier:1/spiral", "umbrella-cube-brain"), new Tuple("icicle:1/espalier:1/sunburst", "drum-spa-seedling"), new Tuple("icicle:1/espalier:1/tree", "hammer-cow-snowflake"), new Tuple("icicle:1/espalier:1/treemap", "hippo-map-bomb"), new Tuple("icicle:1/fan", "cloud-compass-flask"), new Tuple("icicle:1/fan:1/bars", "umbrella-bicycle-drum"), new Tuple("icicle:1/fan:1/cabinet", "meteor-fish-lock"), new Tuple("icicle:1/fan:1/dendrogram", "brain-bath-feather"), new Tuple("icicle:1/fan:1/espalier", "dragon-cow-cat"), new Tuple("icicle:1/fan:1/flower", "horse-bus-dog"), new Tuple("icicle:1/fan:1/icicle", "map-drum-plug"), new Tuple("icicle:1/fan:1/mosaic", "gem-frog-flask"), new Tuple("icicle:1/fan:1/necklace", "hammer-crown-spider"), new Tuple("icicle:1/fan:1/onion", "guitar-fire-flask"), new Tuple("icicle:1/fan:1/outline", "eye-sun-dog"), new Tuple("icicle:1/fan:1/pack", "sun-bicycle-ambulance"), new Tuple("icicle:1/fan:1/radial", "meteor-ghost-snowflake"), new Tuple("icicle:1/fan:1/spiral", "bus-cloud-truck"), new Tuple("icicle:1/fan:1/sunburst", "seedling-dove-star"), new Tuple("icicle:1/fan:1/tree", "bug-dice-gem"), new Tuple("icicle:1/fan:1/treemap", "leaf-ghost-bug"), new Tuple("icicle:1/flower", "spa-lock-bus"), new Tuple("icicle:1/flower:1/bars", "dog-rocket-flask"), new Tuple("icicle:1/flower:1/cabinet", "mountain-ghost-feather"), new Tuple("icicle:1/flower:1/dendrogram", "bus-umbrella-tornado"), new Tuple("icicle:1/flower:1/espalier", "cube-anchor-atom"), new Tuple("icicle:1/flower:1/fan", "drum-music-ambulance"), new Tuple("icicle:1/flower:1/icicle", "music-ghost-sun"), new Tuple("icicle:1/flower:1/mosaic", "anchor-hippo-cat"), new Tuple("icicle:1/flower:1/necklace", "spider-tree-flask"), new Tuple("icicle:1/flower:1/onion", "hippo-plane-compass"), new Tuple("icicle:1/flower:1/outline", "hippo-map-book"), new Tuple("icicle:1/flower:1/pack", "star-crow-rocket"), new Tuple("icicle:1/flower:1/radial", "map-car-truck"), new Tuple("icicle:1/flower:1/spiral", "crown-truck-cow"), new Tuple("icicle:1/flower:1/sunburst", "gem-star-eye"), new Tuple("icicle:1/flower:1/tree", "cow-bicycle-cat"), new Tuple("icicle:1/flower:1/treemap", "dove-leaf-bolt"), new Tuple("icicle:1/mosaic", "plane-bug-car"), new Tuple("icicle:1/mosaic:1/bars", "heart-snowflake-book"), new Tuple("icicle:1/mosaic:1/cabinet", "cloud-umbrella-spa"), new Tuple("icicle:1/mosaic:1/dendrogram", "rocket-brain-bolt"), new Tuple("icicle:1/mosaic:1/espalier", "key-cube-frog"), new Tuple("icicle:1/mosaic:1/fan", "bath-eye-dog"), new Tuple("icicle:1/mosaic:1/flower", "gear-eye-map"), new Tuple("icicle:1/mosaic:1/icicle", "bug-drum-dove"), new Tuple("icicle:1/mosaic:1/necklace", "drum-frog-leaf"), new Tuple("icicle:1/mosaic:1/onion", "horse-dog-ship"), new Tuple("icicle:1/mosaic:1/outline", "drum-bus-snowflake"), new Tuple("icicle:1/mosaic:1/pack", "music-frog-bug"), new Tuple("icicle:1/mosaic:1/radial", "rocket-hammer-moon"), new Tuple("icicle:1/mosaic:1/spiral", "bug-hammer-spider"), new Tuple("icicle:1/mosaic:1/sunburst", "cat-feather-gear"), new Tuple("icicle:1/mosaic:1/tree", "bath-bell-wrench"), new Tuple("icicle:1/mosaic:1/treemap", "bus-map-anchor"), new Tuple("icicle:1/necklace", "ship-meteor-fish"), new Tuple("icicle:1/necklace:1/bars", "bicycle-meteor-plug"), new Tuple("icicle:1/necklace:1/cabinet", "ghost-frog-cube"), new Tuple("icicle:1/necklace:1/dendrogram", "rocket-mountain-crow"), new Tuple("icicle:1/necklace:1/espalier", "bell-crow-cat"), new Tuple("icicle:1/necklace:1/fan", "guitar-key-meteor"), new Tuple("icicle:1/necklace:1/flower", "umbrella-horse-gear"), new Tuple("icicle:1/necklace:1/icicle", "skull-crow-guitar"), new Tuple("icicle:1/necklace:1/mosaic", "heart-bus-book"), new Tuple("icicle:1/necklace:1/onion", "ambulance-feather-spider"), new Tuple("icicle:1/necklace:1/outline", "flask-bath-hippo"), new Tuple("icicle:1/necklace:1/pack", "meteor-wrench-mountain"), new Tuple("icicle:1/necklace:1/radial", "ghost-hammer-eye"), new Tuple("icicle:1/necklace:1/spiral", "ship-dragon-spider"), new Tuple("icicle:1/necklace:1/sunburst", "ghost-moon-tree"), new Tuple("icicle:1/necklace:1/tree", "dice-fire-music"), new Tuple("icicle:1/necklace:1/treemap", "anchor-map-ghost"), new Tuple("icicle:1/onion", "fire-gem-anchor"), new Tuple("icicle:1/onion:1/bars", "ambulance-ghost-wrench"), new Tuple("icicle:1/onion:1/cabinet", "spa-cube-anchor"), new Tuple("icicle:1/onion:1/dendrogram", "cube-truck-bus"), new Tuple("icicle:1/onion:1/espalier", "bolt-mountain-atom"), new Tuple("icicle:1/onion:1/fan", "spa-ship-cow"), new Tuple("icicle:1/onion:1/flower", "spider-rocket-map"), new Tuple("icicle:1/onion:1/icicle", "umbrella-plug-spa"), new Tuple("icicle:1/onion:1/mosaic", "rocket-bell-ambulance"), new Tuple("icicle:1/onion:1/necklace", "lock-key-ambulance"), new Tuple("icicle:1/onion:1/outline", "gem-umbrella-map"), new Tuple("icicle:1/onion:1/pack", "crow-book-star"), new Tuple("icicle:1/onion:1/radial", "hammer-fish-ambulance"), new Tuple("icicle:1/onion:1/spiral", "guitar-dove-crow"), new Tuple("icicle:1/onion:1/sunburst", "tractor-plane-skull"), new Tuple("icicle:1/onion:1/tree", "crown-crow-dog"), new Tuple("icicle:1/onion:1/treemap", "bug-cube-compass"), new Tuple("icicle:1/outline", "bus-bug-crown"), new Tuple("icicle:1/outline:1/bars", "anchor-sun-dove"), new Tuple("icicle:1/outline:1/cabinet", "meteor-tornado-crow"), new Tuple("icicle:1/outline:1/dendrogram", "dog-crow-leaf"), new Tuple("icicle:1/outline:1/espalier", "hammer-tree-ship"), new Tuple("icicle:1/outline:1/fan", "anchor-bell-bomb"), new Tuple("icicle:1/outline:1/flower", "mountain-crow-gear"), new Tuple("icicle:1/outline:1/icicle", "fish-compass-drum"), new Tuple("icicle:1/outline:1/mosaic", "seedling-cloud-bolt"), new Tuple("icicle:1/outline:1/necklace", "cloud-bicycle-leaf"), new Tuple("icicle:1/outline:1/onion", "hippo-cube-wrench"), new Tuple("icicle:1/outline:1/pack", "skull-compass-cat"), new Tuple("icicle:1/outline:1/radial", "heart-brain-leaf"), new Tuple("icicle:1/outline:1/spiral", "leaf-anchor-wrench"), new Tuple("icicle:1/outline:1/sunburst", "cube-star-tornado"), new Tuple("icicle:1/outline:1/tree", "bus-plug-snowflake"), new Tuple("icicle:1/outline:1/treemap", "mountain-wrench-spider"), new Tuple("icicle:1/pack", "bolt-mountain-book"), new Tuple("icicle:1/pack:1/bars", "dog-cat-leaf"), new Tuple("icicle:1/pack:1/cabinet", "brain-bus-key"), new Tuple("icicle:1/pack:1/dendrogram", "key-gem-horse"), new Tuple("icicle:1/pack:1/espalier", "drum-feather-gem"), new Tuple("icicle:1/pack:1/fan", "guitar-cat-tractor"), new Tuple("icicle:1/pack:1/flower", "cat-fish-gear"), new Tuple("icicle:1/pack:1/icicle", "bus-map-dog"), new Tuple("icicle:1/pack:1/mosaic", "bell-moon-umbrella"), new Tuple("icicle:1/pack:1/necklace", "crow-flask-skull"), new Tuple("icicle:1/pack:1/onion", "bug-crown-key"), new Tuple("icicle:1/pack:1/outline", "bug-gear-cow"), new Tuple("icicle:1/pack:1/radial", "mountain-leaf-ghost"), new Tuple("icicle:1/pack:1/spiral", "rocket-seedling-truck"), new Tuple("icicle:1/pack:1/sunburst", "cloud-cat-ambulance"), new Tuple("icicle:1/pack:1/tree", "cow-star-bomb"), new Tuple("icicle:1/pack:1/treemap", "bolt-cloud-leaf"), new Tuple("icicle:1/radial", "sun-snowflake-star"), new Tuple("icicle:1/radial:1/bars", "heart-horse-plane"), new Tuple("icicle:1/radial:1/cabinet", "compass-hammer-cloud"), new Tuple("icicle:1/radial:1/dendrogram", "compass-bug-truck"), new Tuple("icicle:1/radial:1/espalier", "lock-bolt-fire"), new Tuple("icicle:1/radial:1/fan", "mountain-dog-star"), new Tuple("icicle:1/radial:1/flower", "tornado-cat-gem"), new Tuple("icicle:1/radial:1/icicle", "frog-dove-bath"), new Tuple("icicle:1/radial:1/mosaic", "fire-horse-dog"), new Tuple("icicle:1/radial:1/necklace", "bomb-cube-star"), new Tuple("icicle:1/radial:1/onion", "dog-guitar-meteor"), new Tuple("icicle:1/radial:1/outline", "feather-bug-tree"), new Tuple("icicle:1/radial:1/pack", "spider-skull-sun"), new Tuple("icicle:1/radial:1/spiral", "frog-wrench-anchor"), new Tuple("icicle:1/radial:1/sunburst", "leaf-tree-plug"), new Tuple("icicle:1/radial:1/tree", "plane-cow-bug"), new Tuple("icicle:1/radial:1/treemap", "compass-bomb-key"), new Tuple("icicle:1/spiral", "skull-cloud-bolt"), new Tuple("icicle:1/spiral:1/bars", "atom-guitar-compass"), new Tuple("icicle:1/spiral:1/cabinet", "star-hippo-plug"), new Tuple("icicle:1/spiral:1/dendrogram", "gem-lock-moon"), new Tuple("icicle:1/spiral:1/espalier", "tornado-brain-feather"), new Tuple("icicle:1/spiral:1/fan", "bus-fish-cat"), new Tuple("icicle:1/spiral:1/flower", "wrench-sun-plug"), new Tuple("icicle:1/spiral:1/icicle", "lock-car-flask"), new Tuple("icicle:1/spiral:1/mosaic", "bolt-dragon-sun"), new Tuple("icicle:1/spiral:1/necklace", "bicycle-wrench-cow"), new Tuple("icicle:1/spiral:1/onion", "map-bicycle-music"), new Tuple("icicle:1/spiral:1/outline", "rocket-ambulance-fish"), new Tuple("icicle:1/spiral:1/pack", "heart-frog-brain"), new Tuple("icicle:1/spiral:1/radial", "crown-sun-fire"), new Tuple("icicle:1/spiral:1/sunburst", "fish-car-tornado"), new Tuple("icicle:1/spiral:1/tree", "fire-plug-eye"), new Tuple("icicle:1/spiral:1/treemap", "bell-wrench-flask"), new Tuple("icicle:1/sunburst", "hammer-rocket-cloud"), new Tuple("icicle:1/sunburst:1/bars", "sun-atom-wrench"), new Tuple("icicle:1/sunburst:1/cabinet", "star-tornado-bus"), new Tuple("icicle:1/sunburst:1/dendrogram", "truck-bus-plane"), new Tuple("icicle:1/sunburst:1/espalier", "cube-meteor-plug"), new Tuple("icicle:1/sunburst:1/fan", "hammer-crow-brain"), new Tuple("icicle:1/sunburst:1/flower", "drum-feather-fish"), new Tuple("icicle:1/sunburst:1/icicle", "truck-cube-gem"), new Tuple("icicle:1/sunburst:1/mosaic", "ambulance-horse-gear"), new Tuple("icicle:1/sunburst:1/necklace", "flask-moon-ambulance"), new Tuple("icicle:1/sunburst:1/onion", "plane-bicycle-heart"), new Tuple("icicle:1/sunburst:1/outline", "rocket-eye-dog"), new Tuple("icicle:1/sunburst:1/pack", "hammer-cloud-drum"), new Tuple("icicle:1/sunburst:1/radial", "spider-tornado-bug"), new Tuple("icicle:1/sunburst:1/spiral", "cube-compass-truck"), new Tuple("icicle:1/sunburst:1/tree", "car-bus-umbrella"), new Tuple("icicle:1/sunburst:1/treemap", "spa-feather-gem"), new Tuple("icicle:1/tree", "skull-drum-cloud"), new Tuple("icicle:1/tree:1/bars", "tree-plug-fire"), new Tuple("icicle:1/tree:1/cabinet", "gem-eye-hippo"), new Tuple("icicle:1/tree:1/dendrogram", "atom-fish-plane"), new Tuple("icicle:1/tree:1/espalier", "drum-crow-feather"), new Tuple("icicle:1/tree:1/fan", "hammer-plane-car"), new Tuple("icicle:1/tree:1/flower", "mountain-brain-flask"), new Tuple("icicle:1/tree:1/icicle", "dove-dragon-atom"), new Tuple("icicle:1/tree:1/mosaic", "seedling-drum-compass"), new Tuple("icicle:1/tree:1/necklace", "key-cat-rocket"), new Tuple("icicle:1/tree:1/onion", "spider-bus-dove"), new Tuple("icicle:1/tree:1/outline", "atom-music-plane"), new Tuple("icicle:1/tree:1/pack", "gem-snowflake-bell"), new Tuple("icicle:1/tree:1/radial", "heart-cube-compass"), new Tuple("icicle:1/tree:1/spiral", "fish-cube-spa"), new Tuple("icicle:1/tree:1/sunburst", "dove-bicycle-bolt"), new Tuple("icicle:1/tree:1/treemap", "flask-dog-hippo"), new Tuple("icicle:1/treemap", "dice-snowflake-anchor"), new Tuple("icicle:1/treemap:1/bars", "map-meteor-fire"), new Tuple("icicle:1/treemap:1/cabinet", "bus-sun-drum"), new Tuple("icicle:1/treemap:1/dendrogram", "guitar-dice-horse"), new Tuple("icicle:1/treemap:1/espalier", "crow-compass-ambulance"), new Tuple("icicle:1/treemap:1/fan", "meteor-dog-hammer"), new Tuple("icicle:1/treemap:1/flower", "flask-heart-frog"), new Tuple("icicle:1/treemap:1/icicle", "tractor-cloud-atom"), new Tuple("icicle:1/treemap:1/mosaic", "eye-key-dice"), new Tuple("icicle:1/treemap:1/necklace", "eye-plug-cat"), new Tuple("icicle:1/treemap:1/onion", "wrench-tractor-cow"), new Tuple("icicle:1/treemap:1/outline", "cloud-dragon-guitar"), new Tuple("icicle:1/treemap:1/pack", "crow-ship-gem"), new Tuple("icicle:1/treemap:1/radial", "plug-tree-brain"), new Tuple("icicle:1/treemap:1/spiral", "ship-horse-spa"), new Tuple("icicle:1/treemap:1/sunburst", "guitar-spa-hammer"), new Tuple("icicle:1/treemap:1/tree", "meteor-truck-crow"), new Tuple("icicle:2/bars", "bolt-dog-heart"), new Tuple("icicle:2/cabinet", "dog-bolt-dice"), new Tuple("icicle:2/dendrogram", "crown-dog-compass"), new Tuple("icicle:2/espalier", "drum-mountain-car"), new Tuple("icicle:2/fan", "moon-bug-ship"), new Tuple("icicle:2/flower", "snowflake-guitar-spa"), new Tuple("icicle:2/mosaic", "plane-fire-hippo"), new Tuple("icicle:2/necklace", "bug-dragon-tractor"), new Tuple("icicle:2/onion", "skull-dice-ghost"), new Tuple("icicle:2/outline", "eye-crow-cat"), new Tuple("icicle:2/pack", "mountain-flask-atom"), new Tuple("icicle:2/radial", "ghost-fire-bath"), new Tuple("icicle:2/spiral", "feather-anchor-key"), new Tuple("icicle:2/sunburst", "heart-tractor-ship"), new Tuple("icicle:2/tree", "compass-feather-eye"), new Tuple("icicle:2/treemap", "skull-fish-guitar"), new Tuple("mosaic", "truck-bicycle-hammer"), new Tuple("mosaic:1/bars", "dove-drum-gem"), new Tuple("mosaic:1/bars:1/cabinet", "dice-tornado-hippo"), new Tuple("mosaic:1/bars:1/dendrogram", "leaf-car-fish"), new Tuple("mosaic:1/bars:1/espalier", "bus-gem-map"), new Tuple("mosaic:1/bars:1/fan", "umbrella-wrench-tornado"), new Tuple("mosaic:1/bars:1/flower", "key-dove-spa"), new Tuple("mosaic:1/bars:1/icicle", "anchor-wrench-cube"), new Tuple("mosaic:1/bars:1/mosaic", "wrench-snowflake-bell"), new Tuple("mosaic:1/bars:1/necklace", "spa-tractor-brain"), new Tuple("mosaic:1/bars:1/onion", "cloud-tractor-cow"), new Tuple("mosaic:1/bars:1/outline", "tractor-umbrella-key"), new Tuple("mosaic:1/bars:1/pack", "fish-flask-meteor"), new Tuple("mosaic:1/bars:1/radial", "dragon-dice-spa"), new Tuple("mosaic:1/bars:1/spiral", "ghost-fire-map"), new Tuple("mosaic:1/bars:1/sunburst", "fish-heart-map"), new Tuple("mosaic:1/bars:1/tree", "mountain-compass-heart"), new Tuple("mosaic:1/bars:1/treemap", "snowflake-moon-mountain"), new Tuple("mosaic:1/cabinet", "frog-meteor-bell"), new Tuple("mosaic:1/cabinet:1/bars", "bath-music-rocket"), new Tuple("mosaic:1/cabinet:1/dendrogram", "lock-frog-gem"), new Tuple("mosaic:1/cabinet:1/espalier", "frog-wrench-dragon"), new Tuple("mosaic:1/cabinet:1/fan", "leaf-music-dove"), new Tuple("mosaic:1/cabinet:1/flower", "bath-tractor-drum"), new Tuple("mosaic:1/cabinet:1/icicle", "cat-hippo-car"), new Tuple("mosaic:1/cabinet:1/mosaic", "truck-cat-dog"), new Tuple("mosaic:1/cabinet:1/necklace", "wrench-tornado-meteor"), new Tuple("mosaic:1/cabinet:1/onion", "flask-plug-cow"), new Tuple("mosaic:1/cabinet:1/outline", "truck-map-frog"), new Tuple("mosaic:1/cabinet:1/pack", "spider-seedling-ghost"), new Tuple("mosaic:1/cabinet:1/radial", "horse-snowflake-rocket"), new Tuple("mosaic:1/cabinet:1/spiral", "bomb-key-book"), new Tuple("mosaic:1/cabinet:1/sunburst", "map-fire-key"), new Tuple("mosaic:1/cabinet:1/tree", "key-seedling-anchor"), new Tuple("mosaic:1/cabinet:1/treemap", "rocket-umbrella-dog"), new Tuple("mosaic:1/dendrogram", "bomb-atom-skull"), new Tuple("mosaic:1/dendrogram:1/bars", "truck-ghost-sun"), new Tuple("mosaic:1/dendrogram:1/cabinet", "tornado-lock-hammer"), new Tuple("mosaic:1/dendrogram:1/espalier", "brain-ghost-car"), new Tuple("mosaic:1/dendrogram:1/fan", "spider-bell-guitar"), new Tuple("mosaic:1/dendrogram:1/flower", "meteor-car-bell"), new Tuple("mosaic:1/dendrogram:1/icicle", "crow-bomb-drum"), new Tuple("mosaic:1/dendrogram:1/mosaic", "plug-lock-bicycle"), new Tuple("mosaic:1/dendrogram:1/necklace", "bath-skull-snowflake"), new Tuple("mosaic:1/dendrogram:1/onion", "bus-cat-truck"), new Tuple("mosaic:1/dendrogram:1/outline", "dragon-moon-tree"), new Tuple("mosaic:1/dendrogram:1/pack", "wrench-cube-cloud"), new Tuple("mosaic:1/dendrogram:1/radial", "bell-crow-bicycle"), new Tuple("mosaic:1/dendrogram:1/spiral", "feather-crow-eye"), new Tuple("mosaic:1/dendrogram:1/sunburst", "anchor-wrench-bolt"), new Tuple("mosaic:1/dendrogram:1/tree", "frog-bath-umbrella"), new Tuple("mosaic:1/dendrogram:1/treemap", "fish-cube-meteor"), new Tuple("mosaic:1/espalier", "wrench-tractor-spider"), new Tuple("mosaic:1/espalier:1/bars", "bus-cat-compass"), new Tuple("mosaic:1/espalier:1/cabinet", "car-tractor-gem"), new Tuple("mosaic:1/espalier:1/dendrogram", "dove-sun-bath"), new Tuple("mosaic:1/espalier:1/fan", "moon-music-dice"), new Tuple("mosaic:1/espalier:1/flower", "cow-frog-ghost"), new Tuple("mosaic:1/espalier:1/icicle", "spider-plane-dove"), new Tuple("mosaic:1/espalier:1/mosaic", "bolt-bath-seedling"), new Tuple("mosaic:1/espalier:1/necklace", "bug-plane-dog"), new Tuple("mosaic:1/espalier:1/onion", "tractor-tornado-umbrella"), new Tuple("mosaic:1/espalier:1/outline", "sun-moon-atom"), new Tuple("mosaic:1/espalier:1/pack", "hippo-flask-spa"), new Tuple("mosaic:1/espalier:1/radial", "crown-snowflake-moon"), new Tuple("mosaic:1/espalier:1/spiral", "horse-snowflake-skull"), new Tuple("mosaic:1/espalier:1/sunburst", "crown-gear-meteor"), new Tuple("mosaic:1/espalier:1/tree", "rocket-atom-music"), new Tuple("mosaic:1/espalier:1/treemap", "cloud-spider-plug"), new Tuple("mosaic:1/fan", "feather-drum-cube"), new Tuple("mosaic:1/fan:1/bars", "seedling-plane-drum"), new Tuple("mosaic:1/fan:1/cabinet", "brain-spider-ambulance"), new Tuple("mosaic:1/fan:1/dendrogram", "hippo-spa-bus"), new Tuple("mosaic:1/fan:1/espalier", "rocket-car-drum"), new Tuple("mosaic:1/fan:1/flower", "bell-bug-crown"), new Tuple("mosaic:1/fan:1/icicle", "gear-lock-crown"), new Tuple("mosaic:1/fan:1/mosaic", "bolt-bus-truck"), new Tuple("mosaic:1/fan:1/necklace", "heart-key-eye"), new Tuple("mosaic:1/fan:1/onion", "plane-ship-lock"), new Tuple("mosaic:1/fan:1/outline", "wrench-plane-hippo"), new Tuple("mosaic:1/fan:1/pack", "umbrella-wrench-crow"), new Tuple("mosaic:1/fan:1/radial", "flask-seedling-snowflake"), new Tuple("mosaic:1/fan:1/spiral", "horse-feather-music"), new Tuple("mosaic:1/fan:1/sunburst", "fish-mountain-crown"), new Tuple("mosaic:1/fan:1/tree", "bell-lock-moon"), new Tuple("mosaic:1/fan:1/treemap", "dove-wrench-bolt"), new Tuple("mosaic:1/flower", "seedling-guitar-fire"), new Tuple("mosaic:1/flower:1/bars", "atom-anchor-eye"), new Tuple("mosaic:1/flower:1/cabinet", "ship-snowflake-skull"), new Tuple("mosaic:1/flower:1/dendrogram", "horse-dragon-frog"), new Tuple("mosaic:1/flower:1/espalier", "meteor-bus-ship"), new Tuple("mosaic:1/flower:1/fan", "dog-cube-anchor"), new Tuple("mosaic:1/flower:1/icicle", "truck-dog-bell"), new Tuple("mosaic:1/flower:1/mosaic", "map-cat-cloud"), new Tuple("mosaic:1/flower:1/necklace", "cow-key-seedling"), new Tuple("mosaic:1/flower:1/onion", "gem-spider-snowflake"), new Tuple("mosaic:1/flower:1/outline", "tree-heart-dice"), new Tuple("mosaic:1/flower:1/pack", "bicycle-tornado-bell"), new Tuple("mosaic:1/flower:1/radial", "snowflake-lock-cat"), new Tuple("mosaic:1/flower:1/spiral", "cube-bus-gem"), new Tuple("mosaic:1/flower:1/sunburst", "music-rocket-spa"), new Tuple("mosaic:1/flower:1/tree", "spa-cow-bath"), new Tuple("mosaic:1/flower:1/treemap", "plane-tree-leaf"), new Tuple("mosaic:1/icicle", "lock-tree-rocket"), new Tuple("mosaic:1/icicle:1/bars", "tree-bomb-snowflake"), new Tuple("mosaic:1/icicle:1/cabinet", "frog-gem-cat"), new Tuple("mosaic:1/icicle:1/dendrogram", "plane-gear-snowflake"), new Tuple("mosaic:1/icicle:1/espalier", "cube-leaf-wrench"), new Tuple("mosaic:1/icicle:1/fan", "spa-bicycle-gear"), new Tuple("mosaic:1/icicle:1/flower", "moon-ship-bath"), new Tuple("mosaic:1/icicle:1/mosaic", "umbrella-fire-cat"), new Tuple("mosaic:1/icicle:1/necklace", "bath-heart-tornado"), new Tuple("mosaic:1/icicle:1/onion", "drum-dove-bolt"), new Tuple("mosaic:1/icicle:1/outline", "spa-fire-star"), new Tuple("mosaic:1/icicle:1/pack", "gear-feather-seedling"), new Tuple("mosaic:1/icicle:1/radial", "cat-gear-eye"), new Tuple("mosaic:1/icicle:1/spiral", "cat-gem-cloud"), new Tuple("mosaic:1/icicle:1/sunburst", "car-moon-tornado"), new Tuple("mosaic:1/icicle:1/tree", "snowflake-map-book"), new Tuple("mosaic:1/icicle:1/treemap", "key-bath-bolt"), new Tuple("mosaic:1/necklace", "bus-dragon-tractor"), new Tuple("mosaic:1/necklace:1/bars", "frog-map-book"), new Tuple("mosaic:1/necklace:1/cabinet", "ship-moon-fire"), new Tuple("mosaic:1/necklace:1/dendrogram", "feather-meteor-music"), new Tuple("mosaic:1/necklace:1/espalier", "ambulance-spa-compass"), new Tuple("mosaic:1/necklace:1/fan", "anchor-dragon-ship"), new Tuple("mosaic:1/necklace:1/flower", "horse-heart-bus"), new Tuple("mosaic:1/necklace:1/icicle", "compass-cow-tractor"), new Tuple("mosaic:1/necklace:1/mosaic", "crown-car-tornado"), new Tuple("mosaic:1/necklace:1/onion", "umbrella-plane-dog"), new Tuple("mosaic:1/necklace:1/outline", "drum-key-anchor"), new Tuple("mosaic:1/necklace:1/pack", "bug-book-ship"), new Tuple("mosaic:1/necklace:1/radial", "cat-frog-music"), new Tuple("mosaic:1/necklace:1/spiral", "bus-hammer-star"), new Tuple("mosaic:1/necklace:1/sunburst", "anchor-bomb-ambulance"), new Tuple("mosaic:1/necklace:1/tree", "ship-crow-bus"), new Tuple("mosaic:1/necklace:1/treemap", "cat-dog-ghost"), new Tuple("mosaic:1/onion", "cow-moon-leaf"), new Tuple("mosaic:1/onion:1/bars", "bell-umbrella-brain"), new Tuple("mosaic:1/onion:1/cabinet", "moon-snowflake-bus"), new Tuple("mosaic:1/onion:1/dendrogram", "music-fire-gem"), new Tuple("mosaic:1/onion:1/espalier", "star-dove-leaf"), new Tuple("mosaic:1/onion:1/fan", "seedling-flask-spa"), new Tuple("mosaic:1/onion:1/flower", "fire-skull-gem"), new Tuple("mosaic:1/onion:1/icicle", "bicycle-map-leaf"), new Tuple("mosaic:1/onion:1/mosaic", "hippo-lock-sun"), new Tuple("mosaic:1/onion:1/necklace", "eye-wrench-fish"), new Tuple("mosaic:1/onion:1/outline", "bug-anchor-guitar"), new Tuple("mosaic:1/onion:1/pack", "brain-tornado-bath"), new Tuple("mosaic:1/onion:1/radial", "cloud-bug-bicycle"), new Tuple("mosaic:1/onion:1/spiral", "music-map-car"), new Tuple("mosaic:1/onion:1/sunburst", "frog-car-book"), new Tuple("mosaic:1/onion:1/tree", "music-sun-lock"), new Tuple("mosaic:1/onion:1/treemap", "key-bomb-tornado"), new Tuple("mosaic:1/outline", "book-key-tractor"), new Tuple("mosaic:1/outline:1/bars", "dove-ghost-anchor"), new Tuple("mosaic:1/outline:1/cabinet", "tornado-cat-dove"), new Tuple("mosaic:1/outline:1/dendrogram", "atom-ship-tornado"), new Tuple("mosaic:1/outline:1/espalier", "skull-bell-feather"), new Tuple("mosaic:1/outline:1/fan", "truck-bus-horse"), new Tuple("mosaic:1/outline:1/flower", "ship-bus-cow"), new Tuple("mosaic:1/outline:1/icicle", "hippo-tornado-compass"), new Tuple("mosaic:1/outline:1/mosaic", "bomb-atom-frog"), new Tuple("mosaic:1/outline:1/necklace", "umbrella-spa-book"), new Tuple("mosaic:1/outline:1/onion", "tractor-cow-dog"), new Tuple("mosaic:1/outline:1/pack", "star-heart-cube"), new Tuple("mosaic:1/outline:1/radial", "frog-horse-cube"), new Tuple("mosaic:1/outline:1/spiral", "star-plug-horse"), new Tuple("mosaic:1/outline:1/sunburst", "hippo-dice-cube"), new Tuple("mosaic:1/outline:1/tree", "tornado-dice-music"), new Tuple("mosaic:1/outline:1/treemap", "guitar-drum-dove"), new Tuple("mosaic:1/pack", "bolt-truck-key"), new Tuple("mosaic:1/pack:1/bars", "wrench-bug-cloud"), new Tuple("mosaic:1/pack:1/cabinet", "guitar-lock-tractor"), new Tuple("mosaic:1/pack:1/dendrogram", "hammer-umbrella-cloud"), new Tuple("mosaic:1/pack:1/espalier", "music-bug-seedling"), new Tuple("mosaic:1/pack:1/fan", "seedling-truck-lock"), new Tuple("mosaic:1/pack:1/flower", "lock-compass-hippo"), new Tuple("mosaic:1/pack:1/icicle", "snowflake-bath-atom"), new Tuple("mosaic:1/pack:1/mosaic", "cloud-bell-guitar"), new Tuple("mosaic:1/pack:1/necklace", "dragon-anchor-star"), new Tuple("mosaic:1/pack:1/onion", "leaf-book-bus"), new Tuple("mosaic:1/pack:1/outline", "dog-bath-cow"), new Tuple("mosaic:1/pack:1/radial", "leaf-brain-anchor"), new Tuple("mosaic:1/pack:1/spiral", "drum-hippo-plane"), new Tuple("mosaic:1/pack:1/sunburst", "bolt-crow-cloud"), new Tuple("mosaic:1/pack:1/tree", "meteor-dog-spa"), new Tuple("mosaic:1/pack:1/treemap", "leaf-star-skull"), new Tuple("mosaic:1/radial", "bicycle-book-spa"), new Tuple("mosaic:1/radial:1/bars", "frog-truck-mountain"), new Tuple("mosaic:1/radial:1/cabinet", "crown-hippo-wrench"), new Tuple("mosaic:1/radial:1/dendrogram", "bug-flask-plane"), new Tuple("mosaic:1/radial:1/espalier", "seedling-bomb-truck"), new Tuple("mosaic:1/radial:1/fan", "key-leaf-atom"), new Tuple("mosaic:1/radial:1/flower", "ambulance-book-hammer"), new Tuple("mosaic:1/radial:1/icicle", "hippo-ship-gem"), new Tuple("mosaic:1/radial:1/mosaic", "sun-atom-dice"), new Tuple("mosaic:1/radial:1/necklace", "anchor-hammer-skull"), new Tuple("mosaic:1/radial:1/onion", "crown-eye-bolt"), new Tuple("mosaic:1/radial:1/outline", "brain-bolt-compass"), new Tuple("mosaic:1/radial:1/pack", "rocket-fire-brain"), new Tuple("mosaic:1/radial:1/spiral", "hippo-tornado-bolt"), new Tuple("mosaic:1/radial:1/sunburst", "book-rocket-crow"), new Tuple("mosaic:1/radial:1/tree", "map-crow-spa"), new Tuple("mosaic:1/radial:1/treemap", "ambulance-wrench-ship"), new Tuple("mosaic:1/spiral", "ghost-truck-dove"), new Tuple("mosaic:1/spiral:1/bars", "key-gear-cube"), new Tuple("mosaic:1/spiral:1/cabinet", "brain-guitar-wrench"), new Tuple("mosaic:1/spiral:1/dendrogram", "tractor-map-star"), new Tuple("mosaic:1/spiral:1/espalier", "map-fire-hippo"), new Tuple("mosaic:1/spiral:1/fan", "horse-leaf-truck"), new Tuple("mosaic:1/spiral:1/flower", "car-bug-dice"), new Tuple("mosaic:1/spiral:1/icicle", "bell-umbrella-hammer"), new Tuple("mosaic:1/spiral:1/mosaic", "fish-dog-cat"), new Tuple("mosaic:1/spiral:1/necklace", "heart-atom-bus"), new Tuple("mosaic:1/spiral:1/onion", "spider-bus-truck"), new Tuple("mosaic:1/spiral:1/outline", "ghost-spider-fire"), new Tuple("mosaic:1/spiral:1/pack", "frog-wrench-tornado"), new Tuple("mosaic:1/spiral:1/radial", "car-gear-meteor"), new Tuple("mosaic:1/spiral:1/sunburst", "fish-frog-dog"), new Tuple("mosaic:1/spiral:1/tree", "cow-guitar-gear"), new Tuple("mosaic:1/spiral:1/treemap", "dragon-tractor-fish"), new Tuple("mosaic:1/sunburst", "tornado-wrench-ghost"), new Tuple("mosaic:1/sunburst:1/bars", "cloud-cube-crown"), new Tuple("mosaic:1/sunburst:1/cabinet", "bolt-moon-cow"), new Tuple("mosaic:1/sunburst:1/dendrogram", "plug-tornado-star"), new Tuple("mosaic:1/sunburst:1/espalier", "cube-hippo-crow"), new Tuple("mosaic:1/sunburst:1/fan", "brain-book-fire"), new Tuple("mosaic:1/sunburst:1/flower", "compass-tree-mountain"), new Tuple("mosaic:1/sunburst:1/icicle", "ambulance-plug-dice"), new Tuple("mosaic:1/sunburst:1/mosaic", "bell-spider-brain"), new Tuple("mosaic:1/sunburst:1/necklace", "gear-seedling-snowflake"), new Tuple("mosaic:1/sunburst:1/onion", "lock-bolt-seedling"), new Tuple("mosaic:1/sunburst:1/outline", "tractor-compass-skull"), new Tuple("mosaic:1/sunburst:1/pack", "anchor-plug-feather"), new Tuple("mosaic:1/sunburst:1/radial", "atom-cloud-tornado"), new Tuple("mosaic:1/sunburst:1/spiral", "tree-guitar-ghost"), new Tuple("mosaic:1/sunburst:1/tree", "compass-dice-key"), new Tuple("mosaic:1/sunburst:1/treemap", "flask-dragon-gem"), new Tuple("mosaic:1/tree", "music-guitar-ghost"), new Tuple("mosaic:1/tree:1/bars", "lock-ambulance-hippo"), new Tuple("mosaic:1/tree:1/cabinet", "book-tornado-guitar"), new Tuple("mosaic:1/tree:1/dendrogram", "bug-tree-skull"), new Tuple("mosaic:1/tree:1/espalier", "meteor-dice-cow"), new Tuple("mosaic:1/tree:1/fan", "fish-star-brain"), new Tuple("mosaic:1/tree:1/flower", "wrench-fish-moon"), new Tuple("mosaic:1/tree:1/icicle", "spider-bus-skull"), new Tuple("mosaic:1/tree:1/mosaic", "moon-frog-anchor"), new Tuple("mosaic:1/tree:1/necklace", "flask-feather-dice"), new Tuple("mosaic:1/tree:1/onion", "wrench-plane-anchor"), new Tuple("mosaic:1/tree:1/outline", "bath-dog-spa"), new Tuple("mosaic:1/tree:1/pack", "plug-moon-spider"), new Tuple("mosaic:1/tree:1/radial", "flask-meteor-cat"), new Tuple("mosaic:1/tree:1/spiral", "spider-eye-dice"), new Tuple("mosaic:1/tree:1/sunburst", "spider-key-snowflake"), new Tuple("mosaic:1/tree:1/treemap", "cow-hippo-spider"), new Tuple("mosaic:1/treemap", "gem-feather-car"), new Tuple("mosaic:1/treemap:1/bars", "dragon-frog-flask"), new Tuple("mosaic:1/treemap:1/cabinet", "frog-bicycle-ghost"), new Tuple("mosaic:1/treemap:1/dendrogram", "ghost-tractor-wrench"), new Tuple("mosaic:1/treemap:1/espalier", "dice-fire-horse"), new Tuple("mosaic:1/treemap:1/fan", "spider-umbrella-key"), new Tuple("mosaic:1/treemap:1/flower", "book-music-bell"), new Tuple("mosaic:1/treemap:1/icicle", "seedling-wrench-tree"), new Tuple("mosaic:1/treemap:1/mosaic", "snowflake-wrench-drum"), new Tuple("mosaic:1/treemap:1/necklace", "tractor-map-bath"), new Tuple("mosaic:1/treemap:1/onion", "bomb-flask-lock"), new Tuple("mosaic:1/treemap:1/outline", "book-skull-music"), new Tuple("mosaic:1/treemap:1/pack", "heart-sun-seedling"), new Tuple("mosaic:1/treemap:1/radial", "book-drum-feather"), new Tuple("mosaic:1/treemap:1/spiral", "gem-book-hammer"), new Tuple("mosaic:1/treemap:1/sunburst", "meteor-key-moon"), new Tuple("mosaic:1/treemap:1/tree", "leaf-meteor-tractor"), new Tuple("mosaic:2/bars", "key-brain-star"), new Tuple("mosaic:2/cabinet", "bomb-frog-star"), new Tuple("mosaic:2/dendrogram", "feather-key-heart"), new Tuple("mosaic:2/espalier", "guitar-bomb-dragon"), new Tuple("mosaic:2/fan", "bolt-atom-compass"), new Tuple("mosaic:2/flower", "dog-gem-ghost"), new Tuple("mosaic:2/icicle", "tree-bolt-heart"), new Tuple("mosaic:2/necklace", "bolt-tractor-dragon"), new Tuple("mosaic:2/onion", "ghost-hippo-anchor"), new Tuple("mosaic:2/outline", "brain-spider-tornado"), new Tuple("mosaic:2/pack", "feather-cow-star"), new Tuple("mosaic:2/radial", "ghost-tractor-crown"), new Tuple("mosaic:2/spiral", "hammer-star-plug"), new Tuple("mosaic:2/sunburst", "ship-gear-bus"), new Tuple("mosaic:2/tree", "key-ghost-bell"), new Tuple("mosaic:2/treemap", "anchor-snowflake-fire"), new Tuple("necklace", "dragon-horse-plane"), new Tuple("necklace:1/bars", "gear-star-rocket"), new Tuple("necklace:1/bars:1/cabinet", "key-car-heart"), new Tuple("necklace:1/bars:1/dendrogram", "guitar-dragon-cow"), new Tuple("necklace:1/bars:1/espalier", "dice-cow-moon"), new Tuple("necklace:1/bars:1/fan", "bell-cow-tractor"), new Tuple("necklace:1/bars:1/flower", "cow-lock-snowflake"), new Tuple("necklace:1/bars:1/icicle", "map-wrench-tractor"), new Tuple("necklace:1/bars:1/mosaic", "moon-snowflake-umbrella"), new Tuple("necklace:1/bars:1/necklace", "cube-bug-meteor"), new Tuple("necklace:1/bars:1/onion", "tractor-bell-umbrella"), new Tuple("necklace:1/bars:1/outline", "eye-ambulance-truck"), new Tuple("necklace:1/bars:1/pack", "horse-moon-bolt"), new Tuple("necklace:1/bars:1/radial", "ambulance-key-umbrella"), new Tuple("necklace:1/bars:1/spiral", "horse-eye-crow"), new Tuple("necklace:1/bars:1/sunburst", "tornado-dice-ghost"), new Tuple("necklace:1/bars:1/tree", "hippo-crown-umbrella"), new Tuple("necklace:1/bars:1/treemap", "brain-ambulance-lock"), new Tuple("necklace:1/cabinet", "wrench-tree-meteor"), new Tuple("necklace:1/cabinet:1/bars", "rocket-spider-hippo"), new Tuple("necklace:1/cabinet:1/dendrogram", "lock-dragon-ghost"), new Tuple("necklace:1/cabinet:1/espalier", "cow-dragon-ambulance"), new Tuple("necklace:1/cabinet:1/fan", "tree-wrench-skull"), new Tuple("necklace:1/cabinet:1/flower", "bolt-bomb-frog"), new Tuple("necklace:1/cabinet:1/icicle", "anchor-guitar-eye"), new Tuple("necklace:1/cabinet:1/mosaic", "spider-gear-feather"), new Tuple("necklace:1/cabinet:1/necklace", "hammer-crow-rocket"), new Tuple("necklace:1/cabinet:1/onion", "spa-crow-drum"), new Tuple("necklace:1/cabinet:1/outline", "ambulance-horse-crow"), new Tuple("necklace:1/cabinet:1/pack", "tractor-star-bath"), new Tuple("necklace:1/cabinet:1/radial", "book-fire-cat"), new Tuple("necklace:1/cabinet:1/spiral", "cube-guitar-crown"), new Tuple("necklace:1/cabinet:1/sunburst", "snowflake-bus-atom"), new Tuple("necklace:1/cabinet:1/tree", "music-hippo-cloud"), new Tuple("necklace:1/cabinet:1/treemap", "fire-lock-compass"), new Tuple("necklace:1/dendrogram", "key-crow-skull"), new Tuple("necklace:1/dendrogram:1/bars", "frog-snowflake-dice"), new Tuple("necklace:1/dendrogram:1/cabinet", "frog-dog-mountain"), new Tuple("necklace:1/dendrogram:1/espalier", "drum-bell-flask"), new Tuple("necklace:1/dendrogram:1/fan", "gear-bomb-feather"), new Tuple("necklace:1/dendrogram:1/flower", "tornado-hippo-cow"), new Tuple("necklace:1/dendrogram:1/icicle", "tree-mountain-music"), new Tuple("necklace:1/dendrogram:1/mosaic", "bath-bomb-ghost"), new Tuple("necklace:1/dendrogram:1/necklace", "bolt-plug-atom"), new Tuple("necklace:1/dendrogram:1/onion", "hammer-tree-leaf"), new Tuple("necklace:1/dendrogram:1/outline", "dove-ghost-dog"), new Tuple("necklace:1/dendrogram:1/pack", "spider-seedling-bell"), new Tuple("necklace:1/dendrogram:1/radial", "map-plug-sun"), new Tuple("necklace:1/dendrogram:1/spiral", "snowflake-spider-flask"), new Tuple("necklace:1/dendrogram:1/sunburst", "ghost-gear-leaf"), new Tuple("necklace:1/dendrogram:1/tree", "snowflake-mountain-gem"), new Tuple("necklace:1/dendrogram:1/treemap", "seedling-meteor-bug"), new Tuple("necklace:1/espalier", "horse-car-brain"), new Tuple("necklace:1/espalier:1/bars", "book-mountain-spider"), new Tuple("necklace:1/espalier:1/cabinet", "music-cow-crown"), new Tuple("necklace:1/espalier:1/dendrogram", "cat-guitar-book"), new Tuple("necklace:1/espalier:1/fan", "heart-spa-rocket"), new Tuple("necklace:1/espalier:1/flower", "gem-truck-music"), new Tuple("necklace:1/espalier:1/icicle", "wrench-key-rocket"), new Tuple("necklace:1/espalier:1/mosaic", "heart-dog-rocket"), new Tuple("necklace:1/espalier:1/necklace", "fish-cat-ambulance"), new Tuple("necklace:1/espalier:1/onion", "fire-cow-compass"), new Tuple("necklace:1/espalier:1/outline", "feather-dove-spider"), new Tuple("necklace:1/espalier:1/pack", "eye-skull-spider"), new Tuple("necklace:1/espalier:1/radial", "tornado-sun-bell"), new Tuple("necklace:1/espalier:1/spiral", "brain-bicycle-sun"), new Tuple("necklace:1/espalier:1/sunburst", "bolt-tractor-lock"), new Tuple("necklace:1/espalier:1/tree", "skull-bug-ghost"), new Tuple("necklace:1/espalier:1/treemap", "tractor-frog-car"), new Tuple("necklace:1/fan", "bicycle-gem-hippo"), new Tuple("necklace:1/fan:1/bars", "tornado-tractor-rocket"), new Tuple("necklace:1/fan:1/cabinet", "eye-car-drum"), new Tuple("necklace:1/fan:1/dendrogram", "map-dice-eye"), new Tuple("necklace:1/fan:1/espalier", "seedling-ambulance-hammer"), new Tuple("necklace:1/fan:1/flower", "cube-tornado-compass"), new Tuple("necklace:1/fan:1/icicle", "cube-mountain-map"), new Tuple("necklace:1/fan:1/mosaic", "guitar-map-tornado"), new Tuple("necklace:1/fan:1/necklace", "bicycle-dove-feather"), new Tuple("necklace:1/fan:1/onion", "bus-map-cat"), new Tuple("necklace:1/fan:1/outline", "sun-atom-seedling"), new Tuple("necklace:1/fan:1/pack", "feather-tree-spa"), new Tuple("necklace:1/fan:1/radial", "drum-fish-bell"), new Tuple("necklace:1/fan:1/spiral", "cow-lock-fire"), new Tuple("necklace:1/fan:1/sunburst", "dice-gear-tornado"), new Tuple("necklace:1/fan:1/tree", "key-compass-map"), new Tuple("necklace:1/fan:1/treemap", "tree-rocket-leaf"), new Tuple("necklace:1/flower", "dog-key-heart"), new Tuple("necklace:1/flower:1/bars", "spider-truck-plane"), new Tuple("necklace:1/flower:1/cabinet", "rocket-bell-mountain"), new Tuple("necklace:1/flower:1/dendrogram", "eye-tractor-guitar"), new Tuple("necklace:1/flower:1/espalier", "guitar-bicycle-dog"), new Tuple("necklace:1/flower:1/fan", "guitar-moon-brain"), new Tuple("necklace:1/flower:1/icicle", "lock-tornado-skull"), new Tuple("necklace:1/flower:1/mosaic", "dove-cat-atom"), new Tuple("necklace:1/flower:1/necklace", "bell-crow-bomb"), new Tuple("necklace:1/flower:1/onion", "mountain-dove-bell"), new Tuple("necklace:1/flower:1/outline", "car-rocket-wrench"), new Tuple("necklace:1/flower:1/pack", "map-feather-horse"), new Tuple("necklace:1/flower:1/radial", "ship-plug-snowflake"), new Tuple("necklace:1/flower:1/spiral", "anchor-star-tree"), new Tuple("necklace:1/flower:1/sunburst", "dragon-atom-crow"), new Tuple("necklace:1/flower:1/tree", "leaf-umbrella-book"), new Tuple("necklace:1/flower:1/treemap", "lock-book-flask"), new Tuple("necklace:1/icicle", "book-meteor-horse"), new Tuple("necklace:1/icicle:1/bars", "bug-drum-compass"), new Tuple("necklace:1/icicle:1/cabinet", "crown-book-dragon"), new Tuple("necklace:1/icicle:1/dendrogram", "tree-anchor-guitar"), new Tuple("necklace:1/icicle:1/espalier", "ship-snowflake-cow"), new Tuple("necklace:1/icicle:1/fan", "plane-bicycle-snowflake"), new Tuple("necklace:1/icicle:1/flower", "cow-tree-star"), new Tuple("necklace:1/icicle:1/mosaic", "moon-bomb-music"), new Tuple("necklace:1/icicle:1/necklace", "ghost-truck-brain"), new Tuple("necklace:1/icicle:1/onion", "dragon-truck-dove"), new Tuple("necklace:1/icicle:1/outline", "spa-dog-rocket"), new Tuple("necklace:1/icicle:1/pack", "bolt-bus-anchor"), new Tuple("necklace:1/icicle:1/radial", "crown-mountain-tornado"), new Tuple("necklace:1/icicle:1/spiral", "map-cloud-horse"), new Tuple("necklace:1/icicle:1/sunburst", "tree-meteor-frog"), new Tuple("necklace:1/icicle:1/tree", "book-cat-crow"), new Tuple("necklace:1/icicle:1/treemap", "brain-hippo-eye"), new Tuple("necklace:1/mosaic", "meteor-drum-bicycle"), new Tuple("necklace:1/mosaic:1/bars", "lock-brain-car"), new Tuple("necklace:1/mosaic:1/cabinet", "crown-bath-atom"), new Tuple("necklace:1/mosaic:1/dendrogram", "spider-cloud-moon"), new Tuple("necklace:1/mosaic:1/espalier", "gear-skull-wrench"), new Tuple("necklace:1/mosaic:1/fan", "eye-tree-plane"), new Tuple("necklace:1/mosaic:1/flower", "eye-book-leaf"), new Tuple("necklace:1/mosaic:1/icicle", "dog-tree-lock"), new Tuple("necklace:1/mosaic:1/necklace", "dove-plug-feather"), new Tuple("necklace:1/mosaic:1/onion", "snowflake-ambulance-ghost"), new Tuple("necklace:1/mosaic:1/outline", "ghost-guitar-fire"), new Tuple("necklace:1/mosaic:1/pack", "umbrella-gem-cloud"), new Tuple("necklace:1/mosaic:1/radial", "bus-dice-bolt"), new Tuple("necklace:1/mosaic:1/spiral", "plane-frog-fish"), new Tuple("necklace:1/mosaic:1/sunburst", "flask-atom-dove"), new Tuple("necklace:1/mosaic:1/tree", "bomb-eye-flask"), new Tuple("necklace:1/mosaic:1/treemap", "hammer-heart-dragon"), new Tuple("necklace:1/onion", "cow-gear-spa"), new Tuple("necklace:1/onion:1/bars", "tree-drum-truck"), new Tuple("necklace:1/onion:1/cabinet", "spider-fish-brain"), new Tuple("necklace:1/onion:1/dendrogram", "gem-eye-leaf"), new Tuple("necklace:1/onion:1/espalier", "heart-cube-snowflake"), new Tuple("necklace:1/onion:1/fan", "bus-crown-bell"), new Tuple("necklace:1/onion:1/flower", "meteor-fish-dice"), new Tuple("necklace:1/onion:1/icicle", "dog-dove-crown"), new Tuple("necklace:1/onion:1/mosaic", "cat-star-moon"), new Tuple("necklace:1/onion:1/necklace", "bolt-dog-cloud"), new Tuple("necklace:1/onion:1/outline", "heart-cow-spider"), new Tuple("necklace:1/onion:1/pack", "gem-dove-bomb"), new Tuple("necklace:1/onion:1/radial", "horse-drum-sun"), new Tuple("necklace:1/onion:1/spiral", "meteor-gear-bolt"), new Tuple("necklace:1/onion:1/sunburst", "sun-compass-mountain"), new Tuple("necklace:1/onion:1/tree", "drum-music-hippo"), new Tuple("necklace:1/onion:1/treemap", "car-dog-hammer"), new Tuple("necklace:1/outline", "crow-hammer-wrench"), new Tuple("necklace:1/outline:1/bars", "bicycle-tree-skull"), new Tuple("necklace:1/outline:1/cabinet", "eye-cow-heart"), new Tuple("necklace:1/outline:1/dendrogram", "bomb-cow-ghost"), new Tuple("necklace:1/outline:1/espalier", "guitar-lock-hammer"), new Tuple("necklace:1/outline:1/fan", "bolt-bath-drum"), new Tuple("necklace:1/outline:1/flower", "hammer-compass-drum"), new Tuple("necklace:1/outline:1/icicle", "ghost-cloud-car"), new Tuple("necklace:1/outline:1/mosaic", "tornado-atom-heart"), new Tuple("necklace:1/outline:1/necklace", "bolt-bath-car"), new Tuple("necklace:1/outline:1/onion", "moon-key-fish"), new Tuple("necklace:1/outline:1/pack", "hammer-fire-sun"), new Tuple("necklace:1/outline:1/radial", "tornado-guitar-sun"), new Tuple("necklace:1/outline:1/spiral", "bell-ship-fire"), new Tuple("necklace:1/outline:1/sunburst", "spider-guitar-cow"), new Tuple("necklace:1/outline:1/tree", "leaf-bus-bolt"), new Tuple("necklace:1/outline:1/treemap", "hippo-dice-wrench"), new Tuple("necklace:1/pack", "dragon-rocket-dove"), new Tuple("necklace:1/pack:1/bars", "plug-heart-bolt"), new Tuple("necklace:1/pack:1/cabinet", "flask-tree-anchor"), new Tuple("necklace:1/pack:1/dendrogram", "dice-tractor-feather"), new Tuple("necklace:1/pack:1/espalier", "heart-dragon-tractor"), new Tuple("necklace:1/pack:1/fan", "snowflake-plane-tractor"), new Tuple("necklace:1/pack:1/flower", "dog-bath-bell"), new Tuple("necklace:1/pack:1/icicle", "book-umbrella-spider"), new Tuple("necklace:1/pack:1/mosaic", "crown-fish-tree"), new Tuple("necklace:1/pack:1/necklace", "leaf-plug-bug"), new Tuple("necklace:1/pack:1/onion", "atom-brain-mountain"), new Tuple("necklace:1/pack:1/outline", "plane-car-wrench"), new Tuple("necklace:1/pack:1/radial", "car-heart-cloud"), new Tuple("necklace:1/pack:1/spiral", "gem-tornado-bolt"), new Tuple("necklace:1/pack:1/sunburst", "wrench-dog-frog"), new Tuple("necklace:1/pack:1/tree", "spider-book-cube"), new Tuple("necklace:1/pack:1/treemap", "gem-bus-star"), new Tuple("necklace:1/radial", "music-heart-plane"), new Tuple("necklace:1/radial:1/bars", "bomb-atom-plane"), new Tuple("necklace:1/radial:1/cabinet", "truck-key-anchor"), new Tuple("necklace:1/radial:1/dendrogram", "ship-horse-tornado"), new Tuple("necklace:1/radial:1/espalier", "rocket-tractor-dragon"), new Tuple("necklace:1/radial:1/fan", "lock-star-leaf"), new Tuple("necklace:1/radial:1/flower", "drum-music-bus"), new Tuple("necklace:1/radial:1/icicle", "fire-leaf-ship"), new Tuple("necklace:1/radial:1/mosaic", "rocket-heart-umbrella"), new Tuple("necklace:1/radial:1/necklace", "cloud-spa-hammer"), new Tuple("necklace:1/radial:1/onion", "tornado-gear-gem"), new Tuple("necklace:1/radial:1/outline", "lock-ambulance-bus"), new Tuple("necklace:1/radial:1/pack", "lock-cow-guitar"), new Tuple("necklace:1/radial:1/spiral", "fire-ghost-book"), new Tuple("necklace:1/radial:1/sunburst", "star-rocket-crown"), new Tuple("necklace:1/radial:1/tree", "ship-seedling-anchor"), new Tuple("necklace:1/radial:1/treemap", "crow-heart-flask"), new Tuple("necklace:1/spiral", "tractor-fire-plug"), new Tuple("necklace:1/spiral:1/bars", "umbrella-bolt-skull"), new Tuple("necklace:1/spiral:1/cabinet", "sun-car-star"), new Tuple("necklace:1/spiral:1/dendrogram", "dove-feather-hippo"), new Tuple("necklace:1/spiral:1/espalier", "crow-seedling-bath"), new Tuple("necklace:1/spiral:1/fan", "bicycle-bomb-cow"), new Tuple("necklace:1/spiral:1/flower", "tornado-brain-music"), new Tuple("necklace:1/spiral:1/icicle", "dice-leaf-bicycle"), new Tuple("necklace:1/spiral:1/mosaic", "spider-heart-hippo"), new Tuple("necklace:1/spiral:1/necklace", "seedling-truck-bug"), new Tuple("necklace:1/spiral:1/onion", "tractor-spa-cow"), new Tuple("necklace:1/spiral:1/outline", "ship-ambulance-dog"), new Tuple("necklace:1/spiral:1/pack", "fire-map-book"), new Tuple("necklace:1/spiral:1/radial", "anchor-cube-bug"), new Tuple("necklace:1/spiral:1/sunburst", "umbrella-wrench-gear"), new Tuple("necklace:1/spiral:1/tree", "heart-frog-moon"), new Tuple("necklace:1/spiral:1/treemap", "feather-bomb-cow"), new Tuple("necklace:1/sunburst", "snowflake-spa-tractor"), new Tuple("necklace:1/sunburst:1/bars", "star-sun-bell"), new Tuple("necklace:1/sunburst:1/cabinet", "flask-dice-tornado"), new Tuple("necklace:1/sunburst:1/dendrogram", "spa-guitar-moon"), new Tuple("necklace:1/sunburst:1/espalier", "music-feather-tornado"), new Tuple("necklace:1/sunburst:1/fan", "seedling-frog-map"), new Tuple("necklace:1/sunburst:1/flower", "meteor-star-spa"), new Tuple("necklace:1/sunburst:1/icicle", "map-bell-gem"), new Tuple("necklace:1/sunburst:1/mosaic", "plug-moon-umbrella"), new Tuple("necklace:1/sunburst:1/necklace", "book-ghost-crow"), new Tuple("necklace:1/sunburst:1/onion", "drum-meteor-fire"), new Tuple("necklace:1/sunburst:1/outline", "spa-skull-bell"), new Tuple("necklace:1/sunburst:1/pack", "dove-umbrella-anchor"), new Tuple("necklace:1/sunburst:1/radial", "dice-ambulance-cloud"), new Tuple("necklace:1/sunburst:1/spiral", "tractor-map-frog"), new Tuple("necklace:1/sunburst:1/tree", "cube-moon-bomb"), new Tuple("necklace:1/sunburst:1/treemap", "hippo-crow-compass"), new Tuple("necklace:1/tree", "music-drum-tractor"), new Tuple("necklace:1/tree:1/bars", "bicycle-ship-cloud"), new Tuple("necklace:1/tree:1/cabinet", "book-atom-snowflake"), new Tuple("necklace:1/tree:1/dendrogram", "cow-sun-bath"), new Tuple("necklace:1/tree:1/espalier", "tractor-moon-key"), new Tuple("necklace:1/tree:1/fan", "star-skull-moon"), new Tuple("necklace:1/tree:1/flower", "brain-wrench-plane"), new Tuple("necklace:1/tree:1/icicle", "ambulance-music-mountain"), new Tuple("necklace:1/tree:1/mosaic", "bomb-tornado-drum"), new Tuple("necklace:1/tree:1/necklace", "ghost-compass-umbrella"), new Tuple("necklace:1/tree:1/onion", "tree-hammer-bus"), new Tuple("necklace:1/tree:1/outline", "ghost-frog-dragon"), new Tuple("necklace:1/tree:1/pack", "ambulance-star-hippo"), new Tuple("necklace:1/tree:1/radial", "lock-truck-drum"), new Tuple("necklace:1/tree:1/spiral", "truck-star-ghost"), new Tuple("necklace:1/tree:1/sunburst", "tree-spa-skull"), new Tuple("necklace:1/tree:1/treemap", "crow-map-rocket"), new Tuple("necklace:1/treemap", "cloud-brain-lock"), new Tuple("necklace:1/treemap:1/bars", "moon-truck-sun"), new Tuple("necklace:1/treemap:1/cabinet", "dog-dove-hammer"), new Tuple("necklace:1/treemap:1/dendrogram", "plane-spa-meteor"), new Tuple("necklace:1/treemap:1/espalier", "bomb-truck-dice"), new Tuple("necklace:1/treemap:1/fan", "cow-dice-compass"), new Tuple("necklace:1/treemap:1/flower", "cube-bug-feather"), new Tuple("necklace:1/treemap:1/icicle", "mountain-frog-cow"), new Tuple("necklace:1/treemap:1/mosaic", "bug-dog-star"), new Tuple("necklace:1/treemap:1/necklace", "drum-atom-plug"), new Tuple("necklace:1/treemap:1/onion", "brain-sun-spa"), new Tuple("necklace:1/treemap:1/outline", "cat-gear-horse"), new Tuple("necklace:1/treemap:1/pack", "guitar-flask-ghost"), new Tuple("necklace:1/treemap:1/radial", "cloud-bolt-flask"), new Tuple("necklace:1/treemap:1/spiral", "tractor-frog-bell"), new Tuple("necklace:1/treemap:1/sunburst", "plane-skull-feather"), new Tuple("necklace:1/treemap:1/tree", "spa-car-tree"), new Tuple("necklace:2/bars", "bus-cat-dragon"), new Tuple("necklace:2/cabinet", "ghost-truck-plug"), new Tuple("necklace:2/dendrogram", "bomb-meteor-guitar"), new Tuple("necklace:2/espalier", "horse-meteor-wrench"), new Tuple("necklace:2/fan", "tornado-plane-tree"), new Tuple("necklace:2/flower", "map-cat-tornado"), new Tuple("necklace:2/icicle", "frog-cat-snowflake"), new Tuple("necklace:2/mosaic", "horse-wrench-frog"), new Tuple("necklace:2/onion", "tornado-cloud-compass"), new Tuple("necklace:2/outline", "bug-dragon-hammer"), new Tuple("necklace:2/pack", "plug-bus-wrench"), new Tuple("necklace:2/radial", "ship-heart-meteor"), new Tuple("necklace:2/spiral", "anchor-heart-leaf"), new Tuple("necklace:2/sunburst", "spider-horse-crown"), new Tuple("necklace:2/tree", "dog-truck-skull"), new Tuple("necklace:2/treemap", "plug-truck-bell"), new Tuple("onion", "moon-gem-tree"), new Tuple("onion:1/bars", "music-lock-frog"), new Tuple("onion:1/bars:1/cabinet", "crown-sun-tractor"), new Tuple("onion:1/bars:1/dendrogram", "hippo-anchor-meteor"), new Tuple("onion:1/bars:1/espalier", "plane-crown-gear"), new Tuple("onion:1/bars:1/fan", "bicycle-ship-snowflake"), new Tuple("onion:1/bars:1/flower", "lock-atom-hammer"), new Tuple("onion:1/bars:1/icicle", "bug-ambulance-seedling"), new Tuple("onion:1/bars:1/mosaic", "book-bolt-fire"), new Tuple("onion:1/bars:1/necklace", "hippo-cloud-horse"), new Tuple("onion:1/bars:1/onion", "key-cow-umbrella"), new Tuple("onion:1/bars:1/outline", "map-anchor-bomb"), new Tuple("onion:1/bars:1/pack", "flask-crown-brain"), new Tuple("onion:1/bars:1/radial", "star-crown-moon"), new Tuple("onion:1/bars:1/spiral", "mountain-flask-skull"), new Tuple("onion:1/bars:1/sunburst", "dice-bus-sun"), new Tuple("onion:1/bars:1/tree", "feather-anchor-hippo"), new Tuple("onion:1/bars:1/treemap", "ambulance-compass-dove"), new Tuple("onion:1/cabinet", "spa-truck-car"), new Tuple("onion:1/cabinet:1/bars", "heart-tree-music"), new Tuple("onion:1/cabinet:1/dendrogram", "bath-spa-tree"), new Tuple("onion:1/cabinet:1/espalier", "frog-compass-meteor"), new Tuple("onion:1/cabinet:1/fan", "guitar-rocket-fire"), new Tuple("onion:1/cabinet:1/flower", "meteor-plug-drum"), new Tuple("onion:1/cabinet:1/icicle", "dog-drum-tractor"), new Tuple("onion:1/cabinet:1/mosaic", "plug-bolt-bicycle"), new Tuple("onion:1/cabinet:1/necklace", "gear-drum-plug"), new Tuple("onion:1/cabinet:1/onion", "moon-tornado-bath"), new Tuple("onion:1/cabinet:1/outline", "dice-dog-moon"), new Tuple("onion:1/cabinet:1/pack", "book-brain-key"), new Tuple("onion:1/cabinet:1/radial", "bell-hammer-lock"), new Tuple("onion:1/cabinet:1/spiral", "meteor-book-atom"), new Tuple("onion:1/cabinet:1/sunburst", "star-key-leaf"), new Tuple("onion:1/cabinet:1/tree", "dice-cow-cat"), new Tuple("onion:1/cabinet:1/treemap", "ship-spa-dragon"), new Tuple("onion:1/dendrogram", "flask-compass-plug"), new Tuple("onion:1/dendrogram:1/bars", "flask-bolt-crown"), new Tuple("onion:1/dendrogram:1/cabinet", "mountain-fish-ghost"), new Tuple("onion:1/dendrogram:1/espalier", "mountain-gear-spider"), new Tuple("onion:1/dendrogram:1/fan", "spider-plane-compass"), new Tuple("onion:1/dendrogram:1/flower", "hammer-wrench-music"), new Tuple("onion:1/dendrogram:1/icicle", "bell-dragon-frog"), new Tuple("onion:1/dendrogram:1/mosaic", "bomb-fire-music"), new Tuple("onion:1/dendrogram:1/necklace", "eye-fish-bolt"), new Tuple("onion:1/dendrogram:1/onion", "crow-dragon-cat"), new Tuple("onion:1/dendrogram:1/outline", "rocket-cat-skull"), new Tuple("onion:1/dendrogram:1/pack", "cloud-skull-leaf"), new Tuple("onion:1/dendrogram:1/radial", "seedling-bell-umbrella"), new Tuple("onion:1/dendrogram:1/spiral", "plane-music-plug"), new Tuple("onion:1/dendrogram:1/sunburst", "dragon-truck-flask"), new Tuple("onion:1/dendrogram:1/tree", "bomb-car-crown"), new Tuple("onion:1/dendrogram:1/treemap", "bell-moon-cat"), new Tuple("onion:1/espalier", "cloud-car-guitar"), new Tuple("onion:1/espalier:1/bars", "eye-hammer-plug"), new Tuple("onion:1/espalier:1/cabinet", "plane-seedling-horse"), new Tuple("onion:1/espalier:1/dendrogram", "dice-spa-seedling"), new Tuple("onion:1/espalier:1/fan", "map-plane-umbrella"), new Tuple("onion:1/espalier:1/flower", "star-seedling-dog"), new Tuple("onion:1/espalier:1/icicle", "crown-eye-guitar"), new Tuple("onion:1/espalier:1/mosaic", "spa-frog-ambulance"), new Tuple("onion:1/espalier:1/necklace", "fish-compass-crown"), new Tuple("onion:1/espalier:1/onion", "atom-dice-ambulance"), new Tuple("onion:1/espalier:1/outline", "car-horse-cloud"), new Tuple("onion:1/espalier:1/pack", "brain-guitar-cube"), new Tuple("onion:1/espalier:1/radial", "book-sun-snowflake"), new Tuple("onion:1/espalier:1/spiral", "tractor-bath-eye"), new Tuple("onion:1/espalier:1/sunburst", "hippo-spa-book"), new Tuple("onion:1/espalier:1/tree", "wrench-music-moon"), new Tuple("onion:1/espalier:1/treemap", "guitar-eye-tornado"), new Tuple("onion:1/fan", "flask-frog-dog"), new Tuple("onion:1/fan:1/bars", "ambulance-guitar-fire"), new Tuple("onion:1/fan:1/cabinet", "bug-drum-skull"), new Tuple("onion:1/fan:1/dendrogram", "anchor-sun-bell"), new Tuple("onion:1/fan:1/espalier", "cloud-bath-guitar"), new Tuple("onion:1/fan:1/flower", "dove-tornado-map"), new Tuple("onion:1/fan:1/icicle", "compass-dog-gear"), new Tuple("onion:1/fan:1/mosaic", "lock-map-ship"), new Tuple("onion:1/fan:1/necklace", "guitar-bomb-flask"), new Tuple("onion:1/fan:1/onion", "car-bell-fire"), new Tuple("onion:1/fan:1/outline", "atom-horse-dog"), new Tuple("onion:1/fan:1/pack", "umbrella-car-crow"), new Tuple("onion:1/fan:1/radial", "bolt-meteor-lock"), new Tuple("onion:1/fan:1/spiral", "truck-cube-leaf"), new Tuple("onion:1/fan:1/sunburst", "map-music-sun"), new Tuple("onion:1/fan:1/tree", "flask-cow-wrench"), new Tuple("onion:1/fan:1/treemap", "guitar-truck-tractor"), new Tuple("onion:1/flower", "dog-hammer-map"), new Tuple("onion:1/flower:1/bars", "cow-gear-feather"), new Tuple("onion:1/flower:1/cabinet", "mountain-dog-dice"), new Tuple("onion:1/flower:1/dendrogram", "guitar-spider-spa"), new Tuple("onion:1/flower:1/espalier", "ambulance-gear-mountain"), new Tuple("onion:1/flower:1/fan", "crow-dragon-tornado"), new Tuple("onion:1/flower:1/icicle", "bell-dove-spider"), new Tuple("onion:1/flower:1/mosaic", "dragon-meteor-snowflake"), new Tuple("onion:1/flower:1/necklace", "plug-dog-horse"), new Tuple("onion:1/flower:1/onion", "atom-star-frog"), new Tuple("onion:1/flower:1/outline", "hammer-map-car"), new Tuple("onion:1/flower:1/pack", "frog-key-mountain"), new Tuple("onion:1/flower:1/radial", "map-cube-moon"), new Tuple("onion:1/flower:1/spiral", "crown-bus-cloud"), new Tuple("onion:1/flower:1/sunburst", "crow-bicycle-map"), new Tuple("onion:1/flower:1/tree", "book-rocket-bell"), new Tuple("onion:1/flower:1/treemap", "feather-cloud-cow"), new Tuple("onion:1/icicle", "frog-skull-atom"), new Tuple("onion:1/icicle:1/bars", "bus-cow-guitar"), new Tuple("onion:1/icicle:1/cabinet", "seedling-dice-bell"), new Tuple("onion:1/icicle:1/dendrogram", "plug-spa-gem"), new Tuple("onion:1/icicle:1/espalier", "fish-leaf-wrench"), new Tuple("onion:1/icicle:1/fan", "fish-dog-hippo"), new Tuple("onion:1/icicle:1/flower", "seedling-rocket-cow"), new Tuple("onion:1/icicle:1/mosaic", "fish-hammer-skull"), new Tuple("onion:1/icicle:1/necklace", "wrench-ship-gem"), new Tuple("onion:1/icicle:1/onion", "hippo-feather-ambulance"), new Tuple("onion:1/icicle:1/outline", "book-gem-cow"), new Tuple("onion:1/icicle:1/pack", "heart-anchor-tornado"), new Tuple("onion:1/icicle:1/radial", "spider-map-bus"), new Tuple("onion:1/icicle:1/spiral", "ghost-plug-ship"), new Tuple("onion:1/icicle:1/sunburst", "moon-cube-mountain"), new Tuple("onion:1/icicle:1/tree", "fire-snowflake-rocket"), new Tuple("onion:1/icicle:1/treemap", "feather-tractor-cat"), new Tuple("onion:1/mosaic", "bolt-key-fish"), new Tuple("onion:1/mosaic:1/bars", "drum-moon-horse"), new Tuple("onion:1/mosaic:1/cabinet", "ghost-tree-meteor"), new Tuple("onion:1/mosaic:1/dendrogram", "tree-bicycle-bug"), new Tuple("onion:1/mosaic:1/espalier", "moon-tractor-atom"), new Tuple("onion:1/mosaic:1/fan", "mountain-key-atom"), new Tuple("onion:1/mosaic:1/flower", "gear-meteor-ship"), new Tuple("onion:1/mosaic:1/icicle", "map-dove-book"), new Tuple("onion:1/mosaic:1/necklace", "dog-car-lock"), new Tuple("onion:1/mosaic:1/onion", "guitar-leaf-frog"), new Tuple("onion:1/mosaic:1/outline", "moon-bath-dice"), new Tuple("onion:1/mosaic:1/pack", "bath-crown-truck"), new Tuple("onion:1/mosaic:1/radial", "rocket-crow-cloud"), new Tuple("onion:1/mosaic:1/spiral", "wrench-compass-guitar"), new Tuple("onion:1/mosaic:1/sunburst", "bell-compass-flask"), new Tuple("onion:1/mosaic:1/tree", "plane-flask-map"), new Tuple("onion:1/mosaic:1/treemap", "bus-plane-anchor"), new Tuple("onion:1/necklace", "mountain-fish-star"), new Tuple("onion:1/necklace:1/bars", "bug-anchor-flask"), new Tuple("onion:1/necklace:1/cabinet", "bolt-car-atom"), new Tuple("onion:1/necklace:1/dendrogram", "hammer-spa-gear"), new Tuple("onion:1/necklace:1/espalier", "cow-rocket-heart"), new Tuple("onion:1/necklace:1/fan", "cube-bug-gem"), new Tuple("onion:1/necklace:1/flower", "bomb-bicycle-cloud"), new Tuple("onion:1/necklace:1/icicle", "cow-heart-plane"), new Tuple("onion:1/necklace:1/mosaic", "dragon-cow-cloud"), new Tuple("onion:1/necklace:1/onion", "ambulance-cloud-star"), new Tuple("onion:1/necklace:1/outline", "sun-lock-truck"), new Tuple("onion:1/necklace:1/pack", "atom-cloud-spider"), new Tuple("onion:1/necklace:1/radial", "heart-wrench-hippo"), new Tuple("onion:1/necklace:1/spiral", "meteor-sun-crown"), new Tuple("onion:1/necklace:1/sunburst", "heart-hippo-key"), new Tuple("onion:1/necklace:1/tree", "dice-skull-truck"), new Tuple("onion:1/necklace:1/treemap", "crown-bell-truck"), new Tuple("onion:1/outline", "crown-horse-skull"), new Tuple("onion:1/outline:1/bars", "ship-heart-dove"), new Tuple("onion:1/outline:1/cabinet", "fish-gear-lock"), new Tuple("onion:1/outline:1/dendrogram", "cat-sun-drum"), new Tuple("onion:1/outline:1/espalier", "sun-gem-horse"), new Tuple("onion:1/outline:1/fan", "sun-crow-plug"), new Tuple("onion:1/outline:1/flower", "fire-bath-plane"), new Tuple("onion:1/outline:1/icicle", "hippo-ship-car"), new Tuple("onion:1/outline:1/mosaic", "atom-anchor-heart"), new Tuple("onion:1/outline:1/necklace", "ambulance-hammer-cube"), new Tuple("onion:1/outline:1/onion", "dove-fire-atom"), new Tuple("onion:1/outline:1/pack", "truck-ship-hippo"), new Tuple("onion:1/outline:1/radial", "bug-umbrella-frog"), new Tuple("onion:1/outline:1/spiral", "bath-cube-book"), new Tuple("onion:1/outline:1/sunburst", "truck-crow-dove"), new Tuple("onion:1/outline:1/tree", "anchor-cow-dice"), new Tuple("onion:1/outline:1/treemap", "bicycle-cow-atom"), new Tuple("onion:1/pack", "bath-bug-atom"), new Tuple("onion:1/pack:1/bars", "tornado-bolt-atom"), new Tuple("onion:1/pack:1/cabinet", "bug-dice-ship"), new Tuple("onion:1/pack:1/dendrogram", "rocket-truck-star"), new Tuple("onion:1/pack:1/espalier", "cat-plug-hammer"), new Tuple("onion:1/pack:1/fan", "gear-skull-sun"), new Tuple("onion:1/pack:1/flower", "seedling-star-book"), new Tuple("onion:1/pack:1/icicle", "crow-bell-flask"), new Tuple("onion:1/pack:1/mosaic", "plug-hammer-horse"), new Tuple("onion:1/pack:1/necklace", "rocket-book-eye"), new Tuple("onion:1/pack:1/onion", "bell-key-car"), new Tuple("onion:1/pack:1/outline", "brain-fish-dog"), new Tuple("onion:1/pack:1/radial", "dove-map-flask"), new Tuple("onion:1/pack:1/spiral", "crow-truck-car"), new Tuple("onion:1/pack:1/sunburst", "bath-brain-leaf"), new Tuple("onion:1/pack:1/tree", "music-meteor-moon"), new Tuple("onion:1/pack:1/treemap", "gem-umbrella-spider"), new Tuple("onion:1/radial", "spa-bolt-plane"), new Tuple("onion:1/radial:1/bars", "plane-ship-truck"), new Tuple("onion:1/radial:1/cabinet", "compass-meteor-bicycle"), new Tuple("onion:1/radial:1/dendrogram", "skull-hammer-music"), new Tuple("onion:1/radial:1/espalier", "fire-crown-bolt"), new Tuple("onion:1/radial:1/fan", "snowflake-sun-bicycle"), new Tuple("onion:1/radial:1/flower", "tornado-dog-spider"), new Tuple("onion:1/radial:1/icicle", "cube-cow-spider"), new Tuple("onion:1/radial:1/mosaic", "bomb-cube-eye"), new Tuple("onion:1/radial:1/necklace", "meteor-eye-bath"), new Tuple("onion:1/radial:1/onion", "sun-map-crown"), new Tuple("onion:1/radial:1/outline", "heart-tree-drum"), new Tuple("onion:1/radial:1/pack", "ambulance-bolt-hippo"), new Tuple("onion:1/radial:1/spiral", "tornado-cloud-spa"), new Tuple("onion:1/radial:1/sunburst", "truck-cube-crown"), new Tuple("onion:1/radial:1/tree", "feather-truck-bicycle"), new Tuple("onion:1/radial:1/treemap", "bell-guitar-fire"), new Tuple("onion:1/spiral", "gear-fish-ambulance"), new Tuple("onion:1/spiral:1/bars", "cat-tornado-drum"), new Tuple("onion:1/spiral:1/cabinet", "key-tractor-truck"), new Tuple("onion:1/spiral:1/dendrogram", "guitar-plug-cat"), new Tuple("onion:1/spiral:1/espalier", "atom-moon-gear"), new Tuple("onion:1/spiral:1/fan", "truck-skull-bus"), new Tuple("onion:1/spiral:1/flower", "cow-bath-moon"), new Tuple("onion:1/spiral:1/icicle", "anchor-truck-cow"), new Tuple("onion:1/spiral:1/mosaic", "bolt-mountain-drum"), new Tuple("onion:1/spiral:1/necklace", "horse-bug-tractor"), new Tuple("onion:1/spiral:1/onion", "umbrella-skull-plane"), new Tuple("onion:1/spiral:1/outline", "rocket-tornado-hippo"), new Tuple("onion:1/spiral:1/pack", "bug-gear-crow"), new Tuple("onion:1/spiral:1/radial", "crown-horse-mountain"), new Tuple("onion:1/spiral:1/sunburst", "bug-spa-atom"), new Tuple("onion:1/spiral:1/tree", "ambulance-brain-crow"), new Tuple("onion:1/spiral:1/treemap", "bus-brain-frog"), new Tuple("onion:1/sunburst", "plane-tractor-fish"), new Tuple("onion:1/sunburst:1/bars", "plug-bus-bath"), new Tuple("onion:1/sunburst:1/cabinet", "feather-spa-dragon"), new Tuple("onion:1/sunburst:1/dendrogram", "plug-frog-atom"), new Tuple("onion:1/sunburst:1/espalier", "brain-umbrella-cloud"), new Tuple("onion:1/sunburst:1/fan", "ghost-skull-music"), new Tuple("onion:1/sunburst:1/flower", "anchor-horse-dog"), new Tuple("onion:1/sunburst:1/icicle", "mountain-car-tree"), new Tuple("onion:1/sunburst:1/mosaic", "car-tree-rocket"), new Tuple("onion:1/sunburst:1/necklace", "dove-fish-frog"), new Tuple("onion:1/sunburst:1/onion", "map-bell-frog"), new Tuple("onion:1/sunburst:1/outline", "plane-music-bug"), new Tuple("onion:1/sunburst:1/pack", "frog-dragon-leaf"), new Tuple("onion:1/sunburst:1/radial", "plug-hammer-lock"), new Tuple("onion:1/sunburst:1/spiral", "mountain-seedling-guitar"), new Tuple("onion:1/sunburst:1/tree", "feather-cow-horse"), new Tuple("onion:1/sunburst:1/treemap", "rocket-truck-cow"), new Tuple("onion:1/tree", "horse-brain-ship"), new Tuple("onion:1/tree:1/bars", "key-plug-dice"), new Tuple("onion:1/tree:1/cabinet", "plane-cow-plug"), new Tuple("onion:1/tree:1/dendrogram", "key-gem-meteor"), new Tuple("onion:1/tree:1/espalier", "drum-tractor-skull"), new Tuple("onion:1/tree:1/fan", "compass-lock-bicycle"), new Tuple("onion:1/tree:1/flower", "plane-music-bomb"), new Tuple("onion:1/tree:1/icicle", "moon-bicycle-dove"), new Tuple("onion:1/tree:1/mosaic", "plane-gem-cow"), new Tuple("onion:1/tree:1/necklace", "key-book-spa"), new Tuple("onion:1/tree:1/onion", "frog-wrench-bell"), new Tuple("onion:1/tree:1/outline", "fire-bicycle-dove"), new Tuple("onion:1/tree:1/pack", "moon-bath-crown"), new Tuple("onion:1/tree:1/radial", "dove-dog-drum"), new Tuple("onion:1/tree:1/spiral", "horse-frog-bell"), new Tuple("onion:1/tree:1/sunburst", "dove-car-dragon"), new Tuple("onion:1/tree:1/treemap", "plane-skull-bomb"), new Tuple("onion:1/treemap", "anchor-crow-mountain"), new Tuple("onion:1/treemap:1/bars", "lock-seedling-ghost"), new Tuple("onion:1/treemap:1/cabinet", "dragon-tree-wrench"), new Tuple("onion:1/treemap:1/dendrogram", "star-plane-car"), new Tuple("onion:1/treemap:1/espalier", "bug-key-ghost"), new Tuple("onion:1/treemap:1/fan", "plug-gear-music"), new Tuple("onion:1/treemap:1/flower", "crow-rocket-crown"), new Tuple("onion:1/treemap:1/icicle", "plug-umbrella-cat"), new Tuple("onion:1/treemap:1/mosaic", "key-fire-seedling"), new Tuple("onion:1/treemap:1/necklace", "star-bolt-bus"), new Tuple("onion:1/treemap:1/onion", "wrench-compass-cloud"), new Tuple("onion:1/treemap:1/outline", "fish-crow-brain"), new Tuple("onion:1/treemap:1/pack", "bomb-dice-car"), new Tuple("onion:1/treemap:1/radial", "drum-mountain-eye"), new Tuple("onion:1/treemap:1/spiral", "ship-fish-star"), new Tuple("onion:1/treemap:1/sunburst", "moon-drum-tractor"), new Tuple("onion:1/treemap:1/tree", "bomb-brain-compass"), new Tuple("onion:2/bars", "lock-dragon-anchor"), new Tuple("onion:2/cabinet", "tractor-ship-bath"), new Tuple("onion:2/dendrogram", "compass-eye-tractor"), new Tuple("onion:2/espalier", "tornado-ambulance-dragon"), new Tuple("onion:2/fan", "sun-hippo-eye"), new Tuple("onion:2/flower", "moon-compass-fish"), new Tuple("onion:2/icicle", "fire-bolt-gear"), new Tuple("onion:2/mosaic", "ambulance-dragon-atom"), new Tuple("onion:2/necklace", "bolt-star-brain"), new Tuple("onion:2/outline", "dragon-dove-guitar"), new Tuple("onion:2/pack", "key-lock-cat"), new Tuple("onion:2/radial", "plug-star-spider"), new Tuple("onion:2/spiral", "bicycle-leaf-cow"), new Tuple("onion:2/sunburst", "feather-car-hippo"), new Tuple("onion:2/tree", "music-flask-gear"), new Tuple("onion:2/treemap", "bicycle-hippo-ambulance"), new Tuple("outline", "leaf-hippo-tree"), new Tuple("outline:1/bars", "compass-snowflake-moon"), new Tuple("outline:1/bars:1/cabinet", "ship-feather-fire"), new Tuple("outline:1/bars:1/dendrogram", "eye-plug-cloud"), new Tuple("outline:1/bars:1/espalier", "music-plug-fish"), new Tuple("outline:1/bars:1/fan", "dragon-hippo-bolt"), new Tuple("outline:1/bars:1/flower", "car-feather-fire"), new Tuple("outline:1/bars:1/icicle", "ambulance-moon-seedling"), new Tuple("outline:1/bars:1/mosaic", "star-dog-lock"), new Tuple("outline:1/bars:1/necklace", "tornado-bell-tree"), new Tuple("outline:1/bars:1/onion", "bus-moon-rocket"), new Tuple("outline:1/bars:1/outline", "bolt-wrench-ghost"), new Tuple("outline:1/bars:1/pack", "hippo-crown-frog"), new Tuple("outline:1/bars:1/radial", "feather-tornado-dragon"), new Tuple("outline:1/bars:1/spiral", "tornado-car-skull"), new Tuple("outline:1/bars:1/sunburst", "cow-mountain-atom"), new Tuple("outline:1/bars:1/tree", "car-key-meteor"), new Tuple("outline:1/bars:1/treemap", "seedling-gem-ambulance"), new Tuple("outline:1/cabinet", "spider-seedling-tractor"), new Tuple("outline:1/cabinet:1/bars", "moon-horse-map"), new Tuple("outline:1/cabinet:1/dendrogram", "meteor-fish-guitar"), new Tuple("outline:1/cabinet:1/espalier", "eye-ghost-dove"), new Tuple("outline:1/cabinet:1/fan", "atom-spider-hammer"), new Tuple("outline:1/cabinet:1/flower", "book-crown-cube"), new Tuple("outline:1/cabinet:1/icicle", "tree-bus-cube"), new Tuple("outline:1/cabinet:1/mosaic", "flask-moon-dice"), new Tuple("outline:1/cabinet:1/necklace", "sun-gear-frog"), new Tuple("outline:1/cabinet:1/onion", "compass-hammer-bug"), new Tuple("outline:1/cabinet:1/outline", "dove-heart-tractor"), new Tuple("outline:1/cabinet:1/pack", "bolt-key-ghost"), new Tuple("outline:1/cabinet:1/radial", "bug-mountain-cube"), new Tuple("outline:1/cabinet:1/spiral", "skull-compass-dog"), new Tuple("outline:1/cabinet:1/sunburst", "eye-umbrella-mountain"), new Tuple("outline:1/cabinet:1/tree", "eye-frog-gear"), new Tuple("outline:1/cabinet:1/treemap", "tractor-hammer-music"), new Tuple("outline:1/dendrogram", "horse-spider-key"), new Tuple("outline:1/dendrogram:1/bars", "heart-cube-eye"), new Tuple("outline:1/dendrogram:1/cabinet", "atom-snowflake-tractor"), new Tuple("outline:1/dendrogram:1/espalier", "bicycle-bolt-bath"), new Tuple("outline:1/dendrogram:1/fan", "ghost-ambulance-bicycle"), new Tuple("outline:1/dendrogram:1/flower", "ambulance-wrench-mountain"), new Tuple("outline:1/dendrogram:1/icicle", "spider-cat-bomb"), new Tuple("outline:1/dendrogram:1/mosaic", "brain-plug-wrench"), new Tuple("outline:1/dendrogram:1/necklace", "dragon-umbrella-bug"), new Tuple("outline:1/dendrogram:1/onion", "tornado-bomb-bell"), new Tuple("outline:1/dendrogram:1/outline", "bug-atom-bomb"), new Tuple("outline:1/dendrogram:1/pack", "fire-fish-bomb"), new Tuple("outline:1/dendrogram:1/radial", "crow-bus-dice"), new Tuple("outline:1/dendrogram:1/spiral", "spider-key-crown"), new Tuple("outline:1/dendrogram:1/sunburst", "lock-moon-sun"), new Tuple("outline:1/dendrogram:1/tree", "heart-anchor-lock"), new Tuple("outline:1/dendrogram:1/treemap", "bell-leaf-meteor"), new Tuple("outline:1/espalier", "book-crow-heart"), new Tuple("outline:1/espalier:1/bars", "hippo-dove-meteor"), new Tuple("outline:1/espalier:1/cabinet", "cube-brain-cloud"), new Tuple("outline:1/espalier:1/dendrogram", "anchor-spa-star"), new Tuple("outline:1/espalier:1/fan", "wrench-fire-flask"), new Tuple("outline:1/espalier:1/flower", "ship-bug-spider"), new Tuple("outline:1/espalier:1/icicle", "wrench-hammer-cat"), new Tuple("outline:1/espalier:1/mosaic", "ghost-crow-anchor"), new Tuple("outline:1/espalier:1/necklace", "mountain-ghost-bus"), new Tuple("outline:1/espalier:1/onion", "drum-crown-brain"), new Tuple("outline:1/espalier:1/outline", "crow-frog-ship"), new Tuple("outline:1/espalier:1/pack", "mountain-bomb-plug"), new Tuple("outline:1/espalier:1/radial", "fire-umbrella-fish"), new Tuple("outline:1/espalier:1/spiral", "gem-feather-moon"), new Tuple("outline:1/espalier:1/sunburst", "plane-compass-cat"), new Tuple("outline:1/espalier:1/tree", "guitar-atom-lock"), new Tuple("outline:1/espalier:1/treemap", "dove-bicycle-rocket"), new Tuple("outline:1/fan", "dog-sun-cube"), new Tuple("outline:1/fan:1/bars", "umbrella-compass-frog"), new Tuple("outline:1/fan:1/cabinet", "bath-cat-bomb"), new Tuple("outline:1/fan:1/dendrogram", "cloud-eye-spa"), new Tuple("outline:1/fan:1/espalier", "cloud-seedling-rocket"), new Tuple("outline:1/fan:1/flower", "hammer-bomb-fish"), new Tuple("outline:1/fan:1/icicle", "gear-heart-sun"), new Tuple("outline:1/fan:1/mosaic", "skull-fire-truck"), new Tuple("outline:1/fan:1/necklace", "atom-bug-ambulance"), new Tuple("outline:1/fan:1/onion", "dove-eye-crow"), new Tuple("outline:1/fan:1/outline", "crown-ghost-cube"), new Tuple("outline:1/fan:1/pack", "fire-cow-bicycle"), new Tuple("outline:1/fan:1/radial", "seedling-cloud-leaf"), new Tuple("outline:1/fan:1/spiral", "flask-dove-cube"), new Tuple("outline:1/fan:1/sunburst", "seedling-gear-drum"), new Tuple("outline:1/fan:1/tree", "bug-tree-wrench"), new Tuple("outline:1/fan:1/treemap", "seedling-spa-sun"), new Tuple("outline:1/flower", "drum-plug-ship"), new Tuple("outline:1/flower:1/bars", "bath-ship-gear"), new Tuple("outline:1/flower:1/cabinet", "dove-car-compass"), new Tuple("outline:1/flower:1/dendrogram", "cat-dog-heart"), new Tuple("outline:1/flower:1/espalier", "feather-flask-spa"), new Tuple("outline:1/flower:1/fan", "crow-tractor-gem"), new Tuple("outline:1/flower:1/icicle", "star-snowflake-meteor"), new Tuple("outline:1/flower:1/mosaic", "bell-snowflake-tree"), new Tuple("outline:1/flower:1/necklace", "sun-snowflake-tractor"), new Tuple("outline:1/flower:1/onion", "hammer-bug-fish"), new Tuple("outline:1/flower:1/outline", "wrench-ship-hippo"), new Tuple("outline:1/flower:1/pack", "bus-drum-tractor"), new Tuple("outline:1/flower:1/radial", "frog-tractor-plane"), new Tuple("outline:1/flower:1/spiral", "seedling-compass-lock"), new Tuple("outline:1/flower:1/sunburst", "cloud-moon-music"), new Tuple("outline:1/flower:1/tree", "plane-truck-ambulance"), new Tuple("outline:1/flower:1/treemap", "tractor-horse-brain"), new Tuple("outline:1/icicle", "feather-lock-hammer"), new Tuple("outline:1/icicle:1/bars", "feather-hammer-rocket"), new Tuple("outline:1/icicle:1/cabinet", "gem-horse-ship"), new Tuple("outline:1/icicle:1/dendrogram", "sun-tornado-cat"), new Tuple("outline:1/icicle:1/espalier", "music-bug-map"), new Tuple("outline:1/icicle:1/fan", "seedling-meteor-bath"), new Tuple("outline:1/icicle:1/flower", "crown-sun-bell"), new Tuple("outline:1/icicle:1/mosaic", "heart-star-ship"), new Tuple("outline:1/icicle:1/necklace", "seedling-dice-guitar"), new Tuple("outline:1/icicle:1/onion", "fish-skull-eye"), new Tuple("outline:1/icicle:1/outline", "key-cube-crow"), new Tuple("outline:1/icicle:1/pack", "sun-guitar-ship"), new Tuple("outline:1/icicle:1/radial", "bicycle-gear-rocket"), new Tuple("outline:1/icicle:1/spiral", "guitar-ambulance-tree"), new Tuple("outline:1/icicle:1/sunburst", "umbrella-key-guitar"), new Tuple("outline:1/icicle:1/tree", "umbrella-ship-tornado"), new Tuple("outline:1/icicle:1/treemap", "snowflake-fire-compass"), new Tuple("outline:1/mosaic", "eye-tornado-dragon"), new Tuple("outline:1/mosaic:1/bars", "atom-wrench-compass"), new Tuple("outline:1/mosaic:1/cabinet", "flask-heart-guitar"), new Tuple("outline:1/mosaic:1/dendrogram", "bomb-plug-tractor"), new Tuple("outline:1/mosaic:1/espalier", "leaf-feather-skull"), new Tuple("outline:1/mosaic:1/fan", "spider-cow-gem"), new Tuple("outline:1/mosaic:1/flower", "bell-truck-gear"), new Tuple("outline:1/mosaic:1/icicle", "sun-dog-book"), new Tuple("outline:1/mosaic:1/necklace", "gem-feather-rocket"), new Tuple("outline:1/mosaic:1/onion", "seedling-ship-hammer"), new Tuple("outline:1/mosaic:1/outline", "bomb-spa-ship"), new Tuple("outline:1/mosaic:1/pack", "lock-bug-truck"), new Tuple("outline:1/mosaic:1/radial", "cloud-dice-gear"), new Tuple("outline:1/mosaic:1/spiral", "tornado-anchor-spa"), new Tuple("outline:1/mosaic:1/sunburst", "cloud-wrench-plane"), new Tuple("outline:1/mosaic:1/tree", "brain-bicycle-leaf"), new Tuple("outline:1/mosaic:1/treemap", "flask-crown-moon"), new Tuple("outline:1/necklace", "lock-dog-book"), new Tuple("outline:1/necklace:1/bars", "lock-compass-horse"), new Tuple("outline:1/necklace:1/cabinet", "music-ship-bath"), new Tuple("outline:1/necklace:1/dendrogram", "ghost-ambulance-fish"), new Tuple("outline:1/necklace:1/espalier", "frog-spider-ambulance"), new Tuple("outline:1/necklace:1/fan", "fire-ambulance-cow"), new Tuple("outline:1/necklace:1/flower", "truck-dragon-hammer"), new Tuple("outline:1/necklace:1/icicle", "key-truck-atom"), new Tuple("outline:1/necklace:1/mosaic", "bus-meteor-guitar"), new Tuple("outline:1/necklace:1/onion", "crow-cube-wrench"), new Tuple("outline:1/necklace:1/outline", "frog-dice-leaf"), new Tuple("outline:1/necklace:1/pack", "umbrella-feather-seedling"), new Tuple("outline:1/necklace:1/radial", "moon-plane-skull"), new Tuple("outline:1/necklace:1/spiral", "brain-plane-flask"), new Tuple("outline:1/necklace:1/sunburst", "dice-crow-key"), new Tuple("outline:1/necklace:1/tree", "mountain-ghost-seedling"), new Tuple("outline:1/necklace:1/treemap", "ship-bug-car"), new Tuple("outline:1/onion", "truck-ghost-dice"), new Tuple("outline:1/onion:1/bars", "car-plug-ambulance"), new Tuple("outline:1/onion:1/cabinet", "cat-plug-star"), new Tuple("outline:1/onion:1/dendrogram", "cow-key-crow"), new Tuple("outline:1/onion:1/espalier", "fire-spider-compass"), new Tuple("outline:1/onion:1/fan", "atom-anchor-ship"), new Tuple("outline:1/onion:1/flower", "umbrella-ghost-wrench"), new Tuple("outline:1/onion:1/icicle", "skull-crow-gem"), new Tuple("outline:1/onion:1/mosaic", "feather-fire-gear"), new Tuple("outline:1/onion:1/necklace", "snowflake-star-gear"), new Tuple("outline:1/onion:1/outline", "brain-anchor-plane"), new Tuple("outline:1/onion:1/pack", "crow-tree-sun"), new Tuple("outline:1/onion:1/radial", "wrench-bell-atom"), new Tuple("outline:1/onion:1/spiral", "wrench-mountain-dragon"), new Tuple("outline:1/onion:1/sunburst", "ship-seedling-rocket"), new Tuple("outline:1/onion:1/tree", "tree-tornado-atom"), new Tuple("outline:1/onion:1/treemap", "leaf-bolt-hippo"), new Tuple("outline:1/pack", "spa-horse-truck"), new Tuple("outline:1/pack:1/bars", "meteor-crow-tractor"), new Tuple("outline:1/pack:1/cabinet", "bolt-dice-music"), new Tuple("outline:1/pack:1/dendrogram", "snowflake-cat-atom"), new Tuple("outline:1/pack:1/espalier", "dog-seedling-bug"), new Tuple("outline:1/pack:1/fan", "umbrella-dove-guitar"), new Tuple("outline:1/pack:1/flower", "gear-skull-rocket"), new Tuple("outline:1/pack:1/icicle", "bug-book-drum"), new Tuple("outline:1/pack:1/mosaic", "leaf-bicycle-cat"), new Tuple("outline:1/pack:1/necklace", "map-eye-snowflake"), new Tuple("outline:1/pack:1/onion", "bath-bus-heart"), new Tuple("outline:1/pack:1/outline", "frog-cube-bug"), new Tuple("outline:1/pack:1/radial", "rocket-cow-bicycle"), new Tuple("outline:1/pack:1/spiral", "bug-cow-meteor"), new Tuple("outline:1/pack:1/sunburst", "fish-spa-plane"), new Tuple("outline:1/pack:1/tree", "ship-music-bomb"), new Tuple("outline:1/pack:1/treemap", "plane-dove-flask"), new Tuple("outline:1/radial", "spider-bus-music"), new Tuple("outline:1/radial:1/bars", "car-fish-cat"), new Tuple("outline:1/radial:1/cabinet", "spa-book-spider"), new Tuple("outline:1/radial:1/dendrogram", "crown-dice-flask"), new Tuple("outline:1/radial:1/espalier", "tree-cloud-eye"), new Tuple("outline:1/radial:1/fan", "bell-anchor-leaf"), new Tuple("outline:1/radial:1/flower", "spider-umbrella-car"), new Tuple("outline:1/radial:1/icicle", "guitar-cloud-skull"), new Tuple("outline:1/radial:1/mosaic", "gem-mountain-dragon"), new Tuple("outline:1/radial:1/necklace", "book-fire-star"), new Tuple("outline:1/radial:1/onion", "wrench-bath-guitar"), new Tuple("outline:1/radial:1/outline", "dove-crown-tornado"), new Tuple("outline:1/radial:1/pack", "bomb-key-cube"), new Tuple("outline:1/radial:1/spiral", "horse-dice-crow"), new Tuple("outline:1/radial:1/sunburst", "flask-hammer-car"), new Tuple("outline:1/radial:1/tree", "plug-eye-ghost"), new Tuple("outline:1/radial:1/treemap", "ghost-atom-horse"), new Tuple("outline:1/spiral", "fire-bus-moon"), new Tuple("outline:1/spiral:1/bars", "plane-feather-ship"), new Tuple("outline:1/spiral:1/cabinet", "dragon-truck-ship"), new Tuple("outline:1/spiral:1/dendrogram", "atom-eye-bomb"), new Tuple("outline:1/spiral:1/espalier", "eye-car-plug"), new Tuple("outline:1/spiral:1/fan", "dragon-bell-bicycle"), new Tuple("outline:1/spiral:1/flower", "gem-wrench-spider"), new Tuple("outline:1/spiral:1/icicle", "atom-book-hippo"), new Tuple("outline:1/spiral:1/mosaic", "tractor-tree-bomb"), new Tuple("outline:1/spiral:1/necklace", "car-fish-spider"), new Tuple("outline:1/spiral:1/onion", "snowflake-mountain-dove"), new Tuple("outline:1/spiral:1/outline", "tornado-fish-mountain"), new Tuple("outline:1/spiral:1/pack", "ship-plane-spider"), new Tuple("outline:1/spiral:1/radial", "lock-crow-horse"), new Tuple("outline:1/spiral:1/sunburst", "skull-cube-cow"), new Tuple("outline:1/spiral:1/tree", "lock-crow-snowflake"), new Tuple("outline:1/spiral:1/treemap", "leaf-bell-spa"), new Tuple("outline:1/sunburst", "star-ambulance-flask"), new Tuple("outline:1/sunburst:1/bars", "ambulance-atom-bicycle"), new Tuple("outline:1/sunburst:1/cabinet", "hammer-compass-bicycle"), new Tuple("outline:1/sunburst:1/dendrogram", "key-music-plug"), new Tuple("outline:1/sunburst:1/espalier", "anchor-bus-car"), new Tuple("outline:1/sunburst:1/fan", "crown-truck-dog"), new Tuple("outline:1/sunburst:1/flower", "cloud-heart-bell"), new Tuple("outline:1/sunburst:1/icicle", "meteor-cat-compass"), new Tuple("outline:1/sunburst:1/mosaic", "ship-compass-cube"), new Tuple("outline:1/sunburst:1/necklace", "ghost-moon-seedling"), new Tuple("outline:1/sunburst:1/onion", "ambulance-key-feather"), new Tuple("outline:1/sunburst:1/outline", "mountain-umbrella-book"), new Tuple("outline:1/sunburst:1/pack", "meteor-gem-car"), new Tuple("outline:1/sunburst:1/radial", "bomb-eye-bolt"), new Tuple("outline:1/sunburst:1/spiral", "crown-spider-cat"), new Tuple("outline:1/sunburst:1/tree", "cloud-spa-atom"), new Tuple("outline:1/sunburst:1/treemap", "compass-mountain-star"), new Tuple("outline:1/tree", "cat-bug-plane"), new Tuple("outline:1/tree:1/bars", "compass-drum-bus"), new Tuple("outline:1/tree:1/cabinet", "seedling-cow-plane"), new Tuple("outline:1/tree:1/dendrogram", "cube-moon-dog"), new Tuple("outline:1/tree:1/espalier", "cat-rocket-bolt"), new Tuple("outline:1/tree:1/fan", "moon-flask-skull"), new Tuple("outline:1/tree:1/flower", "hammer-hippo-compass"), new Tuple("outline:1/tree:1/icicle", "cloud-mountain-cow"), new Tuple("outline:1/tree:1/mosaic", "guitar-mountain-cloud"), new Tuple("outline:1/tree:1/necklace", "gear-plane-car"), new Tuple("outline:1/tree:1/onion", "gear-bug-fire"), new Tuple("outline:1/tree:1/outline", "gem-lock-plane"), new Tuple("outline:1/tree:1/pack", "spa-horse-cat"), new Tuple("outline:1/tree:1/radial", "cloud-bicycle-meteor"), new Tuple("outline:1/tree:1/spiral", "umbrella-dice-skull"), new Tuple("outline:1/tree:1/sunburst", "ghost-bug-drum"), new Tuple("outline:1/tree:1/treemap", "crown-wrench-bell"), new Tuple("outline:1/treemap", "ship-fish-spa"), new Tuple("outline:1/treemap:1/bars", "flask-leaf-tractor"), new Tuple("outline:1/treemap:1/cabinet", "heart-horse-dove"), new Tuple("outline:1/treemap:1/dendrogram", "tree-book-lock"), new Tuple("outline:1/treemap:1/espalier", "gem-ship-cube"), new Tuple("outline:1/treemap:1/fan", "flask-frog-gear"), new Tuple("outline:1/treemap:1/flower", "flask-hammer-ghost"), new Tuple("outline:1/treemap:1/icicle", "moon-hammer-bell"), new Tuple("outline:1/treemap:1/mosaic", "horse-dice-anchor"), new Tuple("outline:1/treemap:1/necklace", "dog-meteor-drum"), new Tuple("outline:1/treemap:1/onion", "lock-plug-seedling"), new Tuple("outline:1/treemap:1/outline", "cow-umbrella-crown"), new Tuple("outline:1/treemap:1/pack", "atom-bus-sun"), new Tuple("outline:1/treemap:1/radial", "horse-gem-spa"), new Tuple("outline:1/treemap:1/spiral", "bug-brain-cloud"), new Tuple("outline:1/treemap:1/sunburst", "bath-car-heart"), new Tuple("outline:1/treemap:1/tree", "bolt-tree-car"), new Tuple("outline:2/bars", "ghost-eye-bus"), new Tuple("outline:2/cabinet", "heart-brain-music"), new Tuple("outline:2/dendrogram", "flask-ambulance-tractor"), new Tuple("outline:2/espalier", "leaf-tractor-mountain"), new Tuple("outline:2/fan", "skull-plug-bus"), new Tuple("outline:2/flower", "flask-bomb-leaf"), new Tuple("outline:2/icicle", "hammer-crow-hippo"), new Tuple("outline:2/mosaic", "book-lock-heart"), new Tuple("outline:2/necklace", "seedling-dog-tornado"), new Tuple("outline:2/onion", "crow-drum-spider"), new Tuple("outline:2/pack", "compass-skull-spider"), new Tuple("outline:2/radial", "ambulance-ship-book"), new Tuple("outline:2/spiral", "brain-hammer-gear"), new Tuple("outline:2/sunburst", "car-dragon-bell"), new Tuple("outline:2/tree", "brain-bomb-tractor"), new Tuple("outline:2/treemap", "flask-leaf-seedling"), new Tuple("pack", "dog-hippo-hammer"), new Tuple("pack:1/bars", "flask-leaf-plug"), new Tuple("pack:1/bars:1/cabinet", "atom-bolt-bus"), new Tuple("pack:1/bars:1/dendrogram", "bell-crown-star"), new Tuple("pack:1/bars:1/espalier", "meteor-book-cow"), new Tuple("pack:1/bars:1/fan", "wrench-cat-brain"), new Tuple("pack:1/bars:1/flower", "drum-car-feather"), new Tuple("pack:1/bars:1/icicle", "fire-bomb-brain"), new Tuple("pack:1/bars:1/mosaic", "ambulance-lock-ship"), new Tuple("pack:1/bars:1/necklace", "gem-bath-dragon"), new Tuple("pack:1/bars:1/onion", "dog-feather-spider"), new Tuple("pack:1/bars:1/outline", "umbrella-sun-fish"), new Tuple("pack:1/bars:1/pack", "cloud-skull-gear"), new Tuple("pack:1/bars:1/radial", "bomb-sun-skull"), new Tuple("pack:1/bars:1/spiral", "fire-flask-tractor"), new Tuple("pack:1/bars:1/sunburst", "crow-dog-mountain"), new Tuple("pack:1/bars:1/tree", "leaf-ambulance-atom"), new Tuple("pack:1/bars:1/treemap", "skull-key-ghost"), new Tuple("pack:1/cabinet", "tree-map-mountain"), new Tuple("pack:1/cabinet:1/bars", "frog-star-truck"), new Tuple("pack:1/cabinet:1/dendrogram", "star-car-drum"), new Tuple("pack:1/cabinet:1/espalier", "skull-tornado-feather"), new Tuple("pack:1/cabinet:1/fan", "crow-plane-map"), new Tuple("pack:1/cabinet:1/flower", "bicycle-bus-hippo"), new Tuple("pack:1/cabinet:1/icicle", "atom-ship-eye"), new Tuple("pack:1/cabinet:1/mosaic", "ambulance-wrench-bug"), new Tuple("pack:1/cabinet:1/necklace", "book-music-flask"), new Tuple("pack:1/cabinet:1/onion", "music-bell-frog"), new Tuple("pack:1/cabinet:1/outline", "gear-bicycle-tornado"), new Tuple("pack:1/cabinet:1/pack", "wrench-bomb-leaf"), new Tuple("pack:1/cabinet:1/radial", "tree-heart-frog"), new Tuple("pack:1/cabinet:1/spiral", "hammer-car-dice"), new Tuple("pack:1/cabinet:1/sunburst", "cow-music-frog"), new Tuple("pack:1/cabinet:1/tree", "key-lock-hippo"), new Tuple("pack:1/cabinet:1/treemap", "truck-ambulance-mountain"), new Tuple("pack:1/dendrogram", "cat-bell-snowflake"), new Tuple("pack:1/dendrogram:1/bars", "ambulance-gear-cube"), new Tuple("pack:1/dendrogram:1/cabinet", "hippo-frog-cat"), new Tuple("pack:1/dendrogram:1/espalier", "mountain-horse-key"), new Tuple("pack:1/dendrogram:1/fan", "hammer-ghost-bath"), new Tuple("pack:1/dendrogram:1/flower", "eye-spa-book"), new Tuple("pack:1/dendrogram:1/icicle", "bath-bomb-star"), new Tuple("pack:1/dendrogram:1/mosaic", "mountain-eye-book"), new Tuple("pack:1/dendrogram:1/necklace", "dove-bolt-dog"), new Tuple("pack:1/dendrogram:1/onion", "feather-fish-cow"), new Tuple("pack:1/dendrogram:1/outline", "tornado-crown-bus"), new Tuple("pack:1/dendrogram:1/pack", "dove-meteor-tree"), new Tuple("pack:1/dendrogram:1/radial", "crow-dove-hippo"), new Tuple("pack:1/dendrogram:1/spiral", "dog-fish-spa"), new Tuple("pack:1/dendrogram:1/sunburst", "cube-drum-cat"), new Tuple("pack:1/dendrogram:1/tree", "crown-seedling-music"), new Tuple("pack:1/dendrogram:1/treemap", "guitar-atom-meteor"), new Tuple("pack:1/espalier", "tractor-cloud-anchor"), new Tuple("pack:1/espalier:1/bars", "book-spa-meteor"), new Tuple("pack:1/espalier:1/cabinet", "crown-brain-snowflake"), new Tuple("pack:1/espalier:1/dendrogram", "book-drum-cube"), new Tuple("pack:1/espalier:1/fan", "ambulance-atom-seedling"), new Tuple("pack:1/espalier:1/flower", "seedling-plane-guitar"), new Tuple("pack:1/espalier:1/icicle", "bicycle-rocket-brain"), new Tuple("pack:1/espalier:1/mosaic", "bug-star-ghost"), new Tuple("pack:1/espalier:1/necklace", "hippo-bus-wrench"), new Tuple("pack:1/espalier:1/onion", "car-gem-tornado"), new Tuple("pack:1/espalier:1/outline", "gear-meteor-tree"), new Tuple("pack:1/espalier:1/pack", "ghost-rocket-mountain"), new Tuple("pack:1/espalier:1/radial", "drum-dove-cube"), new Tuple("pack:1/espalier:1/spiral", "drum-bomb-tractor"), new Tuple("pack:1/espalier:1/sunburst", "lock-map-seedling"), new Tuple("pack:1/espalier:1/tree", "tree-sun-brain"), new Tuple("pack:1/espalier:1/treemap", "dove-compass-bell"), new Tuple("pack:1/fan", "guitar-flask-seedling"), new Tuple("pack:1/fan:1/bars", "bomb-fire-ghost"), new Tuple("pack:1/fan:1/cabinet", "truck-gem-bus"), new Tuple("pack:1/fan:1/dendrogram", "dove-hippo-bug"), new Tuple("pack:1/fan:1/espalier", "crow-wrench-bug"), new Tuple("pack:1/fan:1/flower", "fish-lock-spa"), new Tuple("pack:1/fan:1/icicle", "skull-car-cloud"), new Tuple("pack:1/fan:1/mosaic", "horse-seedling-atom"), new Tuple("pack:1/fan:1/necklace", "dove-frog-moon"), new Tuple("pack:1/fan:1/onion", "skull-brain-tree"), new Tuple("pack:1/fan:1/outline", "fire-bomb-leaf"), new Tuple("pack:1/fan:1/pack", "bus-flask-gem"), new Tuple("pack:1/fan:1/radial", "wrench-tree-heart"), new Tuple("pack:1/fan:1/spiral", "lock-tree-bolt"), new Tuple("pack:1/fan:1/sunburst", "umbrella-gear-plane"), new Tuple("pack:1/fan:1/tree", "ambulance-star-drum"), new Tuple("pack:1/fan:1/treemap", "plug-moon-atom"), new Tuple("pack:1/flower", "dragon-spider-key"), new Tuple("pack:1/flower:1/bars", "guitar-rocket-frog"), new Tuple("pack:1/flower:1/cabinet", "bell-feather-ship"), new Tuple("pack:1/flower:1/dendrogram", "dice-ghost-car"), new Tuple("pack:1/flower:1/espalier", "bell-drum-tree"), new Tuple("pack:1/flower:1/fan", "star-plane-wrench"), new Tuple("pack:1/flower:1/icicle", "heart-gem-crown"), new Tuple("pack:1/flower:1/mosaic", "key-bomb-cow"), new Tuple("pack:1/flower:1/necklace", "fire-gear-spider"), new Tuple("pack:1/flower:1/onion", "bug-brain-star"), new Tuple("pack:1/flower:1/outline", "spa-truck-bell"), new Tuple("pack:1/flower:1/pack", "crown-dice-book"), new Tuple("pack:1/flower:1/radial", "bomb-moon-anchor"), new Tuple("pack:1/flower:1/spiral", "tractor-guitar-snowflake"), new Tuple("pack:1/flower:1/sunburst", "hammer-mountain-spa"), new Tuple("pack:1/flower:1/tree", "seedling-star-map"), new Tuple("pack:1/flower:1/treemap", "gear-bath-seedling"), new Tuple("pack:1/icicle", "gear-umbrella-brain"), new Tuple("pack:1/icicle:1/bars", "truck-tractor-anchor"), new Tuple("pack:1/icicle:1/cabinet", "wrench-car-truck"), new Tuple("pack:1/icicle:1/dendrogram", "umbrella-bus-dog"), new Tuple("pack:1/icicle:1/espalier", "crow-dice-ghost"), new Tuple("pack:1/icicle:1/fan", "gear-crown-flask"), new Tuple("pack:1/icicle:1/flower", "horse-wrench-feather"), new Tuple("pack:1/icicle:1/mosaic", "key-feather-cube"), new Tuple("pack:1/icicle:1/necklace", "moon-drum-tornado"), new Tuple("pack:1/icicle:1/onion", "car-tractor-horse"), new Tuple("pack:1/icicle:1/outline", "key-car-crow"), new Tuple("pack:1/icicle:1/pack", "horse-fire-compass"), new Tuple("pack:1/icicle:1/radial", "map-flask-sun"), new Tuple("pack:1/icicle:1/spiral", "ship-crown-dice"), new Tuple("pack:1/icicle:1/sunburst", "brain-guitar-dice"), new Tuple("pack:1/icicle:1/tree", "bus-cow-tractor"), new Tuple("pack:1/icicle:1/treemap", "moon-spa-map"), new Tuple("pack:1/mosaic", "tree-fish-cow"), new Tuple("pack:1/mosaic:1/bars", "plug-key-anchor"), new Tuple("pack:1/mosaic:1/cabinet", "music-tree-bug"), new Tuple("pack:1/mosaic:1/dendrogram", "tornado-seedling-moon"), new Tuple("pack:1/mosaic:1/espalier", "fish-drum-atom"), new Tuple("pack:1/mosaic:1/fan", "key-plug-eye"), new Tuple("pack:1/mosaic:1/flower", "map-truck-cloud"), new Tuple("pack:1/mosaic:1/icicle", "dice-eye-fire"), new Tuple("pack:1/mosaic:1/necklace", "heart-dice-ship"), new Tuple("pack:1/mosaic:1/onion", "mountain-atom-car"), new Tuple("pack:1/mosaic:1/outline", "guitar-bath-bell"), new Tuple("pack:1/mosaic:1/pack", "ship-music-fire"), new Tuple("pack:1/mosaic:1/radial", "compass-bath-bug"), new Tuple("pack:1/mosaic:1/spiral", "tornado-atom-horse"), new Tuple("pack:1/mosaic:1/sunburst", "fire-ghost-car"), new Tuple("pack:1/mosaic:1/tree", "eye-ambulance-flask"), new Tuple("pack:1/mosaic:1/treemap", "spider-ambulance-ghost"), new Tuple("pack:1/necklace", "cat-compass-flask"), new Tuple("pack:1/necklace:1/bars", "truck-moon-gem"), new Tuple("pack:1/necklace:1/cabinet", "sun-mountain-dragon"), new Tuple("pack:1/necklace:1/dendrogram", "car-gear-guitar"), new Tuple("pack:1/necklace:1/espalier", "book-spa-bug"), new Tuple("pack:1/necklace:1/fan", "bug-ship-drum"), new Tuple("pack:1/necklace:1/flower", "cow-gear-key"), new Tuple("pack:1/necklace:1/icicle", "gear-sun-hippo"), new Tuple("pack:1/necklace:1/mosaic", "drum-heart-dice"), new Tuple("pack:1/necklace:1/onion", "map-dove-umbrella"), new Tuple("pack:1/necklace:1/outline", "bolt-dice-hippo"), new Tuple("pack:1/necklace:1/pack", "meteor-lock-crow"), new Tuple("pack:1/necklace:1/radial", "dice-spider-book"), new Tuple("pack:1/necklace:1/spiral", "ambulance-lock-plane"), new Tuple("pack:1/necklace:1/sunburst", "gear-dove-seedling"), new Tuple("pack:1/necklace:1/tree", "crown-cow-fish"), new Tuple("pack:1/necklace:1/treemap", "bicycle-compass-tree"), new Tuple("pack:1/onion", "bicycle-snowflake-star"), new Tuple("pack:1/onion:1/bars", "guitar-moon-skull"), new Tuple("pack:1/onion:1/cabinet", "cloud-star-brain"), new Tuple("pack:1/onion:1/dendrogram", "plug-map-feather"), new Tuple("pack:1/onion:1/espalier", "brain-hippo-drum"), new Tuple("pack:1/onion:1/fan", "seedling-ghost-crow"), new Tuple("pack:1/onion:1/flower", "heart-sun-crown"), new Tuple("pack:1/onion:1/icicle", "snowflake-flask-mountain"), new Tuple("pack:1/onion:1/mosaic", "gear-truck-lock"), new Tuple("pack:1/onion:1/necklace", "gem-rocket-dice"), new Tuple("pack:1/onion:1/outline", "bus-book-guitar"), new Tuple("pack:1/onion:1/pack", "bomb-wrench-tractor"), new Tuple("pack:1/onion:1/radial", "compass-bath-hippo"), new Tuple("pack:1/onion:1/spiral", "compass-hammer-sun"), new Tuple("pack:1/onion:1/sunburst", "snowflake-spa-mountain"), new Tuple("pack:1/onion:1/tree", "hippo-sun-ghost"), new Tuple("pack:1/onion:1/treemap", "dice-bus-bicycle"), new Tuple("pack:1/outline", "hippo-bomb-dog"), new Tuple("pack:1/outline:1/bars", "sun-gem-fire"), new Tuple("pack:1/outline:1/cabinet", "anchor-crown-snowflake"), new Tuple("pack:1/outline:1/dendrogram", "wrench-umbrella-spa"), new Tuple("pack:1/outline:1/espalier", "dog-bomb-crow"), new Tuple("pack:1/outline:1/fan", "car-bath-flask"), new Tuple("pack:1/outline:1/flower", "horse-book-seedling"), new Tuple("pack:1/outline:1/icicle", "seedling-drum-cat"), new Tuple("pack:1/outline:1/mosaic", "dragon-dice-snowflake"), new Tuple("pack:1/outline:1/necklace", "guitar-eye-ghost"), new Tuple("pack:1/outline:1/onion", "anchor-bicycle-ghost"), new Tuple("pack:1/outline:1/pack", "heart-dragon-ghost"), new Tuple("pack:1/outline:1/radial", "fire-sun-ambulance"), new Tuple("pack:1/outline:1/spiral", "dice-tornado-fish"), new Tuple("pack:1/outline:1/sunburst", "hammer-crow-ambulance"), new Tuple("pack:1/outline:1/tree", "tractor-flask-sun"), new Tuple("pack:1/outline:1/treemap", "map-fire-spa"), new Tuple("pack:1/radial", "car-snowflake-plug"), new Tuple("pack:1/radial:1/bars", "bug-cloud-gear"), new Tuple("pack:1/radial:1/cabinet", "wrench-bomb-flask"), new Tuple("pack:1/radial:1/dendrogram", "leaf-car-cube"), new Tuple("pack:1/radial:1/espalier", "cow-brain-atom"), new Tuple("pack:1/radial:1/fan", "ship-cloud-bus"), new Tuple("pack:1/radial:1/flower", "heart-hammer-key"), new Tuple("pack:1/radial:1/icicle", "atom-dove-plug"), new Tuple("pack:1/radial:1/mosaic", "tree-dog-anchor"), new Tuple("pack:1/radial:1/necklace", "gear-dragon-crow"), new Tuple("pack:1/radial:1/onion", "dragon-plane-spider"), new Tuple("pack:1/radial:1/outline", "bicycle-cube-cat"), new Tuple("pack:1/radial:1/pack", "fish-anchor-tractor"), new Tuple("pack:1/radial:1/spiral", "bomb-skull-brain"), new Tuple("pack:1/radial:1/sunburst", "truck-anchor-cat"), new Tuple("pack:1/radial:1/tree", "ghost-snowflake-gem"), new Tuple("pack:1/radial:1/treemap", "meteor-horse-plug"), new Tuple("pack:1/spiral", "meteor-bug-brain"), new Tuple("pack:1/spiral:1/bars", "ship-fire-plane"), new Tuple("pack:1/spiral:1/cabinet", "tractor-tornado-spa"), new Tuple("pack:1/spiral:1/dendrogram", "hammer-ambulance-meteor"), new Tuple("pack:1/spiral:1/espalier", "hammer-leaf-hippo"), new Tuple("pack:1/spiral:1/fan", "lock-hippo-leaf"), new Tuple("pack:1/spiral:1/flower", "moon-flask-fire"), new Tuple("pack:1/spiral:1/icicle", "lock-car-atom"), new Tuple("pack:1/spiral:1/mosaic", "dove-lock-bath"), new Tuple("pack:1/spiral:1/necklace", "compass-mountain-truck"), new Tuple("pack:1/spiral:1/onion", "ship-gear-rocket"), new Tuple("pack:1/spiral:1/outline", "horse-feather-car"), new Tuple("pack:1/spiral:1/pack", "ambulance-bomb-tree"), new Tuple("pack:1/spiral:1/radial", "moon-tractor-crow"), new Tuple("pack:1/spiral:1/sunburst", "rocket-music-drum"), new Tuple("pack:1/spiral:1/tree", "fish-crown-heart"), new Tuple("pack:1/spiral:1/treemap", "tree-heart-truck"), new Tuple("pack:1/sunburst", "ghost-cube-compass"), new Tuple("pack:1/sunburst:1/bars", "fire-music-frog"), new Tuple("pack:1/sunburst:1/cabinet", "cloud-dog-bell"), new Tuple("pack:1/sunburst:1/dendrogram", "wrench-anchor-hammer"), new Tuple("pack:1/sunburst:1/espalier", "hippo-dove-tractor"), new Tuple("pack:1/sunburst:1/fan", "flask-tractor-gear"), new Tuple("pack:1/sunburst:1/flower", "plug-flask-anchor"), new Tuple("pack:1/sunburst:1/icicle", "brain-wrench-skull"), new Tuple("pack:1/sunburst:1/mosaic", "book-brain-bath"), new Tuple("pack:1/sunburst:1/necklace", "plug-atom-spa"), new Tuple("pack:1/sunburst:1/onion", "star-crown-plug"), new Tuple("pack:1/sunburst:1/outline", "spa-fish-feather"), new Tuple("pack:1/sunburst:1/pack", "crown-dog-key"), new Tuple("pack:1/sunburst:1/radial", "fire-star-music"), new Tuple("pack:1/sunburst:1/spiral", "star-meteor-cow"), new Tuple("pack:1/sunburst:1/tree", "music-snowflake-book"), new Tuple("pack:1/sunburst:1/treemap", "key-atom-tractor"), new Tuple("pack:1/tree", "plug-crown-cow"), new Tuple("pack:1/tree:1/bars", "leaf-horse-bomb"), new Tuple("pack:1/tree:1/cabinet", "book-mountain-cube"), new Tuple("pack:1/tree:1/dendrogram", "truck-moon-dragon"), new Tuple("pack:1/tree:1/espalier", "plug-truck-key"), new Tuple("pack:1/tree:1/fan", "bell-brain-cube"), new Tuple("pack:1/tree:1/flower", "spider-horse-ship"), new Tuple("pack:1/tree:1/icicle", "cloud-snowflake-heart"), new Tuple("pack:1/tree:1/mosaic", "seedling-fish-anchor"), new Tuple("pack:1/tree:1/necklace", "ship-heart-hippo"), new Tuple("pack:1/tree:1/onion", "crown-gear-cloud"), new Tuple("pack:1/tree:1/outline", "dragon-bath-bug"), new Tuple("pack:1/tree:1/pack", "ambulance-gem-cube"), new Tuple("pack:1/tree:1/radial", "tree-bicycle-ambulance"), new Tuple("pack:1/tree:1/spiral", "bug-seedling-snowflake"), new Tuple("pack:1/tree:1/sunburst", "anchor-book-star"), new Tuple("pack:1/tree:1/treemap", "dragon-tractor-music"), new Tuple("pack:1/treemap", "spider-bolt-plug"), new Tuple("pack:1/treemap:1/bars", "wrench-bolt-gear"), new Tuple("pack:1/treemap:1/cabinet", "key-umbrella-cube"), new Tuple("pack:1/treemap:1/dendrogram", "bug-tree-meteor"), new Tuple("pack:1/treemap:1/espalier", "tractor-bicycle-horse"), new Tuple("pack:1/treemap:1/fan", "map-drum-feather"), new Tuple("pack:1/treemap:1/flower", "cube-cow-brain"), new Tuple("pack:1/treemap:1/icicle", "frog-car-cat"), new Tuple("pack:1/treemap:1/mosaic", "drum-star-cloud"), new Tuple("pack:1/treemap:1/necklace", "spa-bolt-tree"), new Tuple("pack:1/treemap:1/onion", "bolt-mountain-meteor"), new Tuple("pack:1/treemap:1/outline", "drum-fish-cube"), new Tuple("pack:1/treemap:1/pack", "dove-key-feather"), new Tuple("pack:1/treemap:1/radial", "plane-anchor-tree"), new Tuple("pack:1/treemap:1/spiral", "hippo-hammer-mountain"), new Tuple("pack:1/treemap:1/sunburst", "spider-compass-lock"), new Tuple("pack:1/treemap:1/tree", "wrench-tree-lock"), new Tuple("pack:2/bars", "sun-cloud-dove"), new Tuple("pack:2/cabinet", "book-frog-spider"), new Tuple("pack:2/dendrogram", "dove-cow-dog"), new Tuple("pack:2/espalier", "cat-hippo-crown"), new Tuple("pack:2/fan", "bug-snowflake-bomb"), new Tuple("pack:2/flower", "snowflake-wrench-dragon"), new Tuple("pack:2/icicle", "feather-bicycle-cat"), new Tuple("pack:2/mosaic", "sun-music-snowflake"), new Tuple("pack:2/necklace", "plug-fire-guitar"), new Tuple("pack:2/onion", "rocket-mountain-brain"), new Tuple("pack:2/outline", "crown-meteor-umbrella"), new Tuple("pack:2/radial", "fire-rocket-drum"), new Tuple("pack:2/spiral", "key-crow-horse"), new Tuple("pack:2/sunburst", "heart-dog-dove"), new Tuple("pack:2/tree", "cloud-horse-flask"), new Tuple("pack:2/treemap", "brain-spa-flask"), new Tuple("radial", "dragon-dove-ghost"), new Tuple("radial:1/bars", "map-book-key"), new Tuple("radial:1/bars:1/cabinet", "book-cube-frog"), new Tuple("radial:1/bars:1/dendrogram", "dove-hippo-plane"), new Tuple("radial:1/bars:1/espalier", "umbrella-sun-lock"), new Tuple("radial:1/bars:1/fan", "music-dice-umbrella"), new Tuple("radial:1/bars:1/flower", "crow-skull-leaf"), new Tuple("radial:1/bars:1/icicle", "atom-ambulance-star"), new Tuple("radial:1/bars:1/mosaic", "brain-plane-map"), new Tuple("radial:1/bars:1/necklace", "bicycle-horse-key"), new Tuple("radial:1/bars:1/onion", "bomb-map-bus"), new Tuple("radial:1/bars:1/outline", "dragon-frog-bolt"), new Tuple("radial:1/bars:1/pack", "meteor-atom-dice"), new Tuple("radial:1/bars:1/radial", "ghost-map-hammer"), new Tuple("radial:1/bars:1/spiral", "tractor-bug-wrench"), new Tuple("radial:1/bars:1/sunburst", "frog-bomb-hammer"), new Tuple("radial:1/bars:1/tree", "ghost-eye-book"), new Tuple("radial:1/bars:1/treemap", "leaf-mountain-dog"), new Tuple("radial:1/cabinet", "brain-anchor-drum"), new Tuple("radial:1/cabinet:1/bars", "bicycle-snowflake-crow"), new Tuple("radial:1/cabinet:1/dendrogram", "horse-tractor-map"), new Tuple("radial:1/cabinet:1/espalier", "gem-hammer-map"), new Tuple("radial:1/cabinet:1/fan", "ambulance-music-skull"), new Tuple("radial:1/cabinet:1/flower", "crown-meteor-bell"), new Tuple("radial:1/cabinet:1/icicle", "ghost-guitar-cat"), new Tuple("radial:1/cabinet:1/mosaic", "anchor-snowflake-bolt"), new Tuple("radial:1/cabinet:1/necklace", "gear-wrench-spa"), new Tuple("radial:1/cabinet:1/onion", "dove-anchor-dice"), new Tuple("radial:1/cabinet:1/outline", "umbrella-anchor-leaf"), new Tuple("radial:1/cabinet:1/pack", "plane-spider-cloud"), new Tuple("radial:1/cabinet:1/radial", "skull-crow-snowflake"), new Tuple("radial:1/cabinet:1/spiral", "fire-crow-star"), new Tuple("radial:1/cabinet:1/sunburst", "rocket-fish-bicycle"), new Tuple("radial:1/cabinet:1/tree", "cube-key-gem"), new Tuple("radial:1/cabinet:1/treemap", "guitar-lock-mountain"), new Tuple("radial:1/dendrogram", "guitar-bicycle-map"), new Tuple("radial:1/dendrogram:1/bars", "umbrella-bomb-fish"), new Tuple("radial:1/dendrogram:1/cabinet", "gear-ghost-ambulance"), new Tuple("radial:1/dendrogram:1/espalier", "feather-bicycle-drum"), new Tuple("radial:1/dendrogram:1/fan", "truck-bolt-umbrella"), new Tuple("radial:1/dendrogram:1/flower", "plane-bicycle-spider"), new Tuple("radial:1/dendrogram:1/icicle", "map-moon-anchor"), new Tuple("radial:1/dendrogram:1/mosaic", "gem-crown-map"), new Tuple("radial:1/dendrogram:1/necklace", "cube-drum-frog"), new Tuple("radial:1/dendrogram:1/onion", "sun-compass-flask"), new Tuple("radial:1/dendrogram:1/outline", "frog-fish-skull"), new Tuple("radial:1/dendrogram:1/pack", "bomb-dog-cat"), new Tuple("radial:1/dendrogram:1/radial", "key-plug-fire"), new Tuple("radial:1/dendrogram:1/spiral", "spa-drum-bus"), new Tuple("radial:1/dendrogram:1/sunburst", "plug-car-hammer"), new Tuple("radial:1/dendrogram:1/tree", "hippo-snowflake-tornado"), new Tuple("radial:1/dendrogram:1/treemap", "sun-bell-bicycle"), new Tuple("radial:1/espalier", "gear-car-ambulance"), new Tuple("radial:1/espalier:1/bars", "crown-heart-bath"), new Tuple("radial:1/espalier:1/cabinet", "snowflake-bus-lock"), new Tuple("radial:1/espalier:1/dendrogram", "bug-eye-frog"), new Tuple("radial:1/espalier:1/fan", "tractor-bolt-car"), new Tuple("radial:1/espalier:1/flower", "brain-compass-gear"), new Tuple("radial:1/espalier:1/icicle", "spa-rocket-bath"), new Tuple("radial:1/espalier:1/mosaic", "tornado-dragon-meteor"), new Tuple("radial:1/espalier:1/necklace", "bolt-gem-fish"), new Tuple("radial:1/espalier:1/onion", "music-ship-ghost"), new Tuple("radial:1/espalier:1/outline", "cow-fire-seedling"), new Tuple("radial:1/espalier:1/pack", "bicycle-compass-brain"), new Tuple("radial:1/espalier:1/radial", "car-cube-brain"), new Tuple("radial:1/espalier:1/spiral", "skull-rocket-fire"), new Tuple("radial:1/espalier:1/sunburst", "ambulance-bomb-moon"), new Tuple("radial:1/espalier:1/tree", "compass-car-snowflake"), new Tuple("radial:1/espalier:1/treemap", "mountain-umbrella-tree"), new Tuple("radial:1/fan", "fish-flask-bell"), new Tuple("radial:1/fan:1/bars", "plug-atom-key"), new Tuple("radial:1/fan:1/cabinet", "ship-fire-cloud"), new Tuple("radial:1/fan:1/dendrogram", "dragon-skull-bus"), new Tuple("radial:1/fan:1/espalier", "ghost-bath-umbrella"), new Tuple("radial:1/fan:1/flower", "cloud-gear-wrench"), new Tuple("radial:1/fan:1/icicle", "crown-anchor-cat"), new Tuple("radial:1/fan:1/mosaic", "cube-dove-music"), new Tuple("radial:1/fan:1/necklace", "brain-music-snowflake"), new Tuple("radial:1/fan:1/onion", "bug-fire-music"), new Tuple("radial:1/fan:1/outline", "horse-bug-star"), new Tuple("radial:1/fan:1/pack", "guitar-sun-tree"), new Tuple("radial:1/fan:1/radial", "map-plane-fire"), new Tuple("radial:1/fan:1/spiral", "plane-dice-rocket"), new Tuple("radial:1/fan:1/sunburst", "bolt-star-sun"), new Tuple("radial:1/fan:1/tree", "guitar-bath-music"), new Tuple("radial:1/fan:1/treemap", "frog-crow-cow"), new Tuple("radial:1/flower", "meteor-seedling-map"), new Tuple("radial:1/flower:1/bars", "tree-spa-music"), new Tuple("radial:1/flower:1/cabinet", "book-bicycle-drum"), new Tuple("radial:1/flower:1/dendrogram", "music-bug-spider"), new Tuple("radial:1/flower:1/espalier", "rocket-leaf-snowflake"), new Tuple("radial:1/flower:1/fan", "bomb-anchor-star"), new Tuple("radial:1/flower:1/icicle", "book-lock-plug"), new Tuple("radial:1/flower:1/mosaic", "crown-horse-seedling"), new Tuple("radial:1/flower:1/necklace", "wrench-tree-guitar"), new Tuple("radial:1/flower:1/onion", "moon-gem-bolt"), new Tuple("radial:1/flower:1/outline", "cat-cow-crown"), new Tuple("radial:1/flower:1/pack", "tractor-music-cow"), new Tuple("radial:1/flower:1/radial", "ambulance-dove-horse"), new Tuple("radial:1/flower:1/spiral", "book-feather-cube"), new Tuple("radial:1/flower:1/sunburst", "gem-spa-seedling"), new Tuple("radial:1/flower:1/tree", "book-feather-anchor"), new Tuple("radial:1/flower:1/treemap", "tree-fish-bus"), new Tuple("radial:1/icicle", "gem-bicycle-seedling"), new Tuple("radial:1/icicle:1/bars", "umbrella-meteor-sun"), new Tuple("radial:1/icicle:1/cabinet", "bolt-leaf-umbrella"), new Tuple("radial:1/icicle:1/dendrogram", "key-bomb-anchor"), new Tuple("radial:1/icicle:1/espalier", "hippo-horse-dice"), new Tuple("radial:1/icicle:1/fan", "leaf-book-key"), new Tuple("radial:1/icicle:1/flower", "leaf-cow-brain"), new Tuple("radial:1/icicle:1/mosaic", "ghost-crow-fish"), new Tuple("radial:1/icicle:1/necklace", "cloud-bomb-key"), new Tuple("radial:1/icicle:1/onion", "horse-cloud-bell"), new Tuple("radial:1/icicle:1/outline", "ship-umbrella-heart"), new Tuple("radial:1/icicle:1/pack", "fish-dog-bomb"), new Tuple("radial:1/icicle:1/radial", "snowflake-plane-key"), new Tuple("radial:1/icicle:1/spiral", "flask-spa-cube"), new Tuple("radial:1/icicle:1/sunburst", "tornado-feather-cube"), new Tuple("radial:1/icicle:1/tree", "lock-cat-tornado"), new Tuple("radial:1/icicle:1/treemap", "flask-mountain-lock"), new Tuple("radial:1/mosaic", "gem-spa-bell"), new Tuple("radial:1/mosaic:1/bars", "heart-wrench-flask"), new Tuple("radial:1/mosaic:1/cabinet", "dragon-fire-sun"), new Tuple("radial:1/mosaic:1/dendrogram", "bomb-cat-compass"), new Tuple("radial:1/mosaic:1/espalier", "rocket-guitar-crow"), new Tuple("radial:1/mosaic:1/fan", "bell-cat-bus"), new Tuple("radial:1/mosaic:1/flower", "cow-car-star"), new Tuple("radial:1/mosaic:1/icicle", "bicycle-cow-car"), new Tuple("radial:1/mosaic:1/necklace", "music-bath-wrench"), new Tuple("radial:1/mosaic:1/onion", "leaf-cat-crow"), new Tuple("radial:1/mosaic:1/outline", "feather-rocket-book"), new Tuple("radial:1/mosaic:1/pack", "bicycle-cow-fish"), new Tuple("radial:1/mosaic:1/radial", "meteor-dragon-crow"), new Tuple("radial:1/mosaic:1/spiral", "dice-flask-gem"), new Tuple("radial:1/mosaic:1/sunburst", "rocket-gem-cow"), new Tuple("radial:1/mosaic:1/tree", "anchor-dog-compass"), new Tuple("radial:1/mosaic:1/treemap", "rocket-cow-sun"), new Tuple("radial:1/necklace", "bell-hippo-spa"), new Tuple("radial:1/necklace:1/bars", "drum-plug-car"), new Tuple("radial:1/necklace:1/cabinet", "ambulance-compass-bell"), new Tuple("radial:1/necklace:1/dendrogram", "hippo-dragon-bus"), new Tuple("radial:1/necklace:1/espalier", "spider-gem-music"), new Tuple("radial:1/necklace:1/fan", "umbrella-flask-feather"), new Tuple("radial:1/necklace:1/flower", "skull-atom-map"), new Tuple("radial:1/necklace:1/icicle", "umbrella-snowflake-crow"), new Tuple("radial:1/necklace:1/mosaic", "rocket-spider-cube"), new Tuple("radial:1/necklace:1/onion", "skull-truck-atom"), new Tuple("radial:1/necklace:1/outline", "horse-bomb-fire"), new Tuple("radial:1/necklace:1/pack", "moon-ambulance-hippo"), new Tuple("radial:1/necklace:1/radial", "frog-seedling-spa"), new Tuple("radial:1/necklace:1/spiral", "guitar-bath-plane"), new Tuple("radial:1/necklace:1/sunburst", "eye-tree-spa"), new Tuple("radial:1/necklace:1/tree", "cloud-fire-skull"), new Tuple("radial:1/necklace:1/treemap", "dragon-skull-dove"), new Tuple("radial:1/onion", "eye-bolt-mountain"), new Tuple("radial:1/onion:1/bars", "cloud-hammer-moon"), new Tuple("radial:1/onion:1/cabinet", "leaf-flask-bolt"), new Tuple("radial:1/onion:1/dendrogram", "ambulance-tornado-cat"), new Tuple("radial:1/onion:1/espalier", "moon-car-bath"), new Tuple("radial:1/onion:1/fan", "dragon-heart-ship"), new Tuple("radial:1/onion:1/flower", "cloud-bell-ship"), new Tuple("radial:1/onion:1/icicle", "meteor-plug-eye"), new Tuple("radial:1/onion:1/mosaic", "hippo-fire-mountain"), new Tuple("radial:1/onion:1/necklace", "umbrella-tractor-anchor"), new Tuple("radial:1/onion:1/outline", "fire-cloud-rocket"), new Tuple("radial:1/onion:1/pack", "bell-bug-truck"), new Tuple("radial:1/onion:1/radial", "map-moon-rocket"), new Tuple("radial:1/onion:1/spiral", "crown-car-rocket"), new Tuple("radial:1/onion:1/sunburst", "bath-tractor-car"), new Tuple("radial:1/onion:1/tree", "cat-flask-bomb"), new Tuple("radial:1/onion:1/treemap", "dice-tree-frog"), new Tuple("radial:1/outline", "compass-moon-cow"), new Tuple("radial:1/outline:1/bars", "meteor-brain-plug"), new Tuple("radial:1/outline:1/cabinet", "heart-brain-lock"), new Tuple("radial:1/outline:1/dendrogram", "bus-compass-key"), new Tuple("radial:1/outline:1/espalier", "eye-key-rocket"), new Tuple("radial:1/outline:1/fan", "crow-dog-hippo"), new Tuple("radial:1/outline:1/flower", "bell-fire-bolt"), new Tuple("radial:1/outline:1/icicle", "leaf-eye-plane"), new Tuple("radial:1/outline:1/mosaic", "spa-brain-ship"), new Tuple("radial:1/outline:1/necklace", "drum-anchor-bus"), new Tuple("radial:1/outline:1/onion", "map-snowflake-cat"), new Tuple("radial:1/outline:1/pack", "cube-dragon-heart"), new Tuple("radial:1/outline:1/radial", "hippo-bell-hammer"), new Tuple("radial:1/outline:1/spiral", "cloud-moon-map"), new Tuple("radial:1/outline:1/sunburst", "bell-key-cat"), new Tuple("radial:1/outline:1/tree", "anchor-eye-cube"), new Tuple("radial:1/outline:1/treemap", "dragon-tornado-spa"), new Tuple("radial:1/pack", "moon-bell-anchor"), new Tuple("radial:1/pack:1/bars", "plane-wrench-ghost"), new Tuple("radial:1/pack:1/cabinet", "dragon-umbrella-dog"), new Tuple("radial:1/pack:1/dendrogram", "book-star-cube"), new Tuple("radial:1/pack:1/espalier", "flask-mountain-fish"), new Tuple("radial:1/pack:1/fan", "leaf-meteor-dove"), new Tuple("radial:1/pack:1/flower", "atom-book-plug"), new Tuple("radial:1/pack:1/icicle", "lock-anchor-moon"), new Tuple("radial:1/pack:1/mosaic", "compass-spider-gear"), new Tuple("radial:1/pack:1/necklace", "heart-bomb-frog"), new Tuple("radial:1/pack:1/onion", "skull-bug-ambulance"), new Tuple("radial:1/pack:1/outline", "tornado-moon-ship"), new Tuple("radial:1/pack:1/radial", "ghost-mountain-horse"), new Tuple("radial:1/pack:1/spiral", "crown-cat-compass"), new Tuple("radial:1/pack:1/sunburst", "snowflake-cat-spider"), new Tuple("radial:1/pack:1/tree", "gear-eye-bomb"), new Tuple("radial:1/pack:1/treemap", "anchor-key-hammer"), new Tuple("radial:1/spiral", "crow-tractor-dove"), new Tuple("radial:1/spiral:1/bars", "bomb-tree-truck"), new Tuple("radial:1/spiral:1/cabinet", "gear-cube-horse"), new Tuple("radial:1/spiral:1/dendrogram", "map-tornado-key"), new Tuple("radial:1/spiral:1/espalier", "truck-music-skull"), new Tuple("radial:1/spiral:1/fan", "cloud-fish-bus"), new Tuple("radial:1/spiral:1/flower", "moon-bus-truck"), new Tuple("radial:1/spiral:1/icicle", "dice-gear-spider"), new Tuple("radial:1/spiral:1/mosaic", "snowflake-book-cat"), new Tuple("radial:1/spiral:1/necklace", "bicycle-heart-map"), new Tuple("radial:1/spiral:1/onion", "gem-brain-eye"), new Tuple("radial:1/spiral:1/outline", "book-rocket-leaf"), new Tuple("radial:1/spiral:1/pack", "eye-car-bath"), new Tuple("radial:1/spiral:1/radial", "ambulance-cow-spa"), new Tuple("radial:1/spiral:1/sunburst", "horse-hammer-eye"), new Tuple("radial:1/spiral:1/tree", "leaf-atom-brain"), new Tuple("radial:1/spiral:1/treemap", "cloud-flask-key"), new Tuple("radial:1/sunburst", "lock-crow-flask"), new Tuple("radial:1/sunburst:1/bars", "feather-dove-dice"), new Tuple("radial:1/sunburst:1/cabinet", "seedling-star-lock"), new Tuple("radial:1/sunburst:1/dendrogram", "cloud-ambulance-moon"), new Tuple("radial:1/sunburst:1/espalier", "bell-spider-key"), new Tuple("radial:1/sunburst:1/fan", "car-mountain-brain"), new Tuple("radial:1/sunburst:1/flower", "bug-feather-skull"), new Tuple("radial:1/sunburst:1/icicle", "truck-tractor-feather"), new Tuple("radial:1/sunburst:1/mosaic", "dice-star-spider"), new Tuple("radial:1/sunburst:1/necklace", "compass-music-spider"), new Tuple("radial:1/sunburst:1/onion", "bath-bus-bomb"), new Tuple("radial:1/sunburst:1/outline", "hippo-cloud-dove"), new Tuple("radial:1/sunburst:1/pack", "crown-drum-frog"), new Tuple("radial:1/sunburst:1/radial", "wrench-tornado-plane"), new Tuple("radial:1/sunburst:1/spiral", "plug-eye-heart"), new Tuple("radial:1/sunburst:1/tree", "music-cat-fish"), new Tuple("radial:1/sunburst:1/treemap", "bug-umbrella-bus"), new Tuple("radial:1/tree", "spider-lock-crown"), new Tuple("radial:1/tree:1/bars", "cube-crow-bicycle"), new Tuple("radial:1/tree:1/cabinet", "sun-plug-star"), new Tuple("radial:1/tree:1/dendrogram", "key-eye-fire"), new Tuple("radial:1/tree:1/espalier", "ambulance-cat-eye"), new Tuple("radial:1/tree:1/fan", "lock-heart-car"), new Tuple("radial:1/tree:1/flower", "gem-ambulance-bell"), new Tuple("radial:1/tree:1/icicle", "star-map-cloud"), new Tuple("radial:1/tree:1/mosaic", "snowflake-bug-bell"), new Tuple("radial:1/tree:1/necklace", "brain-music-bath"), new Tuple("radial:1/tree:1/onion", "fire-bug-fish"), new Tuple("radial:1/tree:1/outline", "ship-truck-fish"), new Tuple("radial:1/tree:1/pack", "music-plug-ambulance"), new Tuple("radial:1/tree:1/radial", "frog-dice-cow"), new Tuple("radial:1/tree:1/spiral", "tree-meteor-truck"), new Tuple("radial:1/tree:1/sunburst", "feather-rocket-bell"), new Tuple("radial:1/tree:1/treemap", "crown-tractor-flask"), new Tuple("radial:1/treemap", "bomb-horse-anchor"), new Tuple("radial:1/treemap:1/bars", "truck-dog-tractor"), new Tuple("radial:1/treemap:1/cabinet", "rocket-cloud-umbrella"), new Tuple("radial:1/treemap:1/dendrogram", "eye-sun-moon"), new Tuple("radial:1/treemap:1/espalier", "feather-star-leaf"), new Tuple("radial:1/treemap:1/fan", "car-map-spider"), new Tuple("radial:1/treemap:1/flower", "feather-mountain-tornado"), new Tuple("radial:1/treemap:1/icicle", "bicycle-hippo-bell"), new Tuple("radial:1/treemap:1/mosaic", "bug-mountain-horse"), new Tuple("radial:1/treemap:1/necklace", "cow-car-plane"), new Tuple("radial:1/treemap:1/onion", "tree-dog-umbrella"), new Tuple("radial:1/treemap:1/outline", "mountain-rocket-bomb"), new Tuple("radial:1/treemap:1/pack", "spa-frog-rocket"), new Tuple("radial:1/treemap:1/radial", "plug-bug-lock"), new Tuple("radial:1/treemap:1/spiral", "leaf-snowflake-guitar"), new Tuple("radial:1/treemap:1/sunburst", "map-cube-fish"), new Tuple("radial:1/treemap:1/tree", "compass-feather-leaf"), new Tuple("radial:2/bars", "heart-flask-snowflake"), new Tuple("radial:2/cabinet", "key-crown-heart"), new Tuple("radial:2/dendrogram", "horse-moon-brain"), new Tuple("radial:2/espalier", "bell-snowflake-compass"), new Tuple("radial:2/fan", "hammer-plane-plug"), new Tuple("radial:2/flower", "moon-ship-atom"), new Tuple("radial:2/icicle", "bath-drum-wrench"), new Tuple("radial:2/mosaic", "bath-dove-horse"), new Tuple("radial:2/necklace", "skull-spa-gear"), new Tuple("radial:2/onion", "skull-ghost-bus"), new Tuple("radial:2/outline", "wrench-drum-key"), new Tuple("radial:2/pack", "wrench-fish-seedling"), new Tuple("radial:2/spiral", "bath-sun-anchor"), new Tuple("radial:2/sunburst", "dog-fire-bomb"), new Tuple("radial:2/tree", "rocket-map-eye"), new Tuple("radial:2/treemap", "plane-umbrella-bath"), new Tuple("spiral", "mountain-dragon-lock"), new Tuple("spiral:1/bars", "compass-drum-car"), new Tuple("spiral:1/bars:1/cabinet", "map-plug-mountain"), new Tuple("spiral:1/bars:1/dendrogram", "umbrella-bell-crown"), new Tuple("spiral:1/bars:1/espalier", "bicycle-plug-fire"), new Tuple("spiral:1/bars:1/fan", "cloud-truck-plug"), new Tuple("spiral:1/bars:1/flower", "key-tractor-music"), new Tuple("spiral:1/bars:1/icicle", "dice-star-truck"), new Tuple("spiral:1/bars:1/mosaic", "feather-frog-cloud"), new Tuple("spiral:1/bars:1/necklace", "plug-dice-gem"), new Tuple("spiral:1/bars:1/onion", "hammer-horse-book"), new Tuple("spiral:1/bars:1/outline", "mountain-bomb-ghost"), new Tuple("spiral:1/bars:1/pack", "bath-leaf-feather"), new Tuple("spiral:1/bars:1/radial", "bath-bomb-frog"), new Tuple("spiral:1/bars:1/spiral", "bath-anchor-dove"), new Tuple("spiral:1/bars:1/sunburst", "music-rocket-anchor"), new Tuple("spiral:1/bars:1/tree", "horse-tractor-key"), new Tuple("spiral:1/bars:1/treemap", "cat-meteor-fire"), new Tuple("spiral:1/cabinet", "sun-ship-frog"), new Tuple("spiral:1/cabinet:1/bars", "gem-bell-eye"), new Tuple("spiral:1/cabinet:1/dendrogram", "crown-spa-eye"), new Tuple("spiral:1/cabinet:1/espalier", "moon-cow-sun"), new Tuple("spiral:1/cabinet:1/fan", "crow-sun-frog"), new Tuple("spiral:1/cabinet:1/flower", "crown-leaf-rocket"), new Tuple("spiral:1/cabinet:1/icicle", "hippo-bus-mountain"), new Tuple("spiral:1/cabinet:1/mosaic", "crow-cat-dog"), new Tuple("spiral:1/cabinet:1/necklace", "cow-dragon-skull"), new Tuple("spiral:1/cabinet:1/onion", "guitar-fish-frog"), new Tuple("spiral:1/cabinet:1/outline", "hippo-flask-tractor"), new Tuple("spiral:1/cabinet:1/pack", "cloud-tornado-dog"), new Tuple("spiral:1/cabinet:1/radial", "skull-seedling-lock"), new Tuple("spiral:1/cabinet:1/spiral", "hippo-leaf-skull"), new Tuple("spiral:1/cabinet:1/sunburst", "bicycle-brain-seedling"), new Tuple("spiral:1/cabinet:1/tree", "fish-truck-drum"), new Tuple("spiral:1/cabinet:1/treemap", "feather-bicycle-dog"), new Tuple("spiral:1/dendrogram", "bolt-map-car"), new Tuple("spiral:1/dendrogram:1/bars", "frog-ambulance-heart"), new Tuple("spiral:1/dendrogram:1/cabinet", "feather-hammer-bus"), new Tuple("spiral:1/dendrogram:1/espalier", "plug-feather-bolt"), new Tuple("spiral:1/dendrogram:1/fan", "tree-umbrella-bell"), new Tuple("spiral:1/dendrogram:1/flower", "lock-gear-cat"), new Tuple("spiral:1/dendrogram:1/icicle", "truck-fire-bath"), new Tuple("spiral:1/dendrogram:1/mosaic", "compass-truck-crown"), new Tuple("spiral:1/dendrogram:1/necklace", "book-bath-fish"), new Tuple("spiral:1/dendrogram:1/onion", "crown-atom-car"), new Tuple("spiral:1/dendrogram:1/outline", "mountain-rocket-tractor"), new Tuple("spiral:1/dendrogram:1/pack", "bicycle-heart-atom"), new Tuple("spiral:1/dendrogram:1/radial", "dragon-cow-dove"), new Tuple("spiral:1/dendrogram:1/spiral", "car-tree-meteor"), new Tuple("spiral:1/dendrogram:1/sunburst", "cube-moon-crow"), new Tuple("spiral:1/dendrogram:1/tree", "meteor-ambulance-music"), new Tuple("spiral:1/dendrogram:1/treemap", "rocket-plug-cube"), new Tuple("spiral:1/espalier", "compass-dog-car"), new Tuple("spiral:1/espalier:1/bars", "flask-bug-cow"), new Tuple("spiral:1/espalier:1/cabinet", "anchor-fish-dove"), new Tuple("spiral:1/espalier:1/dendrogram", "map-fish-gear"), new Tuple("spiral:1/espalier:1/fan", "mountain-rocket-map"), new Tuple("spiral:1/espalier:1/flower", "dice-spa-cloud"), new Tuple("spiral:1/espalier:1/icicle", "rocket-snowflake-brain"), new Tuple("spiral:1/espalier:1/mosaic", "map-brain-anchor"), new Tuple("spiral:1/espalier:1/necklace", "cloud-fish-truck"), new Tuple("spiral:1/espalier:1/onion", "skull-bath-rocket"), new Tuple("spiral:1/espalier:1/outline", "gear-mountain-bell"), new Tuple("spiral:1/espalier:1/pack", "moon-cloud-eye"), new Tuple("spiral:1/espalier:1/radial", "bolt-anchor-meteor"), new Tuple("spiral:1/espalier:1/spiral", "brain-compass-guitar"), new Tuple("spiral:1/espalier:1/sunburst", "hippo-tree-horse"), new Tuple("spiral:1/espalier:1/tree", "star-bolt-bicycle"), new Tuple("spiral:1/espalier:1/treemap", "tractor-atom-crown"), new Tuple("spiral:1/fan", "map-cat-bolt"), new Tuple("spiral:1/fan:1/bars", "sun-bug-cat"), new Tuple("spiral:1/fan:1/cabinet", "atom-wrench-moon"), new Tuple("spiral:1/fan:1/dendrogram", "bomb-cloud-bell"), new Tuple("spiral:1/fan:1/espalier", "anchor-car-ghost"), new Tuple("spiral:1/fan:1/flower", "wrench-atom-plug"), new Tuple("spiral:1/fan:1/icicle", "skull-crow-gear"), new Tuple("spiral:1/fan:1/mosaic", "bolt-guitar-fish"), new Tuple("spiral:1/fan:1/necklace", "crown-spa-drum"), new Tuple("spiral:1/fan:1/onion", "leaf-crow-tree"), new Tuple("spiral:1/fan:1/outline", "bug-bell-skull"), new Tuple("spiral:1/fan:1/pack", "flask-tree-fish"), new Tuple("spiral:1/fan:1/radial", "hammer-flask-crown"), new Tuple("spiral:1/fan:1/spiral", "umbrella-fire-spider"), new Tuple("spiral:1/fan:1/sunburst", "ship-tractor-hippo"), new Tuple("spiral:1/fan:1/tree", "moon-cloud-hippo"), new Tuple("spiral:1/fan:1/treemap", "eye-sun-snowflake"), new Tuple("spiral:1/flower", "gear-tree-dove"), new Tuple("spiral:1/flower:1/bars", "umbrella-sun-book"), new Tuple("spiral:1/flower:1/cabinet", "seedling-dice-fire"), new Tuple("spiral:1/flower:1/dendrogram", "ship-skull-gear"), new Tuple("spiral:1/flower:1/espalier", "compass-mountain-cube"), new Tuple("spiral:1/flower:1/fan", "eye-dog-fish"), new Tuple("spiral:1/flower:1/icicle", "fish-cloud-ghost"), new Tuple("spiral:1/flower:1/mosaic", "seedling-frog-bomb"), new Tuple("spiral:1/flower:1/necklace", "gem-horse-dragon"), new Tuple("spiral:1/flower:1/onion", "dove-tree-cloud"), new Tuple("spiral:1/flower:1/outline", "dice-fire-ghost"), new Tuple("spiral:1/flower:1/pack", "dog-dice-atom"), new Tuple("spiral:1/flower:1/radial", "bomb-tree-eye"), new Tuple("spiral:1/flower:1/spiral", "hammer-bus-cow"), new Tuple("spiral:1/flower:1/sunburst", "fish-ghost-sun"), new Tuple("spiral:1/flower:1/tree", "bath-snowflake-spider"), new Tuple("spiral:1/flower:1/treemap", "heart-book-gear"), new Tuple("spiral:1/icicle", "rocket-atom-ghost"), new Tuple("spiral:1/icicle:1/bars", "skull-drum-truck"), new Tuple("spiral:1/icicle:1/cabinet", "skull-bolt-dog"), new Tuple("spiral:1/icicle:1/dendrogram", "map-bomb-fish"), new Tuple("spiral:1/icicle:1/espalier", "cube-umbrella-hammer"), new Tuple("spiral:1/icicle:1/fan", "leaf-dragon-music"), new Tuple("spiral:1/icicle:1/flower", "compass-fire-map"), new Tuple("spiral:1/icicle:1/mosaic", "atom-plug-skull"), new Tuple("spiral:1/icicle:1/necklace", "tractor-bell-ship"), new Tuple("spiral:1/icicle:1/onion", "lock-hippo-dragon"), new Tuple("spiral:1/icicle:1/outline", "crow-bolt-spider"), new Tuple("spiral:1/icicle:1/pack", "cube-eye-key"), new Tuple("spiral:1/icicle:1/radial", "umbrella-cat-anchor"), new Tuple("spiral:1/icicle:1/spiral", "lock-ship-seedling"), new Tuple("spiral:1/icicle:1/sunburst", "wrench-drum-brain"), new Tuple("spiral:1/icicle:1/tree", "umbrella-heart-book"), new Tuple("spiral:1/icicle:1/treemap", "music-umbrella-guitar"), new Tuple("spiral:1/mosaic", "fire-bomb-skull"), new Tuple("spiral:1/mosaic:1/bars", "dice-plug-guitar"), new Tuple("spiral:1/mosaic:1/cabinet", "key-frog-lock"), new Tuple("spiral:1/mosaic:1/dendrogram", "key-dice-guitar"), new Tuple("spiral:1/mosaic:1/espalier", "brain-truck-leaf"), new Tuple("spiral:1/mosaic:1/fan", "leaf-flask-guitar"), new Tuple("spiral:1/mosaic:1/flower", "ship-crow-tree"), new Tuple("spiral:1/mosaic:1/icicle", "star-moon-bicycle"), new Tuple("spiral:1/mosaic:1/necklace", "horse-eye-heart"), new Tuple("spiral:1/mosaic:1/onion", "hippo-feather-bath"), new Tuple("spiral:1/mosaic:1/outline", "tornado-atom-rocket"), new Tuple("spiral:1/mosaic:1/pack", "eye-cube-lock"), new Tuple("spiral:1/mosaic:1/radial", "dragon-dove-star"), new Tuple("spiral:1/mosaic:1/spiral", "dragon-compass-ambulance"), new Tuple("spiral:1/mosaic:1/sunburst", "meteor-truck-plug"), new Tuple("spiral:1/mosaic:1/tree", "umbrella-plane-frog"), new Tuple("spiral:1/mosaic:1/treemap", "tornado-atom-bath"), new Tuple("spiral:1/necklace", "plane-bath-dice"), new Tuple("spiral:1/necklace:1/bars", "guitar-ship-fish"), new Tuple("spiral:1/necklace:1/cabinet", "hammer-bug-cat"), new Tuple("spiral:1/necklace:1/dendrogram", "tree-cube-umbrella"), new Tuple("spiral:1/necklace:1/espalier", "dragon-sun-spider"), new Tuple("spiral:1/necklace:1/fan", "ghost-eye-brain"), new Tuple("spiral:1/necklace:1/flower", "lock-star-bell"), new Tuple("spiral:1/necklace:1/icicle", "hippo-ambulance-drum"), new Tuple("spiral:1/necklace:1/mosaic", "sun-spider-eye"), new Tuple("spiral:1/necklace:1/onion", "spider-plug-music"), new Tuple("spiral:1/necklace:1/outline", "gem-ambulance-plane"), new Tuple("spiral:1/necklace:1/pack", "gear-crow-horse"), new Tuple("spiral:1/necklace:1/radial", "tornado-ship-ghost"), new Tuple("spiral:1/necklace:1/spiral", "cat-leaf-fish"), new Tuple("spiral:1/necklace:1/sunburst", "tornado-plug-frog"), new Tuple("spiral:1/necklace:1/tree", "hammer-crow-drum"), new Tuple("spiral:1/necklace:1/treemap", "dragon-atom-seedling"), new Tuple("spiral:1/onion", "guitar-eye-umbrella"), new Tuple("spiral:1/onion:1/bars", "plane-tornado-anchor"), new Tuple("spiral:1/onion:1/cabinet", "hippo-dragon-moon"), new Tuple("spiral:1/onion:1/dendrogram", "hammer-crown-tractor"), new Tuple("spiral:1/onion:1/espalier", "gear-anchor-plane"), new Tuple("spiral:1/onion:1/fan", "anchor-cow-feather"), new Tuple("spiral:1/onion:1/flower", "dragon-tractor-brain"), new Tuple("spiral:1/onion:1/icicle", "tractor-bicycle-cube"), new Tuple("spiral:1/onion:1/mosaic", "ship-drum-cloud"), new Tuple("spiral:1/onion:1/necklace", "bicycle-fish-dice"), new Tuple("spiral:1/onion:1/outline", "hippo-meteor-tornado"), new Tuple("spiral:1/onion:1/pack", "ambulance-anchor-gear"), new Tuple("spiral:1/onion:1/radial", "brain-music-spider"), new Tuple("spiral:1/onion:1/spiral", "music-cube-hippo"), new Tuple("spiral:1/onion:1/sunburst", "hammer-compass-plane"), new Tuple("spiral:1/onion:1/tree", "compass-anchor-cloud"), new Tuple("spiral:1/onion:1/treemap", "wrench-ghost-bug"), new Tuple("spiral:1/outline", "hippo-gem-lock"), new Tuple("spiral:1/outline:1/bars", "rocket-guitar-truck"), new Tuple("spiral:1/outline:1/cabinet", "hammer-spa-plug"), new Tuple("spiral:1/outline:1/dendrogram", "bell-ambulance-sun"), new Tuple("spiral:1/outline:1/espalier", "wrench-moon-gear"), new Tuple("spiral:1/outline:1/fan", "tractor-brain-cat"), new Tuple("spiral:1/outline:1/flower", "seedling-truck-fish"), new Tuple("spiral:1/outline:1/icicle", "anchor-meteor-bell"), new Tuple("spiral:1/outline:1/mosaic", "leaf-cat-umbrella"), new Tuple("spiral:1/outline:1/necklace", "bus-guitar-horse"), new Tuple("spiral:1/outline:1/onion", "dog-atom-dragon"), new Tuple("spiral:1/outline:1/pack", "moon-tractor-dragon"), new Tuple("spiral:1/outline:1/radial", "bicycle-bath-tornado"), new Tuple("spiral:1/outline:1/spiral", "bath-sun-book"), new Tuple("spiral:1/outline:1/sunburst", "key-bomb-wrench"), new Tuple("spiral:1/outline:1/tree", "car-bicycle-drum"), new Tuple("spiral:1/outline:1/treemap", "hippo-car-plane"), new Tuple("spiral:1/pack", "mountain-crow-dove"), new Tuple("spiral:1/pack:1/bars", "map-cat-tractor"), new Tuple("spiral:1/pack:1/cabinet", "crown-lock-map"), new Tuple("spiral:1/pack:1/dendrogram", "atom-dice-tractor"), new Tuple("spiral:1/pack:1/espalier", "feather-dragon-car"), new Tuple("spiral:1/pack:1/fan", "meteor-skull-key"), new Tuple("spiral:1/pack:1/flower", "spider-lock-cat"), new Tuple("spiral:1/pack:1/icicle", "umbrella-ambulance-bicycle"), new Tuple("spiral:1/pack:1/mosaic", "rocket-horse-heart"), new Tuple("spiral:1/pack:1/necklace", "eye-hammer-guitar"), new Tuple("spiral:1/pack:1/onion", "bomb-snowflake-ship"), new Tuple("spiral:1/pack:1/outline", "tree-bolt-dragon"), new Tuple("spiral:1/pack:1/radial", "hammer-dog-dice"), new Tuple("spiral:1/pack:1/spiral", "cloud-book-crown"), new Tuple("spiral:1/pack:1/sunburst", "compass-horse-truck"), new Tuple("spiral:1/pack:1/tree", "dragon-dog-ship"), new Tuple("spiral:1/pack:1/treemap", "dove-snowflake-bus"), new Tuple("spiral:1/radial", "rocket-bell-truck"), new Tuple("spiral:1/radial:1/bars", "bolt-gem-key"), new Tuple("spiral:1/radial:1/cabinet", "dog-skull-tractor"), new Tuple("spiral:1/radial:1/dendrogram", "truck-umbrella-dove"), new Tuple("spiral:1/radial:1/espalier", "cat-fire-cube"), new Tuple("spiral:1/radial:1/fan", "meteor-key-crow"), new Tuple("spiral:1/radial:1/flower", "tornado-key-star"), new Tuple("spiral:1/radial:1/icicle", "ambulance-leaf-map"), new Tuple("spiral:1/radial:1/mosaic", "map-dice-flask"), new Tuple("spiral:1/radial:1/necklace", "hippo-bus-tornado"), new Tuple("spiral:1/radial:1/onion", "frog-spa-gear"), new Tuple("spiral:1/radial:1/outline", "heart-plug-dice"), new Tuple("spiral:1/radial:1/pack", "lock-spider-gem"), new Tuple("spiral:1/radial:1/spiral", "spider-meteor-tornado"), new Tuple("spiral:1/radial:1/sunburst", "cloud-dice-fish"), new Tuple("spiral:1/radial:1/tree", "compass-plane-tornado"), new Tuple("spiral:1/radial:1/treemap", "compass-bug-lock"), new Tuple("spiral:1/sunburst", "bomb-bicycle-guitar"), new Tuple("spiral:1/sunburst:1/bars", "tractor-bath-dragon"), new Tuple("spiral:1/sunburst:1/cabinet", "guitar-tornado-ghost"), new Tuple("spiral:1/sunburst:1/dendrogram", "sun-crow-star"), new Tuple("spiral:1/sunburst:1/espalier", "truck-atom-snowflake"), new Tuple("spiral:1/sunburst:1/fan", "music-crown-bus"), new Tuple("spiral:1/sunburst:1/flower", "meteor-lock-sun"), new Tuple("spiral:1/sunburst:1/icicle", "horse-flask-dove"), new Tuple("spiral:1/sunburst:1/mosaic", "heart-tree-bug"), new Tuple("spiral:1/sunburst:1/necklace", "ship-tree-bomb"), new Tuple("spiral:1/sunburst:1/onion", "crow-feather-brain"), new Tuple("spiral:1/sunburst:1/outline", "ghost-ambulance-seedling"), new Tuple("spiral:1/sunburst:1/pack", "bath-dice-atom"), new Tuple("spiral:1/sunburst:1/radial", "bell-wrench-umbrella"), new Tuple("spiral:1/sunburst:1/spiral", "dragon-guitar-tractor"), new Tuple("spiral:1/sunburst:1/tree", "eye-plane-umbrella"), new Tuple("spiral:1/sunburst:1/treemap", "ghost-heart-bolt"), new Tuple("spiral:1/tree", "map-rocket-guitar"), new Tuple("spiral:1/tree:1/bars", "frog-bell-guitar"), new Tuple("spiral:1/tree:1/cabinet", "dove-book-atom"), new Tuple("spiral:1/tree:1/dendrogram", "crown-cube-dove"), new Tuple("spiral:1/tree:1/espalier", "heart-bomb-bicycle"), new Tuple("spiral:1/tree:1/fan", "gear-mountain-gem"), new Tuple("spiral:1/tree:1/flower", "sun-fish-gem"), new Tuple("spiral:1/tree:1/icicle", "dragon-flask-leaf"), new Tuple("spiral:1/tree:1/mosaic", "gear-wrench-dragon"), new Tuple("spiral:1/tree:1/necklace", "moon-bicycle-guitar"), new Tuple("spiral:1/tree:1/onion", "dove-hippo-umbrella"), new Tuple("spiral:1/tree:1/outline", "drum-dragon-bath"), new Tuple("spiral:1/tree:1/pack", "cow-dragon-crown"), new Tuple("spiral:1/tree:1/radial", "dice-dog-hippo"), new Tuple("spiral:1/tree:1/spiral", "umbrella-frog-cat"), new Tuple("spiral:1/tree:1/sunburst", "wrench-gear-lock"), new Tuple("spiral:1/tree:1/treemap", "atom-flask-cube"), new Tuple("spiral:1/treemap", "ghost-compass-fish"), new Tuple("spiral:1/treemap:1/bars", "mountain-bug-spider"), new Tuple("spiral:1/treemap:1/cabinet", "snowflake-tractor-brain"), new Tuple("spiral:1/treemap:1/dendrogram", "cube-crow-car"), new Tuple("spiral:1/treemap:1/espalier", "frog-book-mountain"), new Tuple("spiral:1/treemap:1/fan", "crown-spa-snowflake"), new Tuple("spiral:1/treemap:1/flower", "feather-plane-mountain"), new Tuple("spiral:1/treemap:1/icicle", "cat-dice-bolt"), new Tuple("spiral:1/treemap:1/mosaic", "ambulance-gear-feather"), new Tuple("spiral:1/treemap:1/necklace", "bomb-sun-seedling"), new Tuple("spiral:1/treemap:1/onion", "cloud-anchor-bus"), new Tuple("spiral:1/treemap:1/outline", "tree-map-star"), new Tuple("spiral:1/treemap:1/pack", "spider-key-anchor"), new Tuple("spiral:1/treemap:1/radial", "cube-bomb-mountain"), new Tuple("spiral:1/treemap:1/spiral", "snowflake-lock-anchor"), new Tuple("spiral:1/treemap:1/sunburst", "book-feather-bus"), new Tuple("spiral:1/treemap:1/tree", "bell-seedling-cat"), new Tuple("spiral:2/bars", "umbrella-key-lock"), new Tuple("spiral:2/cabinet", "horse-dragon-drum"), new Tuple("spiral:2/dendrogram", "cat-crow-music"), new Tuple("spiral:2/espalier", "bug-brain-snowflake"), new Tuple("spiral:2/fan", "wrench-leaf-cloud"), new Tuple("spiral:2/flower", "flask-cow-dice"), new Tuple("spiral:2/icicle", "cloud-bath-heart"), new Tuple("spiral:2/mosaic", "hippo-umbrella-ambulance"), new Tuple("spiral:2/necklace", "dice-anchor-map"), new Tuple("spiral:2/onion", "dragon-compass-crow"), new Tuple("spiral:2/outline", "dragon-feather-truck"), new Tuple("spiral:2/pack", "crown-dog-fire"), new Tuple("spiral:2/radial", "hippo-moon-sun"), new Tuple("spiral:2/sunburst", "meteor-music-bus"), new Tuple("spiral:2/tree", "bomb-music-snowflake"), new Tuple("spiral:2/treemap", "fish-frog-sun"), new Tuple("sunburst", "lock-skull-umbrella"), new Tuple("sunburst:1/bars", "bath-tree-bus"), new Tuple("sunburst:1/bars:1/cabinet", "bell-meteor-gear"), new Tuple("sunburst:1/bars:1/dendrogram", "tornado-seedling-bell"), new Tuple("sunburst:1/bars:1/espalier", "tree-dog-sun"), new Tuple("sunburst:1/bars:1/fan", "flask-feather-key"), new Tuple("sunburst:1/bars:1/flower", "flask-brain-tornado"), new Tuple("sunburst:1/bars:1/icicle", "car-sun-fish"), new Tuple("sunburst:1/bars:1/mosaic", "flask-anchor-bolt"), new Tuple("sunburst:1/bars:1/necklace", "bug-tornado-key"), new Tuple("sunburst:1/bars:1/onion", "flask-dog-sun"), new Tuple("sunburst:1/bars:1/outline", "seedling-spa-skull"), new Tuple("sunburst:1/bars:1/pack", "skull-ambulance-meteor"), new Tuple("sunburst:1/bars:1/radial", "feather-bolt-wrench"), new Tuple("sunburst:1/bars:1/spiral", "cat-flask-frog"), new Tuple("sunburst:1/bars:1/sunburst", "cloud-fire-star"), new Tuple("sunburst:1/bars:1/tree", "plane-bell-bus"), new Tuple("sunburst:1/bars:1/treemap", "ambulance-anchor-meteor"), new Tuple("sunburst:1/cabinet", "plane-wrench-snowflake"), new Tuple("sunburst:1/cabinet:1/bars", "cat-rocket-spider"), new Tuple("sunburst:1/cabinet:1/dendrogram", "bath-cube-moon"), new Tuple("sunburst:1/cabinet:1/espalier", "gem-ghost-truck"), new Tuple("sunburst:1/cabinet:1/fan", "truck-dove-feather"), new Tuple("sunburst:1/cabinet:1/flower", "heart-ghost-fish"), new Tuple("sunburst:1/cabinet:1/icicle", "snowflake-bug-compass"), new Tuple("sunburst:1/cabinet:1/mosaic", "cube-plane-tree"), new Tuple("sunburst:1/cabinet:1/necklace", "crow-bath-umbrella"), new Tuple("sunburst:1/cabinet:1/onion", "umbrella-book-seedling"), new Tuple("sunburst:1/cabinet:1/outline", "moon-flask-lock"), new Tuple("sunburst:1/cabinet:1/pack", "book-rocket-atom"), new Tuple("sunburst:1/cabinet:1/radial", "flask-cube-ghost"), new Tuple("sunburst:1/cabinet:1/spiral", "cube-dragon-atom"), new Tuple("sunburst:1/cabinet:1/sunburst", "bicycle-dragon-cow"), new Tuple("sunburst:1/cabinet:1/tree", "seedling-moon-tractor"), new Tuple("sunburst:1/cabinet:1/treemap", "bicycle-mountain-cat"), new Tuple("sunburst:1/dendrogram", "moon-dove-meteor"), new Tuple("sunburst:1/dendrogram:1/bars", "map-snowflake-rocket"), new Tuple("sunburst:1/dendrogram:1/cabinet", "dragon-rocket-bus"), new Tuple("sunburst:1/dendrogram:1/espalier", "book-dice-spa"), new Tuple("sunburst:1/dendrogram:1/fan", "dove-bell-flask"), new Tuple("sunburst:1/dendrogram:1/flower", "heart-tree-key"), new Tuple("sunburst:1/dendrogram:1/icicle", "meteor-ship-mountain"), new Tuple("sunburst:1/dendrogram:1/mosaic", "ship-truck-ambulance"), new Tuple("sunburst:1/dendrogram:1/necklace", "guitar-music-book"), new Tuple("sunburst:1/dendrogram:1/onion", "cube-car-anchor"), new Tuple("sunburst:1/dendrogram:1/outline", "tornado-lock-snowflake"), new Tuple("sunburst:1/dendrogram:1/pack", "heart-skull-plug"), new Tuple("sunburst:1/dendrogram:1/radial", "mountain-truck-rocket"), new Tuple("sunburst:1/dendrogram:1/spiral", "cow-compass-plug"), new Tuple("sunburst:1/dendrogram:1/sunburst", "compass-spider-spa"), new Tuple("sunburst:1/dendrogram:1/tree", "plane-dice-plug"), new Tuple("sunburst:1/dendrogram:1/treemap", "drum-crown-sun"), new Tuple("sunburst:1/espalier", "tractor-cow-horse"), new Tuple("sunburst:1/espalier:1/bars", "cow-hippo-snowflake"), new Tuple("sunburst:1/espalier:1/cabinet", "tractor-mountain-gear"), new Tuple("sunburst:1/espalier:1/dendrogram", "cat-tornado-guitar"), new Tuple("sunburst:1/espalier:1/fan", "cat-plug-wrench"), new Tuple("sunburst:1/espalier:1/flower", "horse-bomb-music"), new Tuple("sunburst:1/espalier:1/icicle", "compass-tree-sun"), new Tuple("sunburst:1/espalier:1/mosaic", "wrench-leaf-sun"), new Tuple("sunburst:1/espalier:1/necklace", "book-mountain-music"), new Tuple("sunburst:1/espalier:1/onion", "anchor-hammer-eye"), new Tuple("sunburst:1/espalier:1/outline", "dog-bicycle-cat"), new Tuple("sunburst:1/espalier:1/pack", "dove-leaf-crow"), new Tuple("sunburst:1/espalier:1/radial", "compass-wrench-rocket"), new Tuple("sunburst:1/espalier:1/spiral", "compass-map-frog"), new Tuple("sunburst:1/espalier:1/sunburst", "bomb-seedling-gear"), new Tuple("sunburst:1/espalier:1/tree", "cube-tractor-key"), new Tuple("sunburst:1/espalier:1/treemap", "fire-bomb-guitar"), new Tuple("sunburst:1/fan", "bell-music-tornado"), new Tuple("sunburst:1/fan:1/bars", "cow-cube-bolt"), new Tuple("sunburst:1/fan:1/cabinet", "cat-skull-cloud"), new Tuple("sunburst:1/fan:1/dendrogram", "seedling-drum-anchor"), new Tuple("sunburst:1/fan:1/espalier", "bath-bell-cow"), new Tuple("sunburst:1/fan:1/flower", "spider-music-dice"), new Tuple("sunburst:1/fan:1/icicle", "frog-meteor-ambulance"), new Tuple("sunburst:1/fan:1/mosaic", "rocket-tractor-fire"), new Tuple("sunburst:1/fan:1/necklace", "guitar-moon-ship"), new Tuple("sunburst:1/fan:1/onion", "cube-bell-meteor"), new Tuple("sunburst:1/fan:1/outline", "brain-cloud-plane"), new Tuple("sunburst:1/fan:1/pack", "cat-mountain-seedling"), new Tuple("sunburst:1/fan:1/radial", "hammer-heart-bomb"), new Tuple("sunburst:1/fan:1/spiral", "bath-crown-wrench"), new Tuple("sunburst:1/fan:1/sunburst", "dice-skull-dragon"), new Tuple("sunburst:1/fan:1/tree", "horse-tree-bus"), new Tuple("sunburst:1/fan:1/treemap", "truck-compass-star"), new Tuple("sunburst:1/flower", "bicycle-guitar-book"), new Tuple("sunburst:1/flower:1/bars", "seedling-tornado-leaf"), new Tuple("sunburst:1/flower:1/cabinet", "cube-crown-car"), new Tuple("sunburst:1/flower:1/dendrogram", "atom-crown-bell"), new Tuple("sunburst:1/flower:1/espalier", "flask-compass-bus"), new Tuple("sunburst:1/flower:1/fan", "cat-ship-plug"), new Tuple("sunburst:1/flower:1/icicle", "fire-bolt-tornado"), new Tuple("sunburst:1/flower:1/mosaic", "rocket-tractor-seedling"), new Tuple("sunburst:1/flower:1/necklace", "gem-meteor-hippo"), new Tuple("sunburst:1/flower:1/onion", "cube-snowflake-fire"), new Tuple("sunburst:1/flower:1/outline", "brain-crown-fire"), new Tuple("sunburst:1/flower:1/pack", "bolt-ship-lock"), new Tuple("sunburst:1/flower:1/radial", "dragon-wrench-spa"), new Tuple("sunburst:1/flower:1/spiral", "dragon-frog-sun"), new Tuple("sunburst:1/flower:1/sunburst", "bomb-bus-anchor"), new Tuple("sunburst:1/flower:1/tree", "skull-spa-music"), new Tuple("sunburst:1/flower:1/treemap", "dice-bomb-skull"), new Tuple("sunburst:1/icicle", "truck-snowflake-wrench"), new Tuple("sunburst:1/icicle:1/bars", "leaf-star-rocket"), new Tuple("sunburst:1/icicle:1/cabinet", "bus-snowflake-music"), new Tuple("sunburst:1/icicle:1/dendrogram", "car-feather-seedling"), new Tuple("sunburst:1/icicle:1/espalier", "bath-skull-fire"), new Tuple("sunburst:1/icicle:1/fan", "bell-cube-bath"), new Tuple("sunburst:1/icicle:1/flower", "feather-bug-compass"), new Tuple("sunburst:1/icicle:1/mosaic", "hippo-key-tractor"), new Tuple("sunburst:1/icicle:1/necklace", "feather-truck-book"), new Tuple("sunburst:1/icicle:1/onion", "tornado-hippo-tractor"), new Tuple("sunburst:1/icicle:1/outline", "hammer-moon-cube"), new Tuple("sunburst:1/icicle:1/pack", "ambulance-sun-lock"), new Tuple("sunburst:1/icicle:1/radial", "atom-car-fire"), new Tuple("sunburst:1/icicle:1/spiral", "bolt-eye-bicycle"), new Tuple("sunburst:1/icicle:1/sunburst", "ghost-brain-lock"), new Tuple("sunburst:1/icicle:1/tree", "rocket-crown-skull"), new Tuple("sunburst:1/icicle:1/treemap", "bolt-feather-music"), new Tuple("sunburst:1/mosaic", "bell-spider-heart"), new Tuple("sunburst:1/mosaic:1/bars", "hammer-frog-ship"), new Tuple("sunburst:1/mosaic:1/cabinet", "spa-cube-bath"), new Tuple("sunburst:1/mosaic:1/dendrogram", "crow-bug-tractor"), new Tuple("sunburst:1/mosaic:1/espalier", "hippo-compass-sun"), new Tuple("sunburst:1/mosaic:1/fan", "dove-heart-ghost"), new Tuple("sunburst:1/mosaic:1/flower", "seedling-dove-sun"), new Tuple("sunburst:1/mosaic:1/icicle", "tractor-heart-bell"), new Tuple("sunburst:1/mosaic:1/necklace", "star-spider-anchor"), new Tuple("sunburst:1/mosaic:1/onion", "meteor-anchor-umbrella"), new Tuple("sunburst:1/mosaic:1/outline", "gem-car-skull"), new Tuple("sunburst:1/mosaic:1/pack", "dove-book-gem"), new Tuple("sunburst:1/mosaic:1/radial", "rocket-skull-book"), new Tuple("sunburst:1/mosaic:1/spiral", "bug-tractor-leaf"), new Tuple("sunburst:1/mosaic:1/sunburst", "atom-book-compass"), new Tuple("sunburst:1/mosaic:1/tree", "cube-flask-hippo"), new Tuple("sunburst:1/mosaic:1/treemap", "heart-flask-bug"), new Tuple("sunburst:1/necklace", "car-eye-cube"), new Tuple("sunburst:1/necklace:1/bars", "wrench-bath-cat"), new Tuple("sunburst:1/necklace:1/cabinet", "skull-tornado-ship"), new Tuple("sunburst:1/necklace:1/dendrogram", "cube-music-snowflake"), new Tuple("sunburst:1/necklace:1/espalier", "bicycle-gem-star"), new Tuple("sunburst:1/necklace:1/fan", "cube-moon-music"), new Tuple("sunburst:1/necklace:1/flower", "compass-lock-dog"), new Tuple("sunburst:1/necklace:1/icicle", "book-brain-umbrella"), new Tuple("sunburst:1/necklace:1/mosaic", "spider-snowflake-bomb"), new Tuple("sunburst:1/necklace:1/onion", "map-skull-sun"), new Tuple("sunburst:1/necklace:1/outline", "tornado-hammer-key"), new Tuple("sunburst:1/necklace:1/pack", "atom-sun-car"), new Tuple("sunburst:1/necklace:1/radial", "leaf-anchor-cloud"), new Tuple("sunburst:1/necklace:1/spiral", "bath-compass-plug"), new Tuple("sunburst:1/necklace:1/sunburst", "music-cube-truck"), new Tuple("sunburst:1/necklace:1/tree", "gear-car-bolt"), new Tuple("sunburst:1/necklace:1/treemap", "music-anchor-frog"), new Tuple("sunburst:1/onion", "atom-bell-cow"), new Tuple("sunburst:1/onion:1/bars", "compass-fish-lock"), new Tuple("sunburst:1/onion:1/cabinet", "seedling-horse-moon"), new Tuple("sunburst:1/onion:1/dendrogram", "leaf-book-lock"), new Tuple("sunburst:1/onion:1/espalier", "compass-dragon-bolt"), new Tuple("sunburst:1/onion:1/fan", "ship-skull-mountain"), new Tuple("sunburst:1/onion:1/flower", "map-fish-spa"), new Tuple("sunburst:1/onion:1/icicle", "dragon-map-hippo"), new Tuple("sunburst:1/onion:1/mosaic", "cloud-bicycle-lock"), new Tuple("sunburst:1/onion:1/necklace", "bell-seedling-key"), new Tuple("sunburst:1/onion:1/outline", "gem-frog-dice"), new Tuple("sunburst:1/onion:1/pack", "crow-eye-heart"), new Tuple("sunburst:1/onion:1/radial", "gem-tornado-moon"), new Tuple("sunburst:1/onion:1/spiral", "dog-spider-ghost"), new Tuple("sunburst:1/onion:1/sunburst", "star-map-bell"), new Tuple("sunburst:1/onion:1/tree", "bicycle-map-book"), new Tuple("sunburst:1/onion:1/treemap", "bus-hammer-heart"), new Tuple("sunburst:1/outline", "cloud-hammer-bomb"), new Tuple("sunburst:1/outline:1/bars", "ship-sun-flask"), new Tuple("sunburst:1/outline:1/cabinet", "flask-drum-bus"), new Tuple("sunburst:1/outline:1/dendrogram", "bicycle-horse-dove"), new Tuple("sunburst:1/outline:1/espalier", "dragon-map-sun"), new Tuple("sunburst:1/outline:1/fan", "bath-cow-ghost"), new Tuple("sunburst:1/outline:1/flower", "drum-feather-heart"), new Tuple("sunburst:1/outline:1/icicle", "music-fish-dragon"), new Tuple("sunburst:1/outline:1/mosaic", "ship-bell-mountain"), new Tuple("sunburst:1/outline:1/necklace", "bus-anchor-dice"), new Tuple("sunburst:1/outline:1/onion", "ship-spider-flask"), new Tuple("sunburst:1/outline:1/pack", "hammer-truck-bug"), new Tuple("sunburst:1/outline:1/radial", "leaf-fish-mountain"), new Tuple("sunburst:1/outline:1/spiral", "bolt-book-bell"), new Tuple("sunburst:1/outline:1/sunburst", "atom-cube-bug"), new Tuple("sunburst:1/outline:1/tree", "fish-leaf-crown"), new Tuple("sunburst:1/outline:1/treemap", "truck-rocket-bath"), new Tuple("sunburst:1/pack", "atom-cube-leaf"), new Tuple("sunburst:1/pack:1/bars", "truck-guitar-ship"), new Tuple("sunburst:1/pack:1/cabinet", "heart-tornado-dog"), new Tuple("sunburst:1/pack:1/dendrogram", "dragon-cat-rocket"), new Tuple("sunburst:1/pack:1/espalier", "dice-ship-book"), new Tuple("sunburst:1/pack:1/fan", "umbrella-cube-wrench"), new Tuple("sunburst:1/pack:1/flower", "drum-ship-leaf"), new Tuple("sunburst:1/pack:1/icicle", "fire-flask-leaf"), new Tuple("sunburst:1/pack:1/mosaic", "ambulance-crown-ghost"), new Tuple("sunburst:1/pack:1/necklace", "compass-star-heart"), new Tuple("sunburst:1/pack:1/onion", "bell-cat-frog"), new Tuple("sunburst:1/pack:1/outline", "ship-truck-star"), new Tuple("sunburst:1/pack:1/radial", "anchor-gem-tractor"), new Tuple("sunburst:1/pack:1/spiral", "compass-heart-ambulance"), new Tuple("sunburst:1/pack:1/sunburst", "bath-car-drum"), new Tuple("sunburst:1/pack:1/tree", "truck-star-map"), new Tuple("sunburst:1/pack:1/treemap", "gem-truck-seedling"), new Tuple("sunburst:1/radial", "seedling-fire-ghost"), new Tuple("sunburst:1/radial:1/bars", "cat-guitar-gear"), new Tuple("sunburst:1/radial:1/cabinet", "dove-key-heart"), new Tuple("sunburst:1/radial:1/dendrogram", "ship-dragon-gear"), new Tuple("sunburst:1/radial:1/espalier", "dragon-plane-dove"), new Tuple("sunburst:1/radial:1/fan", "eye-fire-ambulance"), new Tuple("sunburst:1/radial:1/flower", "heart-bell-guitar"), new Tuple("sunburst:1/radial:1/icicle", "cat-key-tractor"), new Tuple("sunburst:1/radial:1/mosaic", "bomb-cat-umbrella"), new Tuple("sunburst:1/radial:1/necklace", "moon-frog-bolt"), new Tuple("sunburst:1/radial:1/onion", "bug-cube-horse"), new Tuple("sunburst:1/radial:1/outline", "spider-cat-meteor"), new Tuple("sunburst:1/radial:1/pack", "tornado-mountain-bug"), new Tuple("sunburst:1/radial:1/spiral", "frog-truck-dog"), new Tuple("sunburst:1/radial:1/sunburst", "brain-cube-moon"), new Tuple("sunburst:1/radial:1/tree", "sun-dog-ship"), new Tuple("sunburst:1/radial:1/treemap", "lock-gem-plug"), new Tuple("sunburst:1/spiral", "seedling-bomb-dove"), new Tuple("sunburst:1/spiral:1/bars", "dragon-tractor-cloud"), new Tuple("sunburst:1/spiral:1/cabinet", "tornado-bell-map"), new Tuple("sunburst:1/spiral:1/dendrogram", "dove-music-dog"), new Tuple("sunburst:1/spiral:1/espalier", "atom-dog-tractor"), new Tuple("sunburst:1/spiral:1/fan", "leaf-plug-skull"), new Tuple("sunburst:1/spiral:1/flower", "wrench-cat-gear"), new Tuple("sunburst:1/spiral:1/icicle", "spider-truck-ship"), new Tuple("sunburst:1/spiral:1/mosaic", "bolt-tornado-drum"), new Tuple("sunburst:1/spiral:1/necklace", "guitar-dragon-feather"), new Tuple("sunburst:1/spiral:1/onion", "anchor-snowflake-hammer"), new Tuple("sunburst:1/spiral:1/outline", "sun-star-frog"), new Tuple("sunburst:1/spiral:1/pack", "hammer-tornado-mountain"), new Tuple("sunburst:1/spiral:1/radial", "flask-tornado-dove"), new Tuple("sunburst:1/spiral:1/sunburst", "car-sun-spa"), new Tuple("sunburst:1/spiral:1/tree", "dog-bolt-hammer"), new Tuple("sunburst:1/spiral:1/treemap", "bath-meteor-map"), new Tuple("sunburst:1/tree", "plane-moon-crown"), new Tuple("sunburst:1/tree:1/bars", "cow-car-umbrella"), new Tuple("sunburst:1/tree:1/cabinet", "plug-bomb-spider"), new Tuple("sunburst:1/tree:1/dendrogram", "drum-plug-frog"), new Tuple("sunburst:1/tree:1/espalier", "drum-car-ship"), new Tuple("sunburst:1/tree:1/fan", "frog-cow-fish"), new Tuple("sunburst:1/tree:1/flower", "dove-ship-dragon"), new Tuple("sunburst:1/tree:1/icicle", "brain-cloud-flask"), new Tuple("sunburst:1/tree:1/mosaic", "cube-tree-wrench"), new Tuple("sunburst:1/tree:1/necklace", "crown-guitar-snowflake"), new Tuple("sunburst:1/tree:1/onion", "bell-anchor-umbrella"), new Tuple("sunburst:1/tree:1/outline", "heart-guitar-map"), new Tuple("sunburst:1/tree:1/pack", "sun-umbrella-guitar"), new Tuple("sunburst:1/tree:1/radial", "hammer-wrench-leaf"), new Tuple("sunburst:1/tree:1/spiral", "compass-hammer-key"), new Tuple("sunburst:1/tree:1/sunburst", "drum-tree-meteor"), new Tuple("sunburst:1/tree:1/treemap", "dog-hammer-horse"), new Tuple("sunburst:1/treemap", "seedling-dog-fire"), new Tuple("sunburst:1/treemap:1/bars", "star-book-rocket"), new Tuple("sunburst:1/treemap:1/cabinet", "rocket-tractor-sun"), new Tuple("sunburst:1/treemap:1/dendrogram", "ship-spa-umbrella"), new Tuple("sunburst:1/treemap:1/espalier", "ship-compass-moon"), new Tuple("sunburst:1/treemap:1/fan", "dragon-plug-leaf"), new Tuple("sunburst:1/treemap:1/flower", "snowflake-flask-fire"), new Tuple("sunburst:1/treemap:1/icicle", "dog-tree-bug"), new Tuple("sunburst:1/treemap:1/mosaic", "lock-tractor-dog"), new Tuple("sunburst:1/treemap:1/necklace", "ghost-spider-tree"), new Tuple("sunburst:1/treemap:1/onion", "heart-crown-compass"), new Tuple("sunburst:1/treemap:1/outline", "crown-tractor-mountain"), new Tuple("sunburst:1/treemap:1/pack", "drum-wrench-bolt"), new Tuple("sunburst:1/treemap:1/radial", "skull-mountain-guitar"), new Tuple("sunburst:1/treemap:1/spiral", "feather-bicycle-plug"), new Tuple("sunburst:1/treemap:1/sunburst", "tree-bus-plug"), new Tuple("sunburst:1/treemap:1/tree", "tornado-brain-spa"), new Tuple("sunburst:2/bars", "spider-car-bug"), new Tuple("sunburst:2/cabinet", "bell-sun-gem"), new Tuple("sunburst:2/dendrogram", "book-crow-ambulance"), new Tuple("sunburst:2/espalier", "atom-horse-crown"), new Tuple("sunburst:2/fan", "heart-feather-music"), new Tuple("sunburst:2/flower", "bomb-plane-hammer"), new Tuple("sunburst:2/icicle", "star-cow-umbrella"), new Tuple("sunburst:2/mosaic", "frog-gem-moon"), new Tuple("sunburst:2/necklace", "spider-snowflake-tractor"), new Tuple("sunburst:2/onion", "lock-dove-crown"), new Tuple("sunburst:2/outline", "hammer-music-spa"), new Tuple("sunburst:2/pack", "horse-dog-cube"), new Tuple("sunburst:2/radial", "dove-moon-hammer"), new Tuple("sunburst:2/spiral", "skull-dove-gem"), new Tuple("sunburst:2/tree", "horse-anchor-gear"), new Tuple("sunburst:2/treemap", "mountain-compass-gear"), new Tuple("tree", "spider-flask-horse"), new Tuple("tree:1/bars", "dove-ambulance-map"), new Tuple("tree:1/bars:1/cabinet", "cloud-brain-dove"), new Tuple("tree:1/bars:1/dendrogram", "ship-brain-frog"), new Tuple("tree:1/bars:1/espalier", "mountain-moon-ambulance"), new Tuple("tree:1/bars:1/fan", "ghost-cube-eye"), new Tuple("tree:1/bars:1/flower", "ghost-star-dice"), new Tuple("tree:1/bars:1/icicle", "hippo-brain-bath"), new Tuple("tree:1/bars:1/mosaic", "sun-plug-spider"), new Tuple("tree:1/bars:1/necklace", "guitar-wrench-dragon"), new Tuple("tree:1/bars:1/onion", "atom-lock-ship"), new Tuple("tree:1/bars:1/outline", "tree-ship-cat"), new Tuple("tree:1/bars:1/pack", "cube-bath-plane"), new Tuple("tree:1/bars:1/radial", "cube-star-dove"), new Tuple("tree:1/bars:1/spiral", "hippo-star-dog"), new Tuple("tree:1/bars:1/sunburst", "bug-map-guitar"), new Tuple("tree:1/bars:1/tree", "umbrella-crown-brain"), new Tuple("tree:1/bars:1/treemap", "gear-spa-ship"), new Tuple("tree:1/cabinet", "ambulance-spa-hippo"), new Tuple("tree:1/cabinet:1/bars", "key-truck-bell"), new Tuple("tree:1/cabinet:1/dendrogram", "gem-fish-dove"), new Tuple("tree:1/cabinet:1/espalier", "crow-sun-truck"), new Tuple("tree:1/cabinet:1/fan", "feather-moon-rocket"), new Tuple("tree:1/cabinet:1/flower", "cloud-meteor-cube"), new Tuple("tree:1/cabinet:1/icicle", "cloud-map-cube"), new Tuple("tree:1/cabinet:1/mosaic", "eye-moon-spider"), new Tuple("tree:1/cabinet:1/necklace", "bicycle-moon-atom"), new Tuple("tree:1/cabinet:1/onion", "dragon-star-fish"), new Tuple("tree:1/cabinet:1/outline", "seedling-bus-ghost"), new Tuple("tree:1/cabinet:1/pack", "music-fire-crow"), new Tuple("tree:1/cabinet:1/radial", "umbrella-cow-book"), new Tuple("tree:1/cabinet:1/spiral", "star-bus-ghost"), new Tuple("tree:1/cabinet:1/sunburst", "atom-fish-cat"), new Tuple("tree:1/cabinet:1/tree", "bus-skull-car"), new Tuple("tree:1/cabinet:1/treemap", "bath-plug-spa"), new Tuple("tree:1/dendrogram", "spider-ambulance-bus"), new Tuple("tree:1/dendrogram:1/bars", "star-spider-eye"), new Tuple("tree:1/dendrogram:1/cabinet", "heart-fish-bug"), new Tuple("tree:1/dendrogram:1/espalier", "wrench-meteor-bolt"), new Tuple("tree:1/dendrogram:1/fan", "umbrella-dragon-seedling"), new Tuple("tree:1/dendrogram:1/flower", "spider-fire-lock"), new Tuple("tree:1/dendrogram:1/icicle", "snowflake-anchor-sun"), new Tuple("tree:1/dendrogram:1/mosaic", "rocket-dove-crown"), new Tuple("tree:1/dendrogram:1/necklace", "lock-mountain-tree"), new Tuple("tree:1/dendrogram:1/onion", "skull-truck-lock"), new Tuple("tree:1/dendrogram:1/outline", "tractor-spider-feather"), new Tuple("tree:1/dendrogram:1/pack", "feather-tractor-map"), new Tuple("tree:1/dendrogram:1/radial", "heart-bicycle-sun"), new Tuple("tree:1/dendrogram:1/spiral", "guitar-seedling-rocket"), new Tuple("tree:1/dendrogram:1/sunburst", "bomb-bug-spa"), new Tuple("tree:1/dendrogram:1/tree", "truck-bug-meteor"), new Tuple("tree:1/dendrogram:1/treemap", "umbrella-seedling-meteor"), new Tuple("tree:1/espalier", "dice-tree-anchor"), new Tuple("tree:1/espalier:1/bars", "sun-map-frog"), new Tuple("tree:1/espalier:1/cabinet", "map-gem-plug"), new Tuple("tree:1/espalier:1/dendrogram", "compass-feather-spa"), new Tuple("tree:1/espalier:1/fan", "crown-gear-hammer"), new Tuple("tree:1/espalier:1/flower", "sun-drum-bicycle"), new Tuple("tree:1/espalier:1/icicle", "gear-brain-music"), new Tuple("tree:1/espalier:1/mosaic", "fire-leaf-compass"), new Tuple("tree:1/espalier:1/necklace", "car-bolt-lock"), new Tuple("tree:1/espalier:1/onion", "compass-crow-cloud"), new Tuple("tree:1/espalier:1/outline", "dove-fire-book"), new Tuple("tree:1/espalier:1/pack", "dove-rocket-eye"), new Tuple("tree:1/espalier:1/radial", "ambulance-car-cat"), new Tuple("tree:1/espalier:1/spiral", "book-bolt-heart"), new Tuple("tree:1/espalier:1/sunburst", "spa-tractor-key"), new Tuple("tree:1/espalier:1/tree", "book-crow-lock"), new Tuple("tree:1/espalier:1/treemap", "bolt-tree-compass"), new Tuple("tree:1/fan", "feather-bath-eye"), new Tuple("tree:1/fan:1/bars", "music-crow-heart"), new Tuple("tree:1/fan:1/cabinet", "wrench-compass-moon"), new Tuple("tree:1/fan:1/dendrogram", "book-gem-feather"), new Tuple("tree:1/fan:1/espalier", "bomb-gear-guitar"), new Tuple("tree:1/fan:1/flower", "bus-bug-plug"), new Tuple("tree:1/fan:1/icicle", "dove-cloud-rocket"), new Tuple("tree:1/fan:1/mosaic", "gem-lock-dog"), new Tuple("tree:1/fan:1/necklace", "tornado-bus-cloud"), new Tuple("tree:1/fan:1/onion", "truck-drum-rocket"), new Tuple("tree:1/fan:1/outline", "feather-mountain-map"), new Tuple("tree:1/fan:1/pack", "ambulance-moon-hammer"), new Tuple("tree:1/fan:1/radial", "dove-moon-ship"), new Tuple("tree:1/fan:1/spiral", "book-drum-seedling"), new Tuple("tree:1/fan:1/sunburst", "ship-plug-cow"), new Tuple("tree:1/fan:1/tree", "leaf-brain-umbrella"), new Tuple("tree:1/fan:1/treemap", "feather-dice-ambulance"), new Tuple("tree:1/flower", "anchor-ship-fish"), new Tuple("tree:1/flower:1/bars", "compass-bug-mountain"), new Tuple("tree:1/flower:1/cabinet", "drum-cloud-ambulance"), new Tuple("tree:1/flower:1/dendrogram", "meteor-bug-heart"), new Tuple("tree:1/flower:1/espalier", "bicycle-bolt-book"), new Tuple("tree:1/flower:1/fan", "gear-bell-dove"), new Tuple("tree:1/flower:1/icicle", "drum-fish-crown"), new Tuple("tree:1/flower:1/mosaic", "bicycle-moon-cube"), new Tuple("tree:1/flower:1/necklace", "bomb-spider-skull"), new Tuple("tree:1/flower:1/onion", "gem-anchor-map"), new Tuple("tree:1/flower:1/outline", "feather-meteor-bicycle"), new Tuple("tree:1/flower:1/pack", "bath-anchor-dog"), new Tuple("tree:1/flower:1/radial", "bicycle-fire-feather"), new Tuple("tree:1/flower:1/spiral", "crow-bug-bus"), new Tuple("tree:1/flower:1/sunburst", "truck-seedling-bolt"), new Tuple("tree:1/flower:1/tree", "hammer-tornado-plane"), new Tuple("tree:1/flower:1/treemap", "ambulance-ship-music"), new Tuple("tree:1/icicle", "seedling-hammer-flask"), new Tuple("tree:1/icicle:1/bars", "cloud-anchor-ship"), new Tuple("tree:1/icicle:1/cabinet", "ghost-feather-wrench"), new Tuple("tree:1/icicle:1/dendrogram", "dice-bug-truck"), new Tuple("tree:1/icicle:1/espalier", "cube-bicycle-bell"), new Tuple("tree:1/icicle:1/fan", "drum-feather-anchor"), new Tuple("tree:1/icicle:1/flower", "crow-spa-guitar"), new Tuple("tree:1/icicle:1/mosaic", "fire-car-bug"), new Tuple("tree:1/icicle:1/necklace", "moon-bolt-music"), new Tuple("tree:1/icicle:1/onion", "compass-bus-moon"), new Tuple("tree:1/icicle:1/outline", "bell-feather-spa"), new Tuple("tree:1/icicle:1/pack", "flask-tornado-seedling"), new Tuple("tree:1/icicle:1/radial", "brain-mountain-heart"), new Tuple("tree:1/icicle:1/spiral", "ship-feather-ghost"), new Tuple("tree:1/icicle:1/sunburst", "plug-skull-lock"), new Tuple("tree:1/icicle:1/tree", "drum-fire-seedling"), new Tuple("tree:1/icicle:1/treemap", "anchor-star-truck"), new Tuple("tree:1/mosaic", "music-hippo-ghost"), new Tuple("tree:1/mosaic:1/bars", "gem-bomb-truck"), new Tuple("tree:1/mosaic:1/cabinet", "cloud-ambulance-bus"), new Tuple("tree:1/mosaic:1/dendrogram", "ambulance-bug-star"), new Tuple("tree:1/mosaic:1/espalier", "skull-bolt-sun"), new Tuple("tree:1/mosaic:1/fan", "bath-compass-atom"), new Tuple("tree:1/mosaic:1/flower", "crown-frog-flask"), new Tuple("tree:1/mosaic:1/icicle", "gear-ambulance-gem"), new Tuple("tree:1/mosaic:1/necklace", "sun-guitar-plane"), new Tuple("tree:1/mosaic:1/onion", "moon-meteor-ship"), new Tuple("tree:1/mosaic:1/outline", "plane-dice-eye"), new Tuple("tree:1/mosaic:1/pack", "flask-dragon-atom"), new Tuple("tree:1/mosaic:1/radial", "cat-plug-cow"), new Tuple("tree:1/mosaic:1/spiral", "book-snowflake-bus"), new Tuple("tree:1/mosaic:1/sunburst", "eye-sun-ghost"), new Tuple("tree:1/mosaic:1/tree", "moon-bath-mountain"), new Tuple("tree:1/mosaic:1/treemap", "gem-rocket-crow"), new Tuple("tree:1/necklace", "seedling-atom-drum"), new Tuple("tree:1/necklace:1/bars", "car-plane-heart"), new Tuple("tree:1/necklace:1/cabinet", "frog-compass-fish"), new Tuple("tree:1/necklace:1/dendrogram", "plane-dog-tornado"), new Tuple("tree:1/necklace:1/espalier", "anchor-map-compass"), new Tuple("tree:1/necklace:1/fan", "rocket-ship-crown"), new Tuple("tree:1/necklace:1/flower", "book-cow-eye"), new Tuple("tree:1/necklace:1/icicle", "leaf-umbrella-seedling"), new Tuple("tree:1/necklace:1/mosaic", "mountain-horse-dragon"), new Tuple("tree:1/necklace:1/onion", "hippo-star-tractor"), new Tuple("tree:1/necklace:1/outline", "guitar-cloud-feather"), new Tuple("tree:1/necklace:1/pack", "bell-gem-bus"), new Tuple("tree:1/necklace:1/radial", "dove-tractor-umbrella"), new Tuple("tree:1/necklace:1/spiral", "dice-eye-cloud"), new Tuple("tree:1/necklace:1/sunburst", "gear-tractor-horse"), new Tuple("tree:1/necklace:1/tree", "crow-atom-fire"), new Tuple("tree:1/necklace:1/treemap", "dragon-brain-seedling"), new Tuple("tree:1/onion", "sun-dog-horse"), new Tuple("tree:1/onion:1/bars", "tree-gem-ghost"), new Tuple("tree:1/onion:1/cabinet", "tree-hippo-spa"), new Tuple("tree:1/onion:1/dendrogram", "frog-wrench-bomb"), new Tuple("tree:1/onion:1/espalier", "tractor-cloud-star"), new Tuple("tree:1/onion:1/fan", "guitar-skull-plug"), new Tuple("tree:1/onion:1/flower", "dragon-cat-book"), new Tuple("tree:1/onion:1/icicle", "book-bell-feather"), new Tuple("tree:1/onion:1/mosaic", "book-hammer-ghost"), new Tuple("tree:1/onion:1/necklace", "map-dragon-bug"), new Tuple("tree:1/onion:1/outline", "guitar-umbrella-flask"), new Tuple("tree:1/onion:1/pack", "atom-dog-music"), new Tuple("tree:1/onion:1/radial", "gear-dog-drum"), new Tuple("tree:1/onion:1/spiral", "lock-ambulance-eye"), new Tuple("tree:1/onion:1/sunburst", "crown-truck-eye"), new Tuple("tree:1/onion:1/tree", "eye-ghost-flask"), new Tuple("tree:1/onion:1/treemap", "plane-mountain-eye"), new Tuple("tree:1/outline", "lock-fire-dice"), new Tuple("tree:1/outline:1/bars", "tractor-book-frog"), new Tuple("tree:1/outline:1/cabinet", "guitar-bomb-horse"), new Tuple("tree:1/outline:1/dendrogram", "plane-tree-dove"), new Tuple("tree:1/outline:1/espalier", "tornado-lock-tree"), new Tuple("tree:1/outline:1/fan", "bicycle-umbrella-gear"), new Tuple("tree:1/outline:1/flower", "ghost-mountain-gem"), new Tuple("tree:1/outline:1/icicle", "drum-map-brain"), new Tuple("tree:1/outline:1/mosaic", "atom-gear-seedling"), new Tuple("tree:1/outline:1/necklace", "hammer-star-bicycle"), new Tuple("tree:1/outline:1/onion", "cow-dove-plug"), new Tuple("tree:1/outline:1/pack", "bath-frog-cow"), new Tuple("tree:1/outline:1/radial", "crow-guitar-seedling"), new Tuple("tree:1/outline:1/spiral", "bath-umbrella-horse"), new Tuple("tree:1/outline:1/sunburst", "ghost-feather-tractor"), new Tuple("tree:1/outline:1/tree", "dove-tree-cube"), new Tuple("tree:1/outline:1/treemap", "leaf-moon-brain"), new Tuple("tree:1/pack", "snowflake-heart-plane"), new Tuple("tree:1/pack:1/bars", "mountain-dragon-hippo"), new Tuple("tree:1/pack:1/cabinet", "tractor-moon-tree"), new Tuple("tree:1/pack:1/dendrogram", "anchor-car-bicycle"), new Tuple("tree:1/pack:1/espalier", "guitar-feather-skull"), new Tuple("tree:1/pack:1/fan", "music-feather-dove"), new Tuple("tree:1/pack:1/flower", "crown-bolt-cow"), new Tuple("tree:1/pack:1/icicle", "compass-wrench-bell"), new Tuple("tree:1/pack:1/mosaic", "lock-cat-atom"), new Tuple("tree:1/pack:1/necklace", "gem-snowflake-book"), new Tuple("tree:1/pack:1/onion", "map-gear-book"), new Tuple("tree:1/pack:1/outline", "map-hippo-dove"), new Tuple("tree:1/pack:1/radial", "eye-bicycle-ghost"), new Tuple("tree:1/pack:1/spiral", "bicycle-meteor-plane"), new Tuple("tree:1/pack:1/sunburst", "hammer-dog-cloud"), new Tuple("tree:1/pack:1/tree", "wrench-music-bomb"), new Tuple("tree:1/pack:1/treemap", "cat-bus-anchor"), new Tuple("tree:1/radial", "fire-bolt-ghost"), new Tuple("tree:1/radial:1/bars", "leaf-hammer-rocket"), new Tuple("tree:1/radial:1/cabinet", "cube-snowflake-seedling"), new Tuple("tree:1/radial:1/dendrogram", "cow-horse-brain"), new Tuple("tree:1/radial:1/espalier", "dog-cube-tornado"), new Tuple("tree:1/radial:1/fan", "fish-music-key"), new Tuple("tree:1/radial:1/flower", "moon-rocket-tornado"), new Tuple("tree:1/radial:1/icicle", "lock-plug-compass"), new Tuple("tree:1/radial:1/mosaic", "dove-skull-cube"), new Tuple("tree:1/radial:1/necklace", "leaf-bus-hippo"), new Tuple("tree:1/radial:1/onion", "hippo-bicycle-dragon"), new Tuple("tree:1/radial:1/outline", "heart-sun-bus"), new Tuple("tree:1/radial:1/pack", "ghost-truck-flask"), new Tuple("tree:1/radial:1/spiral", "moon-bus-gem"), new Tuple("tree:1/radial:1/sunburst", "fish-guitar-gem"), new Tuple("tree:1/radial:1/tree", "leaf-lock-tornado"), new Tuple("tree:1/radial:1/treemap", "hammer-rocket-book"), new Tuple("tree:1/spiral", "tornado-book-hammer"), new Tuple("tree:1/spiral:1/bars", "seedling-hammer-meteor"), new Tuple("tree:1/spiral:1/cabinet", "eye-tree-meteor"), new Tuple("tree:1/spiral:1/dendrogram", "dove-ghost-bug"), new Tuple("tree:1/spiral:1/espalier", "bolt-snowflake-sun"), new Tuple("tree:1/spiral:1/fan", "bomb-plane-wrench"), new Tuple("tree:1/spiral:1/flower", "tractor-umbrella-atom"), new Tuple("tree:1/spiral:1/icicle", "leaf-compass-map"), new Tuple("tree:1/spiral:1/mosaic", "rocket-frog-bug"), new Tuple("tree:1/spiral:1/necklace", "tornado-fire-book"), new Tuple("tree:1/spiral:1/onion", "skull-anchor-bell"), new Tuple("tree:1/spiral:1/outline", "moon-tornado-crow"), new Tuple("tree:1/spiral:1/pack", "tractor-cloud-hammer"), new Tuple("tree:1/spiral:1/radial", "drum-spider-lock"), new Tuple("tree:1/spiral:1/sunburst", "crown-wrench-gear"), new Tuple("tree:1/spiral:1/tree", "tree-dragon-fish"), new Tuple("tree:1/spiral:1/treemap", "cat-frog-dice"), new Tuple("tree:1/sunburst", "cat-horse-anchor"), new Tuple("tree:1/sunburst:1/bars", "cat-eye-fish"), new Tuple("tree:1/sunburst:1/cabinet", "dog-fire-plug"), new Tuple("tree:1/sunburst:1/dendrogram", "key-sun-fire"), new Tuple("tree:1/sunburst:1/espalier", "seedling-car-spider"), new Tuple("tree:1/sunburst:1/fan", "anchor-bus-bath"), new Tuple("tree:1/sunburst:1/flower", "map-dog-lock"), new Tuple("tree:1/sunburst:1/icicle", "music-gem-dove"), new Tuple("tree:1/sunburst:1/mosaic", "meteor-atom-bolt"), new Tuple("tree:1/sunburst:1/necklace", "music-rocket-hippo"), new Tuple("tree:1/sunburst:1/onion", "gem-seedling-key"), new Tuple("tree:1/sunburst:1/outline", "map-fish-ambulance"), new Tuple("tree:1/sunburst:1/pack", "bicycle-lock-bomb"), new Tuple("tree:1/sunburst:1/radial", "dog-skull-meteor"), new Tuple("tree:1/sunburst:1/spiral", "moon-leaf-fire"), new Tuple("tree:1/sunburst:1/tree", "leaf-eye-bomb"), new Tuple("tree:1/sunburst:1/treemap", "cat-drum-frog"), new Tuple("tree:1/treemap", "spider-car-gem"), new Tuple("tree:1/treemap:1/bars", "guitar-plug-spa"), new Tuple("tree:1/treemap:1/cabinet", "truck-plane-horse"), new Tuple("tree:1/treemap:1/dendrogram", "heart-lock-star"), new Tuple("tree:1/treemap:1/espalier", "crown-flask-spa"), new Tuple("tree:1/treemap:1/fan", "dice-dog-ship"), new Tuple("tree:1/treemap:1/flower", "cloud-cube-ghost"), new Tuple("tree:1/treemap:1/icicle", "gear-compass-gem"), new Tuple("tree:1/treemap:1/mosaic", "dog-rocket-anchor"), new Tuple("tree:1/treemap:1/necklace", "frog-moon-drum"), new Tuple("tree:1/treemap:1/onion", "crown-crow-guitar"), new Tuple("tree:1/treemap:1/outline", "bell-car-crown"), new Tuple("tree:1/treemap:1/pack", "music-rocket-mountain"), new Tuple("tree:1/treemap:1/radial", "map-rocket-ambulance"), new Tuple("tree:1/treemap:1/spiral", "key-feather-mountain"), new Tuple("tree:1/treemap:1/sunburst", "hammer-feather-key"), new Tuple("tree:1/treemap:1/tree", "sun-feather-tractor"), new Tuple("tree:2/bars", "ghost-mountain-key"), new Tuple("tree:2/cabinet", "drum-dice-compass"), new Tuple("tree:2/dendrogram", "gem-truck-tornado"), new Tuple("tree:2/espalier", "ghost-tractor-ambulance"), new Tuple("tree:2/fan", "gear-atom-heart"), new Tuple("tree:2/flower", "spider-dice-frog"), new Tuple("tree:2/icicle", "meteor-music-dog"), new Tuple("tree:2/mosaic", "cube-ship-tractor"), new Tuple("tree:2/necklace", "feather-umbrella-dragon"), new Tuple("tree:2/onion", "car-tree-sun"), new Tuple("tree:2/outline", "drum-cloud-bug"), new Tuple("tree:2/pack", "horse-cube-music"), new Tuple("tree:2/radial", "hammer-skull-tractor"), new Tuple("tree:2/spiral", "bug-rocket-fish"), new Tuple("tree:2/sunburst", "cube-eye-tornado"), new Tuple("tree:2/treemap", "fire-frog-bell"), new Tuple("treemap", "crown-eye-bomb"), new Tuple("treemap:1/bars", "gem-fish-lock"), new Tuple("treemap:1/bars:1/cabinet", "ship-moon-cow"), new Tuple("treemap:1/bars:1/dendrogram", "cat-frog-leaf"), new Tuple("treemap:1/bars:1/espalier", "ghost-dove-ambulance"), new Tuple("treemap:1/bars:1/fan", "seedling-gear-dice"), new Tuple("treemap:1/bars:1/flower", "tree-music-ambulance"), new Tuple("treemap:1/bars:1/icicle", "feather-truck-brain"), new Tuple("treemap:1/bars:1/mosaic", "gear-music-skull"), new Tuple("treemap:1/bars:1/necklace", "ambulance-snowflake-hammer"), new Tuple("treemap:1/bars:1/onion", "feather-bug-leaf"), new Tuple("treemap:1/bars:1/outline", "plug-crow-flask"), new Tuple("treemap:1/bars:1/pack", "music-gem-guitar"), new Tuple("treemap:1/bars:1/radial", "skull-dove-lock"), new Tuple("treemap:1/bars:1/spiral", "feather-dove-umbrella"), new Tuple("treemap:1/bars:1/sunburst", "skull-dog-bell"), new Tuple("treemap:1/bars:1/tree", "bath-spa-bolt"), new Tuple("treemap:1/bars:1/treemap", "hammer-cat-feather"), new Tuple("treemap:1/cabinet", "fish-crown-cat"), new Tuple("treemap:1/cabinet:1/bars", "cow-dice-car"), new Tuple("treemap:1/cabinet:1/dendrogram", "mountain-plane-leaf"), new Tuple("treemap:1/cabinet:1/espalier", "bicycle-cube-anchor"), new Tuple("treemap:1/cabinet:1/fan", "dice-tree-gear"), new Tuple("treemap:1/cabinet:1/flower", "fire-heart-ghost"), new Tuple("treemap:1/cabinet:1/icicle", "mountain-plug-umbrella"), new Tuple("treemap:1/cabinet:1/mosaic", "car-wrench-star"), new Tuple("treemap:1/cabinet:1/necklace", "bolt-horse-frog"), new Tuple("treemap:1/cabinet:1/onion", "compass-bus-music"), new Tuple("treemap:1/cabinet:1/outline", "drum-dog-flask"), new Tuple("treemap:1/cabinet:1/pack", "guitar-heart-drum"), new Tuple("treemap:1/cabinet:1/radial", "gear-book-plane"), new Tuple("treemap:1/cabinet:1/spiral", "book-cow-truck"), new Tuple("treemap:1/cabinet:1/sunburst", "moon-gem-hippo"), new Tuple("treemap:1/cabinet:1/tree", "gem-plug-atom"), new Tuple("treemap:1/cabinet:1/treemap", "tractor-umbrella-spa"), new Tuple("treemap:1/dendrogram", "leaf-hammer-compass"), new Tuple("treemap:1/dendrogram:1/bars", "dog-gear-rocket"), new Tuple("treemap:1/dendrogram:1/cabinet", "tree-bell-rocket"), new Tuple("treemap:1/dendrogram:1/espalier", "ambulance-gear-bus"), new Tuple("treemap:1/dendrogram:1/fan", "plane-sun-drum"), new Tuple("treemap:1/dendrogram:1/flower", "feather-mountain-sun"), new Tuple("treemap:1/dendrogram:1/icicle", "crow-truck-cloud"), new Tuple("treemap:1/dendrogram:1/mosaic", "star-tractor-rocket"), new Tuple("treemap:1/dendrogram:1/necklace", "ship-tornado-dove"), new Tuple("treemap:1/dendrogram:1/onion", "ship-horse-key"), new Tuple("treemap:1/dendrogram:1/outline", "book-bomb-snowflake"), new Tuple("treemap:1/dendrogram:1/pack", "star-bicycle-bug"), new Tuple("treemap:1/dendrogram:1/radial", "drum-hammer-bell"), new Tuple("treemap:1/dendrogram:1/spiral", "feather-bolt-gear"), new Tuple("treemap:1/dendrogram:1/sunburst", "anchor-meteor-map"), new Tuple("treemap:1/dendrogram:1/tree", "dragon-bolt-fish"), new Tuple("treemap:1/dendrogram:1/treemap", "bath-fire-horse"), new Tuple("treemap:1/espalier", "gear-meteor-lock"), new Tuple("treemap:1/espalier:1/bars", "plug-tree-cow"), new Tuple("treemap:1/espalier:1/cabinet", "ambulance-mountain-dice"), new Tuple("treemap:1/espalier:1/dendrogram", "bomb-cube-fire"), new Tuple("treemap:1/espalier:1/fan", "lock-crow-bath"), new Tuple("treemap:1/espalier:1/flower", "fish-key-crow"), new Tuple("treemap:1/espalier:1/icicle", "key-map-hippo"), new Tuple("treemap:1/espalier:1/mosaic", "feather-fire-bus"), new Tuple("treemap:1/espalier:1/necklace", "flask-leaf-hammer"), new Tuple("treemap:1/espalier:1/onion", "leaf-bell-music"), new Tuple("treemap:1/espalier:1/outline", "lock-music-cat"), new Tuple("treemap:1/espalier:1/pack", "atom-bolt-map"), new Tuple("treemap:1/espalier:1/radial", "plane-meteor-fire"), new Tuple("treemap:1/espalier:1/spiral", "fire-cloud-wrench"), new Tuple("treemap:1/espalier:1/sunburst", "horse-frog-compass"), new Tuple("treemap:1/espalier:1/tree", "bolt-truck-tree"), new Tuple("treemap:1/espalier:1/treemap", "heart-cloud-ship"), new Tuple("treemap:1/fan", "hammer-brain-bicycle"), new Tuple("treemap:1/fan:1/bars", "dice-crown-spider"), new Tuple("treemap:1/fan:1/cabinet", "compass-key-lock"), new Tuple("treemap:1/fan:1/dendrogram", "hammer-bicycle-seedling"), new Tuple("treemap:1/fan:1/espalier", "bomb-book-dice"), new Tuple("treemap:1/fan:1/flower", "mountain-truck-fish"), new Tuple("treemap:1/fan:1/icicle", "cloud-lock-car"), new Tuple("treemap:1/fan:1/mosaic", "compass-umbrella-seedling"), new Tuple("treemap:1/fan:1/necklace", "ambulance-anchor-gem"), new Tuple("treemap:1/fan:1/onion", "brain-book-rocket"), new Tuple("treemap:1/fan:1/outline", "feather-star-truck"), new Tuple("treemap:1/fan:1/pack", "eye-drum-snowflake"), new Tuple("treemap:1/fan:1/radial", "key-snowflake-drum"), new Tuple("treemap:1/fan:1/spiral", "crown-feather-hammer"), new Tuple("treemap:1/fan:1/sunburst", "crow-compass-crown"), new Tuple("treemap:1/fan:1/tree", "frog-plug-fish"), new Tuple("treemap:1/fan:1/treemap", "star-seedling-rocket"), new Tuple("treemap:1/flower", "truck-meteor-plane"), new Tuple("treemap:1/flower:1/bars", "crow-spa-leaf"), new Tuple("treemap:1/flower:1/cabinet", "star-heart-brain"), new Tuple("treemap:1/flower:1/dendrogram", "dove-bicycle-skull"), new Tuple("treemap:1/flower:1/espalier", "cat-book-plug"), new Tuple("treemap:1/flower:1/fan", "hippo-car-star"), new Tuple("treemap:1/flower:1/icicle", "leaf-cloud-car"), new Tuple("treemap:1/flower:1/mosaic", "dice-anchor-wrench"), new Tuple("treemap:1/flower:1/necklace", "gear-crown-seedling"), new Tuple("treemap:1/flower:1/onion", "brain-truck-ship"), new Tuple("treemap:1/flower:1/outline", "tree-cloud-meteor"), new Tuple("treemap:1/flower:1/pack", "spider-plane-brain"), new Tuple("treemap:1/flower:1/radial", "key-fish-seedling"), new Tuple("treemap:1/flower:1/spiral", "leaf-compass-bath"), new Tuple("treemap:1/flower:1/sunburst", "gem-brain-star"), new Tuple("treemap:1/flower:1/tree", "eye-mountain-plug"), new Tuple("treemap:1/flower:1/treemap", "map-car-gem"), new Tuple("treemap:1/icicle", "plane-leaf-tornado"), new Tuple("treemap:1/icicle:1/bars", "seedling-plane-bolt"), new Tuple("treemap:1/icicle:1/cabinet", "snowflake-ambulance-bus"), new Tuple("treemap:1/icicle:1/dendrogram", "fish-fire-sun"), new Tuple("treemap:1/icicle:1/espalier", "atom-meteor-bus"), new Tuple("treemap:1/icicle:1/fan", "crow-plane-fire"), new Tuple("treemap:1/icicle:1/flower", "car-key-feather"), new Tuple("treemap:1/icicle:1/mosaic", "crow-book-drum"), new Tuple("treemap:1/icicle:1/necklace", "cow-meteor-ambulance"), new Tuple("treemap:1/icicle:1/onion", "tractor-umbrella-feather"), new Tuple("treemap:1/icicle:1/outline", "hippo-skull-truck"), new Tuple("treemap:1/icicle:1/pack", "spider-cloud-mountain"), new Tuple("treemap:1/icicle:1/radial", "guitar-compass-eye"), new Tuple("treemap:1/icicle:1/spiral", "seedling-wrench-eye"), new Tuple("treemap:1/icicle:1/sunburst", "map-leaf-cube"), new Tuple("treemap:1/icicle:1/tree", "rocket-ship-bath"), new Tuple("treemap:1/icicle:1/treemap", "spider-guitar-dove"), new Tuple("treemap:1/mosaic", "cat-spider-umbrella"), new Tuple("treemap:1/mosaic:1/bars", "compass-brain-tree"), new Tuple("treemap:1/mosaic:1/cabinet", "ghost-dice-rocket"), new Tuple("treemap:1/mosaic:1/dendrogram", "flask-gem-meteor"), new Tuple("treemap:1/mosaic:1/espalier", "bath-eye-tornado"), new Tuple("treemap:1/mosaic:1/fan", "rocket-cloud-horse"), new Tuple("treemap:1/mosaic:1/flower", "car-cube-heart"), new Tuple("treemap:1/mosaic:1/icicle", "plug-key-bath"), new Tuple("treemap:1/mosaic:1/necklace", "umbrella-crown-dice"), new Tuple("treemap:1/mosaic:1/onion", "rocket-crow-moon"), new Tuple("treemap:1/mosaic:1/outline", "music-horse-umbrella"), new Tuple("treemap:1/mosaic:1/pack", "music-bicycle-dog"), new Tuple("treemap:1/mosaic:1/radial", "truck-fish-map"), new Tuple("treemap:1/mosaic:1/spiral", "tree-wrench-eye"), new Tuple("treemap:1/mosaic:1/sunburst", "fish-star-spa"), new Tuple("treemap:1/mosaic:1/tree", "hammer-dove-bomb"), new Tuple("treemap:1/mosaic:1/treemap", "bell-meteor-flask"), new Tuple("treemap:1/necklace", "dice-ship-star"), new Tuple("treemap:1/necklace:1/bars", "bomb-music-eye"), new Tuple("treemap:1/necklace:1/cabinet", "gear-flask-truck"), new Tuple("treemap:1/necklace:1/dendrogram", "sun-snowflake-ambulance"), new Tuple("treemap:1/necklace:1/espalier", "car-heart-dice"), new Tuple("treemap:1/necklace:1/fan", "eye-ambulance-bus"), new Tuple("treemap:1/necklace:1/flower", "lock-sun-crown"), new Tuple("treemap:1/necklace:1/icicle", "snowflake-bolt-umbrella"), new Tuple("treemap:1/necklace:1/mosaic", "bicycle-flask-fish"), new Tuple("treemap:1/necklace:1/onion", "key-ambulance-crow"), new Tuple("treemap:1/necklace:1/outline", "seedling-guitar-bomb"), new Tuple("treemap:1/necklace:1/pack", "ambulance-guitar-cow"), new Tuple("treemap:1/necklace:1/radial", "brain-sun-compass"), new Tuple("treemap:1/necklace:1/spiral", "drum-bug-star"), new Tuple("treemap:1/necklace:1/sunburst", "cube-dragon-bicycle"), new Tuple("treemap:1/necklace:1/tree", "feather-star-spa"), new Tuple("treemap:1/necklace:1/treemap", "atom-bolt-guitar"), new Tuple("treemap:1/onion", "plug-skull-fish"), new Tuple("treemap:1/onion:1/bars", "gear-crow-dog"), new Tuple("treemap:1/onion:1/cabinet", "car-ship-heart"), new Tuple("treemap:1/onion:1/dendrogram", "bath-ship-bug"), new Tuple("treemap:1/onion:1/espalier", "bus-tractor-wrench"), new Tuple("treemap:1/onion:1/fan", "leaf-crow-atom"), new Tuple("treemap:1/onion:1/flower", "cow-flask-tractor"), new Tuple("treemap:1/onion:1/icicle", "spider-bomb-bath"), new Tuple("treemap:1/onion:1/mosaic", "anchor-atom-bomb"), new Tuple("treemap:1/onion:1/necklace", "heart-leaf-spa"), new Tuple("treemap:1/onion:1/outline", "feather-meteor-bolt"), new Tuple("treemap:1/onion:1/pack", "dog-brain-bus"), new Tuple("treemap:1/onion:1/radial", "crown-feather-atom"), new Tuple("treemap:1/onion:1/spiral", "horse-crow-bolt"), new Tuple("treemap:1/onion:1/sunburst", "bug-bolt-ship"), new Tuple("treemap:1/onion:1/tree", "anchor-snowflake-cat"), new Tuple("treemap:1/onion:1/treemap", "frog-spider-plane"), new Tuple("treemap:1/outline", "rocket-map-cat"), new Tuple("treemap:1/outline:1/bars", "truck-ambulance-fish"), new Tuple("treemap:1/outline:1/cabinet", "anchor-guitar-hammer"), new Tuple("treemap:1/outline:1/dendrogram", "anchor-dove-leaf"), new Tuple("treemap:1/outline:1/espalier", "key-compass-horse"), new Tuple("treemap:1/outline:1/fan", "key-gear-dice"), new Tuple("treemap:1/outline:1/flower", "spider-gear-music"), new Tuple("treemap:1/outline:1/icicle", "guitar-anchor-brain"), new Tuple("treemap:1/outline:1/mosaic", "anchor-rocket-gear"), new Tuple("treemap:1/outline:1/necklace", "leaf-spider-ship"), new Tuple("treemap:1/outline:1/onion", "crow-hippo-plug"), new Tuple("treemap:1/outline:1/pack", "wrench-gem-spa"), new Tuple("treemap:1/outline:1/radial", "hammer-plane-map"), new Tuple("treemap:1/outline:1/spiral", "guitar-plane-plug"), new Tuple("treemap:1/outline:1/sunburst", "car-anchor-wrench"), new Tuple("treemap:1/outline:1/tree", "cat-ghost-bicycle"), new Tuple("treemap:1/outline:1/treemap", "meteor-atom-hippo"), new Tuple("treemap:1/pack", "leaf-bus-brain"), new Tuple("treemap:1/pack:1/bars", "bell-skull-cube"), new Tuple("treemap:1/pack:1/cabinet", "bolt-eye-map"), new Tuple("treemap:1/pack:1/dendrogram", "seedling-ship-star"), new Tuple("treemap:1/pack:1/espalier", "car-eye-meteor"), new Tuple("treemap:1/pack:1/fan", "bicycle-sun-cloud"), new Tuple("treemap:1/pack:1/flower", "tree-compass-tornado"), new Tuple("treemap:1/pack:1/icicle", "leaf-skull-spa"), new Tuple("treemap:1/pack:1/mosaic", "spider-bicycle-bell"), new Tuple("treemap:1/pack:1/necklace", "rocket-music-brain"), new Tuple("treemap:1/pack:1/onion", "dog-anchor-atom"), new Tuple("treemap:1/pack:1/outline", "truck-guitar-leaf"), new Tuple("treemap:1/pack:1/radial", "music-dragon-umbrella"), new Tuple("treemap:1/pack:1/spiral", "dragon-bath-frog"), new Tuple("treemap:1/pack:1/sunburst", "rocket-umbrella-flask"), new Tuple("treemap:1/pack:1/tree", "eye-tractor-horse"), new Tuple("treemap:1/pack:1/treemap", "spa-eye-tornado"), new Tuple("treemap:1/radial", "mountain-spider-tractor"), new Tuple("treemap:1/radial:1/bars", "hammer-dragon-rocket"), new Tuple("treemap:1/radial:1/cabinet", "frog-ship-map"), new Tuple("treemap:1/radial:1/dendrogram", "bug-crow-key"), new Tuple("treemap:1/radial:1/espalier", "cow-cat-skull"), new Tuple("treemap:1/radial:1/fan", "bath-dove-dog"), new Tuple("treemap:1/radial:1/flower", "gear-tornado-drum"), new Tuple("treemap:1/radial:1/icicle", "anchor-fire-moon"), new Tuple("treemap:1/radial:1/mosaic", "fire-spa-cow"), new Tuple("treemap:1/radial:1/necklace", "snowflake-anchor-gem"), new Tuple("treemap:1/radial:1/onion", "meteor-hippo-cow"), new Tuple("treemap:1/radial:1/outline", "book-crow-eye"), new Tuple("treemap:1/radial:1/pack", "map-rocket-skull"), new Tuple("treemap:1/radial:1/spiral", "dog-cat-moon"), new Tuple("treemap:1/radial:1/sunburst", "car-ambulance-mountain"), new Tuple("treemap:1/radial:1/tree", "spider-plug-guitar"), new Tuple("treemap:1/radial:1/treemap", "car-cat-crow"), new Tuple("treemap:1/spiral", "rocket-bath-star"), new Tuple("treemap:1/spiral:1/bars", "tractor-rocket-compass"), new Tuple("treemap:1/spiral:1/cabinet", "ship-spa-bath"), new Tuple("treemap:1/spiral:1/dendrogram", "map-cat-horse"), new Tuple("treemap:1/spiral:1/espalier", "music-plane-meteor"), new Tuple("treemap:1/spiral:1/fan", "plug-bath-atom"), new Tuple("treemap:1/spiral:1/flower", "guitar-cube-key"), new Tuple("treemap:1/spiral:1/icicle", "wrench-plane-sun"), new Tuple("treemap:1/spiral:1/mosaic", "bath-ambulance-bomb"), new Tuple("treemap:1/spiral:1/necklace", "frog-plane-map"), new Tuple("treemap:1/spiral:1/onion", "guitar-moon-fire"), new Tuple("treemap:1/spiral:1/outline", "sun-plane-tractor"), new Tuple("treemap:1/spiral:1/pack", "bug-hippo-compass"), new Tuple("treemap:1/spiral:1/radial", "meteor-bell-bath"), new Tuple("treemap:1/spiral:1/sunburst", "feather-hippo-cat"), new Tuple("treemap:1/spiral:1/tree", "bomb-bus-bolt"), new Tuple("treemap:1/spiral:1/treemap", "gear-truck-fire"), new Tuple("treemap:1/sunburst", "dragon-hammer-tractor"), new Tuple("treemap:1/sunburst:1/bars", "ship-horse-bus"), new Tuple("treemap:1/sunburst:1/cabinet", "star-book-flask"), new Tuple("treemap:1/sunburst:1/dendrogram", "lock-eye-moon"), new Tuple("treemap:1/sunburst:1/espalier", "lock-snowflake-car"), new Tuple("treemap:1/sunburst:1/fan", "skull-ambulance-tree"), new Tuple("treemap:1/sunburst:1/flower", "ghost-cube-bus"), new Tuple("treemap:1/sunburst:1/icicle", "music-plug-bath"), new Tuple("treemap:1/sunburst:1/mosaic", "flask-hippo-bicycle"), new Tuple("treemap:1/sunburst:1/necklace", "bomb-crown-heart"), new Tuple("treemap:1/sunburst:1/onion", "fire-mountain-bomb"), new Tuple("treemap:1/sunburst:1/outline", "gear-car-crown"), new Tuple("treemap:1/sunburst:1/pack", "meteor-map-dragon"), new Tuple("treemap:1/sunburst:1/radial", "gear-meteor-truck"), new Tuple("treemap:1/sunburst:1/spiral", "flask-star-ghost"), new Tuple("treemap:1/sunburst:1/tree", "fish-plane-anchor"), new Tuple("treemap:1/sunburst:1/treemap", "brain-plug-car"), new Tuple("treemap:1/tree", "cloud-ghost-cow"), new Tuple("treemap:1/tree:1/bars", "dove-snowflake-truck"), new Tuple("treemap:1/tree:1/cabinet", "feather-car-skull"), new Tuple("treemap:1/tree:1/dendrogram", "lock-frog-heart"), new Tuple("treemap:1/tree:1/espalier", "bug-hippo-plug"), new Tuple("treemap:1/tree:1/fan", "eye-star-leaf"), new Tuple("treemap:1/tree:1/flower", "feather-spa-dog"), new Tuple("treemap:1/tree:1/icicle", "lock-guitar-dog"), new Tuple("treemap:1/tree:1/mosaic", "hammer-horse-crow"), new Tuple("treemap:1/tree:1/necklace", "cloud-gear-hammer"), new Tuple("treemap:1/tree:1/onion", "frog-fish-eye"), new Tuple("treemap:1/tree:1/outline", "anchor-key-brain"), new Tuple("treemap:1/tree:1/pack", "bus-hammer-eye"), new Tuple("treemap:1/tree:1/radial", "spa-horse-key"), new Tuple("treemap:1/tree:1/spiral", "spa-plane-gem"), new Tuple("treemap:1/tree:1/sunburst", "car-mountain-plug"), new Tuple("treemap:1/tree:1/treemap", "dice-snowflake-ship"), new Tuple("treemap:2/bars", "horse-feather-fish"), new Tuple("treemap:2/cabinet", "seedling-feather-hippo"), new Tuple("treemap:2/dendrogram", "horse-key-tree"), new Tuple("treemap:2/espalier", "crown-dove-meteor"), new Tuple("treemap:2/fan", "flask-rocket-music"), new Tuple("treemap:2/flower", "crown-ghost-bell"), new Tuple("treemap:2/icicle", "heart-leaf-mountain"), new Tuple("treemap:2/mosaic", "feather-bicycle-horse"), new Tuple("treemap:2/necklace", "dove-bicycle-bug"), new Tuple("treemap:2/onion", "hippo-sun-tree"), new Tuple("treemap:2/outline", "gem-crown-truck"), new Tuple("treemap:2/pack", "snowflake-atom-meteor"), new Tuple("treemap:2/radial", "fire-dog-cube"), new Tuple("treemap:2/spiral", "bug-spider-wrench"), new Tuple("treemap:2/sunburst", "bomb-guitar-tree"), new Tuple("treemap:2/tree", "snowflake-hippo-bolt")];
+  })();
+
+  // output/Rebus.Deck/index.js
+  var paletteSize = function(v) {
+    return length(v);
+  };
+  var paletteColors = function(v) {
+    return v;
+  };
+  var defaultPalette = ["hsl(0, 62%, 44%)", "hsl(28, 72%, 42%)", "hsl(45, 80%, 36%)", "hsl(142, 55%, 32%)", "hsl(188, 62%, 32%)", "hsl(214, 62%, 44%)", "hsl(262, 44%, 50%)", "hsl(322, 52%, 46%)"];
+  var defaultDeck = ["bomb", "star", "moon", "sun", "cloud", "bolt", "fire", "leaf", "tree", "feather", "fish", "frog", "crow", "dove", "cat", "dog", "horse", "hippo", "dragon", "spider", "bug", "ghost", "skull", "heart", "anchor", "bell", "key", "lock", "gem", "crown", "cube", "dice", "flask", "rocket", "bicycle", "car", "plane", "ship", "truck", "bus", "tractor", "compass", "map", "book", "guitar", "drum", "music", "umbrella", "snowflake", "mountain", "tornado", "meteor", "atom", "brain", "eye", "cow", "ambulance", "hammer", "wrench", "gear", "seedling", "spa", "plug", "bath"];
+  var deckSize = function(v) {
+    return length(v);
+  };
+  var deckIcons = function(v) {
+    return v;
+  };
+
+  // output/Data.Char/index.js
+  var toCharCode2 = /* @__PURE__ */ fromEnum(boundedEnumChar);
+
+  // output/Rebus.Hash/index.js
+  var mod7 = /* @__PURE__ */ mod(euclideanRingInt);
+  var hashWith = function(seed) {
+    return function(mult) {
+      return function(text6) {
+        var chars = toCharArray(text6);
+        var go2 = function($copy_h) {
+          return function($copy_i) {
+            var $tco_var_h = $copy_h;
+            var $tco_done = false;
+            var $tco_result;
+            function $tco_loop(h, i2) {
+              var v = index(chars)(i2);
+              if (v instanceof Nothing) {
+                $tco_done = true;
+                return h;
+              }
+              ;
+              if (v instanceof Just) {
+                $tco_var_h = mod7((h * mult | 0) + toCharCode2(v.value0) | 0)(1000003);
+                $copy_i = i2 + 1 | 0;
+                return;
+              }
+              ;
+              throw new Error("Failed pattern match at Rebus.Hash (line 30, column 12 - line 32, column 67): " + [v.constructor.name]);
+            }
+            ;
+            while (!$tco_done) {
+              $tco_result = $tco_loop($tco_var_h, $copy_i);
+            }
+            ;
+            return $tco_result;
+          };
+        };
+        var abs3 = function(x) {
+          var $9 = x < 0;
+          if ($9) {
+            return -x | 0;
+          }
+          ;
+          return x;
+        };
+        return abs3(go2(seed)(0));
+      };
+    };
+  };
+
+  // output/Rebus/index.js
+  var map14 = /* @__PURE__ */ map(functorArray);
+  var elem5 = /* @__PURE__ */ elem2(eqInt);
+  var mod8 = /* @__PURE__ */ mod(euclideanRingInt);
+  var append9 = /* @__PURE__ */ append(semigroupArray);
+  var One = /* @__PURE__ */ (function() {
+    function One2() {
+    }
+    ;
+    One2.value = new One2();
+    return One2;
+  })();
+  var Two = /* @__PURE__ */ (function() {
+    function Two2() {
+    }
+    ;
+    Two2.value = new Two2();
+    return Two2;
+  })();
+  var Three = /* @__PURE__ */ (function() {
+    function Three2() {
+    }
+    ;
+    Three2.value = new Three2();
+    return Three2;
+  })();
+  var Four = /* @__PURE__ */ (function() {
+    function Four2() {
+    }
+    ;
+    Four2.value = new Four2();
+    return Four2;
+  })();
+  var Five = /* @__PURE__ */ (function() {
+    function Five2() {
+    }
+    ;
+    Five2.value = new Five2();
+    return Five2;
+  })();
+  var widthToInt = function(v) {
+    if (v instanceof One) {
+      return 1;
+    }
+    ;
+    if (v instanceof Two) {
+      return 2;
+    }
+    ;
+    if (v instanceof Three) {
+      return 3;
+    }
+    ;
+    if (v instanceof Four) {
+      return 4;
+    }
+    ;
+    if (v instanceof Five) {
+      return 5;
+    }
+    ;
+    throw new Error("Failed pattern match at Rebus (line 120, column 14 - line 125, column 12): " + [v.constructor.name]);
+  };
+  var iconAt = function(d) {
+    return function(i2) {
+      return fromMaybe("star")(index(deckIcons(d))(i2));
+    };
+  };
+  var hashSeeds = [{
+    seed: 5381,
+    mult: 33
+  }, {
+    seed: 7919,
+    mult: 37
+  }, {
+    seed: 104729,
+    mult: 41
+  }, {
+    seed: 1299709,
+    mult: 43
+  }, {
+    seed: 15485863,
+    mult: 47
+  }];
+  var indicesFor = function(d) {
+    return function(w) {
+      return function(text6) {
+        var wanted = widthToInt(w);
+        var n = deckSize(d);
+        var avoid = function($copy_used) {
+          return function($copy_x) {
+            var $tco_var_used = $copy_used;
+            var $tco_done = false;
+            var $tco_result;
+            function $tco_loop(used, x) {
+              if (length(used) >= n) {
+                $tco_done = true;
+                return x;
+              }
+              ;
+              if (elem5(x)(used)) {
+                $tco_var_used = used;
+                $copy_x = mod8(x + 1 | 0)(n);
+                return;
+              }
+              ;
+              if (otherwise) {
+                $tco_done = true;
+                return x;
+              }
+              ;
+              throw new Error("Failed pattern match at Rebus (line 386, column 3 - line 389, column 20): " + [used.constructor.name, x.constructor.name]);
+            }
+            ;
+            while (!$tco_done) {
+              $tco_result = $tco_loop($tco_var_used, $copy_x);
+            }
+            ;
+            return $tco_result;
+          };
+        };
+        var go2 = function($copy_i) {
+          return function($copy_acc) {
+            var $tco_var_i = $copy_i;
+            var $tco_done1 = false;
+            var $tco_result;
+            function $tco_loop(i2, acc) {
+              if (i2 >= wanted) {
+                $tco_done1 = true;
+                return acc;
+              }
+              ;
+              if (otherwise) {
+                var v = index(hashSeeds)(i2);
+                if (v instanceof Nothing) {
+                  $tco_done1 = true;
+                  return acc;
+                }
+                ;
+                if (v instanceof Just) {
+                  $tco_var_i = i2 + 1 | 0;
+                  $copy_acc = append9(acc)([avoid(acc)(mod8(hashWith(v.value0.seed)(v.value0.mult)(text6))(n))]);
+                  return;
+                }
+                ;
+                throw new Error("Failed pattern match at Rebus (line 381, column 19 - line 383, column 90): " + [v.constructor.name]);
+              }
+              ;
+              throw new Error("Failed pattern match at Rebus (line 379, column 3 - line 383, column 90): " + [i2.constructor.name, acc.constructor.name]);
+            }
+            ;
+            while (!$tco_done1) {
+              $tco_result = $tco_loop($tco_var_i, $copy_acc);
+            }
+            ;
+            return $tco_result;
+          };
+        };
+        return go2(0)([]);
+      };
+    };
+  };
+  var colorIdx = function(name16) {
+    return mod8(hashWith(2749)(31)(name16))(paletteSize(defaultPalette));
+  };
+  var colorAt = function(i2) {
+    return fromMaybe("#5a564b")(index(paletteColors(defaultPalette))(i2));
+  };
+  var glyphFor = function(names2) {
+    var go2 = function($copy_i) {
+      return function($copy_prev) {
+        return function($copy_acc) {
+          var $tco_var_i = $copy_i;
+          var $tco_var_prev = $copy_prev;
+          var $tco_done = false;
+          var $tco_result;
+          function $tco_loop(i2, prev, acc) {
+            var v = index(names2)(i2);
+            if (v instanceof Nothing) {
+              $tco_done = true;
+              return acc;
+            }
+            ;
+            if (v instanceof Just) {
+              var raw = colorIdx(v.value0);
+              var c = (function() {
+                var $37 = raw === prev;
+                if ($37) {
+                  return mod8(raw + 1 | 0)(paletteSize(defaultPalette));
+                }
+                ;
+                return raw;
+              })();
+              $tco_var_i = i2 + 1 | 0;
+              $tco_var_prev = c;
+              $copy_acc = append9(acc)([{
+                icon: v.value0,
+                color: colorAt(c)
+              }]);
+              return;
+            }
+            ;
+            throw new Error("Failed pattern match at Rebus (line 405, column 19 - line 412, column 67): " + [v.constructor.name]);
+          }
+          ;
+          while (!$tco_done) {
+            $tco_result = $tco_loop($tco_var_i, $tco_var_prev, $copy_acc);
+          }
+          ;
+          return $tco_result;
+        };
+      };
+    };
+    return {
+      icons: go2(0)(-1 | 0)([]),
+      alias: joinWith("-")(names2)
+    };
+  };
+  var glyphOfIcons = glyphFor;
+  var rebusOfWithWidth = function(w) {
+    return function(d) {
+      return function(text6) {
+        return glyphFor(map14(iconAt(d))(indicesFor(d)(w)(text6)));
+      };
+    };
+  };
+  var rebusOfTextWidth = function(w) {
+    return rebusOfWithWidth(w)(defaultDeck);
+  };
+
+  // output/Chimera.Name/index.js
+  var lookup4 = /* @__PURE__ */ lookup(ordString);
+  var stored = /* @__PURE__ */ fromFoldable(ordString)(foldableArray)(names);
+  var nameOf = function(recipe2) {
+    var slug = toSlug(recipe2);
+    return maybe(rebusOfTextWidth(Three.value)(slug))((function() {
+      var $5 = split("-");
+      return function($6) {
+        return glyphOfIcons($5($6));
+      };
+    })())(lookup4(slug)(stored));
+  };
+
   // output/Chimera.Observe/foreign.js
   var observeImpl = (selector) => (enter) => (leave) => () => {
     const observer = new IntersectionObserver((entries) => {
@@ -9860,204 +10177,205 @@
     };
   };
 
-  // output/Chimera.Save/foreign.js
-  var standalone = (selector, css2) => {
-    const svg = document.querySelector(selector + " svg");
-    if (!svg) return null;
-    const copy2 = svg.cloneNode(true);
-    const [, , width8, height8] = (svg.getAttribute("viewBox") || "0 0 960 720").split(/\s+/).map(Number);
-    copy2.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-    copy2.setAttribute("width", width8);
-    copy2.setAttribute("height", height8);
-    const style4 = document.createElementNS("http://www.w3.org/2000/svg", "style");
-    style4.textContent = css2;
-    copy2.insertBefore(style4, copy2.firstChild);
-    return { text: new XMLSerializer().serializeToString(copy2), width: width8, height: height8 };
-  };
-  var download = (blob, filename) => {
-    const url2 = URL.createObjectURL(blob);
-    const link3 = document.createElement("a");
-    link3.href = url2;
-    link3.download = filename;
-    document.body.appendChild(link3);
-    link3.click();
-    link3.remove();
-    setTimeout(() => URL.revokeObjectURL(url2), 1e3);
-  };
-  var saveSvgImpl = (selector) => (css2) => (filename) => () => {
-    const drawn = standalone(selector, css2);
-    if (drawn) download(new Blob([drawn.text], { type: "image/svg+xml" }), filename);
-  };
-  var savePngImpl = (selector) => (css2) => (scale) => (background) => (filename) => () => {
-    const drawn = standalone(selector, css2);
-    if (!drawn) return;
-    const image = new Image();
-    image.onload = () => {
-      const canvas2 = document.createElement("canvas");
-      canvas2.width = drawn.width * scale;
-      canvas2.height = drawn.height * scale;
-      const context = canvas2.getContext("2d");
-      context.fillStyle = background;
-      context.fillRect(0, 0, canvas2.width, canvas2.height);
-      context.drawImage(image, 0, 0, canvas2.width, canvas2.height);
-      canvas2.toBlob((blob) => download(blob, filename), "image/png");
-    };
-    image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(drawn.text);
-  };
-
-  // output/Data.String.Regex/foreign.js
-  var regexImpl = function(left) {
-    return function(right) {
-      return function(s1) {
-        return function(s2) {
-          try {
-            return right(new RegExp(s1, s2));
-          } catch (e) {
-            return left(e.message);
-          }
-        };
-      };
-    };
-  };
-  var replace2 = function(r) {
-    return function(s1) {
-      return function(s2) {
-        return s2.replace(r, s1);
-      };
-    };
-  };
-
-  // output/Data.String.Regex.Flags/index.js
-  var global = {
-    global: true,
-    ignoreCase: false,
-    multiline: false,
-    dotAll: false,
-    sticky: false,
-    unicode: false
-  };
-
-  // output/Data.String.Regex/index.js
-  var renderFlags = function(v) {
-    return (function() {
-      if (v.global) {
-        return "g";
-      }
-      ;
-      return "";
-    })() + ((function() {
-      if (v.ignoreCase) {
-        return "i";
-      }
-      ;
-      return "";
-    })() + ((function() {
-      if (v.multiline) {
-        return "m";
-      }
-      ;
-      return "";
-    })() + ((function() {
-      if (v.dotAll) {
-        return "s";
-      }
-      ;
-      return "";
-    })() + ((function() {
-      if (v.sticky) {
-        return "y";
-      }
-      ;
-      return "";
-    })() + (function() {
-      if (v.unicode) {
-        return "u";
-      }
-      ;
-      return "";
-    })()))));
-  };
-  var regex = function(s) {
-    return function(f) {
-      return regexImpl(Left.create)(Right.create)(s)(renderFlags(f));
-    };
-  };
-
-  // output/Partial.Unsafe/foreign.js
-  var _unsafePartial = function(f) {
-    return f();
-  };
-
-  // output/Partial/foreign.js
-  var _crashWith = function(msg) {
-    throw new Error(msg);
-  };
-
-  // output/Partial/index.js
-  var crashWith = function() {
-    return _crashWith;
-  };
-
-  // output/Partial.Unsafe/index.js
-  var crashWith2 = /* @__PURE__ */ crashWith();
-  var unsafePartial = _unsafePartial;
-  var unsafeCrashWith = function(msg) {
-    return unsafePartial(function() {
-      return crashWith2(msg);
-    });
-  };
-
-  // output/Data.String.Regex.Unsafe/index.js
-  var identity5 = /* @__PURE__ */ identity(categoryFn);
-  var unsafeRegex = function(s) {
-    return function(f) {
-      return either(unsafeCrashWith)(identity5)(regex(s)(f));
-    };
-  };
-
-  // output/Chimera.Save/index.js
-  var style = ".chimera-mark { stroke: #fff; stroke-linejoin: round; } .chimera-link { fill: none; stroke: #8f887e; stroke-width: 0.9; }";
-  var saveSvg = function(selector) {
-    return saveSvgImpl(selector)(style);
-  };
-  var savePng = function(selector) {
-    return savePngImpl(selector)(style)(2)("#ffffff");
-  };
-  var filenameFor = function(recipe2) {
-    var slug = (function() {
-      var $2 = replace2(unsafeRegex("^-+|-+$")(global))("");
-      var $3 = replace2(unsafeRegex("[^a-z0-9]+")(global))("-");
-      return function($4) {
-        return $2($3(toLower($4)));
-      };
-    })();
-    return slug(binomial(recipe2)) + ("--" + slug(replaceAll("/")(" ")(toSlug(recipe2))));
-  };
-
-  // output/Control.Monad.State.Class/index.js
-  var state = function(dict) {
-    return dict.state;
-  };
-  var modify_2 = function(dictMonadState) {
-    var state1 = state(dictMonadState);
-    return function(f) {
-      return state1(function(s) {
-        return new Tuple(unit, f(s));
-      });
-    };
-  };
-  var gets = function(dictMonadState) {
-    var state1 = state(dictMonadState);
-    return function(f) {
-      return state1(function(s) {
-        return new Tuple(f(s), s);
-      });
-    };
-  };
-  var get = function(dictMonadState) {
-    return state(dictMonadState)(function(s) {
-      return new Tuple(s, s);
-    });
+  // output/Chimera.Data.RebusIcons/index.js
+  var lookup5 = /* @__PURE__ */ lookup(ordString);
+  var icons = /* @__PURE__ */ (function() {
+    return fromFoldable(ordString)(foldableArray)([new Tuple("ambulance", {
+      box: "0 0 640 512",
+      path: "M0 48C0 21.5 21.5 0 48 0H368c26.5 0 48 21.5 48 48V96h50.7c17 0 33.3 6.7 45.3 18.7L589.3 192c12 12 18.7 28.3 18.7 45.3V256v32 64c17.7 0 32 14.3 32 32s-14.3 32-32 32H576c0 53-43 96-96 96s-96-43-96-96H256c0 53-43 96-96 96s-96-43-96-96H48c-26.5 0-48-21.5-48-48V48zM416 256H544V237.3L466.7 160H416v96zM160 464a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm368-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM176 80v48l-48 0c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h48v48c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V192h48c8.8 0 16-7.2 16-16V144c0-8.8-7.2-16-16-16H240V80c0-8.8-7.2-16-16-16H192c-8.8 0-16 7.2-16 16z"
+    }), new Tuple("anchor", {
+      box: "0 0 576 512",
+      path: "M320 96a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zm21.1 80C367 158.8 384 129.4 384 96c0-53-43-96-96-96s-96 43-96 96c0 33.4 17 62.8 42.9 80H224c-17.7 0-32 14.3-32 32s14.3 32 32 32h32V448H208c-53 0-96-43-96-96v-6.1l7 7c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9L97 263c-9.4-9.4-24.6-9.4-33.9 0L7 319c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l7-7V352c0 88.4 71.6 160 160 160h80 80c88.4 0 160-71.6 160-160v-6.1l7 7c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-56-56c-9.4-9.4-24.6-9.4-33.9 0l-56 56c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l7-7V352c0 53-43 96-96 96H320V240h32c17.7 0 32-14.3 32-32s-14.3-32-32-32H341.1z"
+    }), new Tuple("atom", {
+      box: "0 0 512 512",
+      path: "M256 398.8c-11.8 5.1-23.4 9.7-34.9 13.5c16.7 33.8 31 35.7 34.9 35.7s18.1-1.9 34.9-35.7c-11.4-3.9-23.1-8.4-34.9-13.5zM446 256c33 45.2 44.3 90.9 23.6 128c-20.2 36.3-62.5 49.3-115.2 43.2c-22 52.1-55.6 84.8-98.4 84.8s-76.4-32.7-98.4-84.8c-52.7 6.1-95-6.8-115.2-43.2C21.7 346.9 33 301.2 66 256c-33-45.2-44.3-90.9-23.6-128c20.2-36.3 62.5-49.3 115.2-43.2C179.6 32.7 213.2 0 256 0s76.4 32.7 98.4 84.8c52.7-6.1 95 6.8 115.2 43.2c20.7 37.1 9.4 82.8-23.6 128zm-65.8 67.4c-1.7 14.2-3.9 28-6.7 41.2c31.8 1.4 38.6-8.7 40.2-11.7c2.3-4.2 7-17.9-11.9-48.1c-6.8 6.3-14 12.5-21.6 18.6zm-6.7-175.9c2.8 13.1 5 26.9 6.7 41.2c7.6 6.1 14.8 12.3 21.6 18.6c18.9-30.2 14.2-44 11.9-48.1c-1.6-2.9-8.4-13-40.2-11.7zM290.9 99.7C274.1 65.9 259.9 64 256 64s-18.1 1.9-34.9 35.7c11.4 3.9 23.1 8.4 34.9 13.5c11.8-5.1 23.4-9.7 34.9-13.5zm-159 88.9c1.7-14.3 3.9-28 6.7-41.2c-31.8-1.4-38.6 8.7-40.2 11.7c-2.3 4.2-7 17.9 11.9 48.1c6.8-6.3 14-12.5 21.6-18.6zM110.2 304.8C91.4 335 96 348.7 98.3 352.9c1.6 2.9 8.4 13 40.2 11.7c-2.8-13.1-5-26.9-6.7-41.2c-7.6-6.1-14.8-12.3-21.6-18.6zM336 256a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zm-80-32a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"
+    }), new Tuple("bath", {
+      box: "0 0 512 512",
+      path: "M96 77.3c0-7.3 5.9-13.3 13.3-13.3c3.5 0 6.9 1.4 9.4 3.9l14.9 14.9C130 91.8 128 101.7 128 112c0 19.9 7.2 38 19.2 52c-5.3 9.2-4 21.1 3.8 29c9.4 9.4 24.6 9.4 33.9 0L289 89c9.4-9.4 9.4-24.6 0-33.9c-7.9-7.9-19.8-9.1-29-3.8C246 39.2 227.9 32 208 32c-10.3 0-20.2 2-29.2 5.5L163.9 22.6C149.4 8.1 129.7 0 109.3 0C66.6 0 32 34.6 32 77.3V256c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H96V77.3zM32 352v16c0 28.4 12.4 54 32 71.6V480c0 17.7 14.3 32 32 32s32-14.3 32-32V464H384v16c0 17.7 14.3 32 32 32s32-14.3 32-32V439.6c19.6-17.6 32-43.1 32-71.6V352H32z"
+    }), new Tuple("bell", {
+      box: "0 0 448 512",
+      path: "M224 0c-17.7 0-32 14.3-32 32V51.2C119 66 64 130.6 64 208v18.8c0 47-17.3 92.4-48.5 127.6l-7.4 8.3c-8.4 9.4-10.4 22.9-5.3 34.4S19.4 416 32 416H416c12.6 0 24-7.4 29.2-18.9s3.1-25-5.3-34.4l-7.4-8.3C401.3 319.2 384 273.9 384 226.8V208c0-77.4-55-142-128-156.8V32c0-17.7-14.3-32-32-32zm45.3 493.3c12-12 18.7-28.3 18.7-45.3H224 160c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7z"
+    }), new Tuple("bicycle", {
+      box: "0 0 640 512",
+      path: "M312 32c-13.3 0-24 10.7-24 24s10.7 24 24 24h25.7l34.6 64H222.9l-27.4-38C191 99.7 183.7 96 176 96H120c-13.3 0-24 10.7-24 24s10.7 24 24 24h43.7l22.1 30.7-26.6 53.1c-10-2.5-20.5-3.8-31.2-3.8C57.3 224 0 281.3 0 352s57.3 128 128 128c65.3 0 119.1-48.9 127-112h49c8.5 0 16.3-4.5 20.7-11.8l84.8-143.5 21.7 40.1C402.4 276.3 384 312 384 352c0 70.7 57.3 128 128 128s128-57.3 128-128s-57.3-128-128-128c-13.5 0-26.5 2.1-38.7 6L375.4 48.8C369.8 38.4 359 32 347.2 32H312zM458.6 303.7l32.3 59.7c6.3 11.7 20.9 16 32.5 9.7s16-20.9 9.7-32.5l-32.3-59.7c3.6-.6 7.4-.9 11.2-.9c39.8 0 72 32.2 72 72s-32.2 72-72 72s-72-32.2-72-72c0-18.6 7-35.5 18.6-48.3zM133.2 368h65c-7.3 32.1-36 56-70.2 56c-39.8 0-72-32.2-72-72s32.2-72 72-72c1.7 0 3.4 .1 5.1 .2l-24.2 48.5c-9 18.1 4.1 39.4 24.3 39.4zm33.7-48l50.7-101.3 72.9 101.2-.1 .1H166.8zm90.6-128H365.9L317 274.8 257.4 192z"
+    }), new Tuple("bolt", {
+      box: "0 0 448 512",
+      path: "M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288H175.5L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-30-20.7H272.5L349.4 44.6z"
+    }), new Tuple("bomb", {
+      box: "0 0 512 512",
+      path: "M459.1 52.4L442.6 6.5C440.7 2.6 436.5 0 432.1 0s-8.5 2.6-10.4 6.5L405.2 52.4l-46 16.8c-4.3 1.6-7.3 5.9-7.2 10.4c0 4.5 3 8.7 7.2 10.2l45.7 16.8 16.8 45.8c1.5 4.4 5.8 7.5 10.4 7.5s8.9-3.1 10.4-7.5l16.5-45.8 45.7-16.8c4.2-1.5 7.2-5.7 7.2-10.2c0-4.6-3-8.9-7.2-10.4L459.1 52.4zm-132.4 53c-12.5-12.5-32.8-12.5-45.3 0l-2.9 2.9C256.5 100.3 232.7 96 208 96C93.1 96 0 189.1 0 304S93.1 512 208 512s208-93.1 208-208c0-24.7-4.3-48.5-12.2-70.5l2.9-2.9c12.5-12.5 12.5-32.8 0-45.3l-80-80zM200 192c-57.4 0-104 46.6-104 104v8c0 8.8-7.2 16-16 16s-16-7.2-16-16v-8c0-75.1 60.9-136 136-136h8c8.8 0 16 7.2 16 16s-7.2 16-16 16h-8z"
+    }), new Tuple("book", {
+      box: "0 0 448 512",
+      path: "M96 0C43 0 0 43 0 96V416c0 53 43 96 96 96H384h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V384c17.7 0 32-14.3 32-32V32c0-17.7-14.3-32-32-32H384 96zm0 384H352v64H96c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16H336c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16zm16 48H336c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16s7.2-16 16-16z"
+    }), new Tuple("brain", {
+      box: "0 0 512 512",
+      path: "M184 0c30.9 0 56 25.1 56 56V456c0 30.9-25.1 56-56 56c-28.9 0-52.7-21.9-55.7-50.1c-5.2 1.4-10.7 2.1-16.3 2.1c-35.3 0-64-28.7-64-64c0-7.4 1.3-14.6 3.6-21.2C21.4 367.4 0 338.2 0 304c0-31.9 18.7-59.5 45.8-72.3C37.1 220.8 32 207 32 192c0-30.7 21.6-56.3 50.4-62.6C80.8 123.9 80 118 80 112c0-29.9 20.6-55.1 48.3-62.1C131.3 21.9 155.1 0 184 0zM328 0c28.9 0 52.6 21.9 55.7 49.9c27.8 7 48.3 32.1 48.3 62.1c0 6-.8 11.9-2.4 17.4c28.8 6.2 50.4 31.9 50.4 62.6c0 15-5.1 28.8-13.8 39.7C493.3 244.5 512 272.1 512 304c0 34.2-21.4 63.4-51.6 74.8c2.3 6.6 3.6 13.8 3.6 21.2c0 35.3-28.7 64-64 64c-5.6 0-11.1-.7-16.3-2.1c-3 28.2-26.8 50.1-55.7 50.1c-30.9 0-56-25.1-56-56V56c0-30.9 25.1-56 56-56z"
+    }), new Tuple("bug", {
+      box: "0 0 512 512",
+      path: "M256 0c53 0 96 43 96 96v3.6c0 15.7-12.7 28.4-28.4 28.4H188.4c-15.7 0-28.4-12.7-28.4-28.4V96c0-53 43-96 96-96zM41.4 105.4c12.5-12.5 32.8-12.5 45.3 0l64 64c.7 .7 1.3 1.4 1.9 2.1c14.2-7.3 30.4-11.4 47.5-11.4H312c17.1 0 33.2 4.1 47.5 11.4c.6-.7 1.2-1.4 1.9-2.1l64-64c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3l-64 64c-.7 .7-1.4 1.3-2.1 1.9c6.2 12 10.1 25.3 11.1 39.5H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H416c0 24.6-5.5 47.8-15.4 68.6c2.2 1.3 4.2 2.9 6 4.8l64 64c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0l-63.1-63.1c-24.5 21.8-55.8 36.2-90.3 39.6V240c0-8.8-7.2-16-16-16s-16 7.2-16 16V479.2c-34.5-3.4-65.8-17.8-90.3-39.6L86.6 502.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l64-64c1.9-1.9 3.9-3.4 6-4.8C101.5 367.8 96 344.6 96 320H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H96.3c1.1-14.1 5-27.5 11.1-39.5c-.7-.6-1.4-1.2-2.1-1.9l-64-64c-12.5-12.5-12.5-32.8 0-45.3z"
+    }), new Tuple("bus", {
+      box: "0 0 576 512",
+      path: "M288 0C422.4 0 512 35.2 512 80V96l0 32c17.7 0 32 14.3 32 32v64c0 17.7-14.3 32-32 32l0 160c0 17.7-14.3 32-32 32v32c0 17.7-14.3 32-32 32H416c-17.7 0-32-14.3-32-32V448H192v32c0 17.7-14.3 32-32 32H128c-17.7 0-32-14.3-32-32l0-32c-17.7 0-32-14.3-32-32l0-160c-17.7 0-32-14.3-32-32V160c0-17.7 14.3-32 32-32h0V96h0V80C64 35.2 153.6 0 288 0zM128 160v96c0 17.7 14.3 32 32 32H272V128H160c-17.7 0-32 14.3-32 32zM304 288H416c17.7 0 32-14.3 32-32V160c0-17.7-14.3-32-32-32H304V288zM144 400a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm288 0a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM384 80c0-8.8-7.2-16-16-16H208c-8.8 0-16 7.2-16 16s7.2 16 16 16H368c8.8 0 16-7.2 16-16z"
+    }), new Tuple("car", {
+      box: "0 0 512 512",
+      path: "M135.2 117.4L109.1 192H402.9l-26.1-74.6C372.3 104.6 360.2 96 346.6 96H165.4c-13.6 0-25.7 8.6-30.2 21.4zM39.6 196.8L74.8 96.3C88.3 57.8 124.6 32 165.4 32H346.6c40.8 0 77.1 25.8 90.6 64.3l35.2 100.5c23.2 9.6 39.6 32.5 39.6 59.2V400v48c0 17.7-14.3 32-32 32H448c-17.7 0-32-14.3-32-32V400H96v48c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V400 256c0-26.7 16.4-49.6 39.6-59.2zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"
+    }), new Tuple("cat", {
+      box: "0 0 576 512",
+      path: "M320 192h17.1c22.1 38.3 63.5 64 110.9 64c11 0 21.8-1.4 32-4v4 32V480c0 17.7-14.3 32-32 32s-32-14.3-32-32V339.2L280 448h56c17.7 0 32 14.3 32 32s-14.3 32-32 32H192c-53 0-96-43-96-96V192.5c0-16.1-12-29.8-28-31.8l-7.9-1c-17.5-2.2-30-18.2-27.8-35.7s18.2-30 35.7-27.8l7.9 1c48 6 84.1 46.8 84.1 95.3v85.3c34.4-51.7 93.2-85.8 160-85.8zm160 26.5v0c-10 3.5-20.8 5.5-32 5.5c-28.4 0-54-12.4-71.6-32h0c-3.7-4.1-7-8.5-9.9-13.2C357.3 164 352 146.6 352 128v0V32 12 10.7C352 4.8 356.7 .1 362.6 0h.2c3.3 0 6.4 1.6 8.4 4.2l0 .1L384 21.3l27.2 36.3L416 64h64l4.8-6.4L512 21.3 524.8 4.3l0-.1c2-2.6 5.1-4.2 8.4-4.2h.2C539.3 .1 544 4.8 544 10.7V12 32v96c0 17.3-4.6 33.6-12.6 47.6c-11.3 19.8-29.6 35.2-51.4 42.9zM432 128a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zm48 16a16 16 0 1 0 0-32 16 16 0 1 0 0 32z"
+    }), new Tuple("cloud", {
+      box: "0 0 640 512",
+      path: "M0 336c0 79.5 64.5 144 144 144H512c70.7 0 128-57.3 128-128c0-61.9-44-113.6-102.4-125.4c4.1-10.7 6.4-22.4 6.4-34.6c0-53-43-96-96-96c-19.7 0-38.1 6-53.3 16.2C367 64.2 315.3 32 256 32C167.6 32 96 103.6 96 192c0 2.7 .1 5.4 .2 8.1C40.2 219.8 0 273.2 0 336z"
+    }), new Tuple("compass", {
+      box: "0 0 512 512",
+      path: "M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm50.7-186.9L162.4 380.6c-19.4 7.5-38.5-11.6-31-31l55.5-144.3c3.3-8.5 9.9-15.1 18.4-18.4l144.3-55.5c19.4-7.5 38.5 11.6 31 31L325.1 306.7c-3.2 8.5-9.9 15.1-18.4 18.4zM288 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"
+    }), new Tuple("cow", {
+      box: "0 0 640 512",
+      path: "M96 224v32V416c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V327.8c9.9 6.6 20.6 12 32 16.1V368c0 8.8 7.2 16 16 16s16-7.2 16-16V351.1c5.3 .6 10.6 .9 16 .9s10.7-.3 16-.9V368c0 8.8 7.2 16 16 16s16-7.2 16-16V343.8c11.4-4 22.1-9.4 32-16.1V416c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V256l32 32v49.5c0 9.5 2.8 18.7 8.1 26.6L530 427c8.8 13.1 23.5 21 39.3 21c22.5 0 41.9-15.9 46.3-38l20.3-101.6c2.6-13-.3-26.5-8-37.3l-3.9-5.5V184c0-13.3-10.7-24-24-24s-24 10.7-24 24v14.4l-52.9-74.1C496 86.5 452.4 64 405.9 64H272 256 192 144C77.7 64 24 117.7 24 184v54C9.4 249.8 0 267.8 0 288v17.6c0 8 6.4 14.4 14.4 14.4C46.2 320 72 294.2 72 262.4V256 224 184c0-24.3 12.1-45.8 30.5-58.9C98.3 135.9 96 147.7 96 160v64zM560 336a16 16 0 1 1 32 0 16 16 0 1 1 -32 0zM166.6 166.6c-4.2-4.2-6.6-10-6.6-16c0-12.5 10.1-22.6 22.6-22.6H361.4c12.5 0 22.6 10.1 22.6 22.6c0 6-2.4 11.8-6.6 16l-23.4 23.4C332.2 211.8 302.7 224 272 224s-60.2-12.2-81.9-33.9l-23.4-23.4z"
+    }), new Tuple("crow", {
+      box: "0 0 640 512",
+      path: "M456 0c-48.6 0-88 39.4-88 88v29.2L12.5 390.6c-14 10.8-16.6 30.9-5.9 44.9s30.9 16.6 44.9 5.9L126.1 384H259.2l46.6 113.1c5 12.3 19.1 18.1 31.3 13.1s18.1-19.1 13.1-31.3L311.1 384H352c1.1 0 2.1 0 3.2 0l46.6 113.2c5 12.3 19.1 18.1 31.3 13.1s18.1-19.1 13.1-31.3l-42-102C484.9 354.1 544 280 544 192V128v-8l80.5-20.1c8.6-2.1 13.8-10.8 11.6-19.4C629 52 603.4 32 574 32H523.9C507.7 12.5 483.3 0 456 0zm0 64a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"
+    }), new Tuple("crown", {
+      box: "0 0 576 512",
+      path: "M309 106c11.4-7 19-19.7 19-34c0-22.1-17.9-40-40-40s-40 17.9-40 40c0 14.4 7.6 27 19 34L209.7 220.6c-9.1 18.2-32.7 23.4-48.6 10.7L72 160c5-6.7 8-15 8-24c0-22.1-17.9-40-40-40S0 113.9 0 136s17.9 40 40 40c.2 0 .5 0 .7 0L86.4 427.4c5.5 30.4 32 52.6 63 52.6H426.6c30.9 0 57.4-22.1 63-52.6L535.3 176c.2 0 .5 0 .7 0c22.1 0 40-17.9 40-40s-17.9-40-40-40s-40 17.9-40 40c0 9 3 17.3 8 24l-89.1 71.3c-15.9 12.7-39.5 7.5-48.6-10.7L309 106z"
+    }), new Tuple("cube", {
+      box: "0 0 512 512",
+      path: "M234.5 5.7c13.9-5 29.1-5 43.1 0l192 68.6C495 83.4 512 107.5 512 134.6V377.4c0 27-17 51.2-42.5 60.3l-192 68.6c-13.9 5-29.1 5-43.1 0l-192-68.6C17 428.6 0 404.5 0 377.4V134.6c0-27 17-51.2 42.5-60.3l192-68.6zM256 66L82.3 128 256 190l173.7-62L256 66zm32 368.6l160-57.1v-188L288 246.6v188z"
+    }), new Tuple("dice", {
+      box: "0 0 640 512",
+      path: "M274.9 34.3c-28.1-28.1-73.7-28.1-101.8 0L34.3 173.1c-28.1 28.1-28.1 73.7 0 101.8L173.1 413.7c28.1 28.1 73.7 28.1 101.8 0L413.7 274.9c28.1-28.1 28.1-73.7 0-101.8L274.9 34.3zM200 224a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM96 200a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM224 376a24 24 0 1 1 0-48 24 24 0 1 1 0 48zM352 200a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM224 120a24 24 0 1 1 0-48 24 24 0 1 1 0 48zm96 328c0 35.3 28.7 64 64 64H576c35.3 0 64-28.7 64-64V256c0-35.3-28.7-64-64-64H461.7c11.6 36 3.1 77-25.4 105.5L320 413.8V448zM480 328a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"
+    }), new Tuple("dog", {
+      box: "0 0 576 512",
+      path: "M309.6 158.5L332.7 19.8C334.6 8.4 344.5 0 356.1 0c7.5 0 14.5 3.5 19 9.5L392 32h52.1c12.7 0 24.9 5.1 33.9 14.1L496 64h56c13.3 0 24 10.7 24 24v24c0 44.2-35.8 80-80 80H464 448 426.7l-5.1 30.5-112-64zM416 256.1L416 480c0 17.7-14.3 32-32 32H352c-17.7 0-32-14.3-32-32V364.8c-24 12.3-51.2 19.2-80 19.2s-56-6.9-80-19.2V480c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V249.8c-28.8-10.9-51.4-35.3-59.2-66.5L1 167.8c-4.3-17.1 6.1-34.5 23.3-38.8s34.5 6.1 38.8 23.3l3.9 15.5C70.5 182 83.3 192 98 192h30 16H303.8L416 256.1zM464 80a16 16 0 1 0 -32 0 16 16 0 1 0 32 0z"
+    }), new Tuple("dove", {
+      box: "0 0 512 512",
+      path: "M160.8 96.5c14 17 31 30.9 49.5 42.2c25.9 15.8 53.7 25.9 77.7 31.6V138.8C265.8 108.5 250 71.5 248.6 28c-.4-11.3-7.5-21.5-18.4-24.4c-7.6-2-15.8-.2-21 5.8c-13.3 15.4-32.7 44.6-48.4 87.2zM320 144v30.6l0 0v1.3l0 0 0 32.1c-60.8-5.1-185-43.8-219.3-157.2C97.4 40 87.9 32 76.6 32c-7.9 0-15.3 3.9-18.8 11C46.8 65.9 32 112.1 32 176c0 116.9 80.1 180.5 118.4 202.8L11.8 416.6C6.7 418 2.6 421.8 .9 426.8s-.8 10.6 2.3 14.8C21.7 466.2 77.3 512 160 512c3.6 0 7.2-1.2 10-3.5L245.6 448H320c88.4 0 160-71.6 160-160V128l29.9-44.9c1.3-2 2.1-4.4 2.1-6.8c0-6.8-5.5-12.3-12.3-12.3H400c-44.2 0-80 35.8-80 80zm80-16a16 16 0 1 1 0 32 16 16 0 1 1 0-32z"
+    }), new Tuple("dragon", {
+      box: "0 0 640 512",
+      path: "M352 124.5l-51.9-13c-6.5-1.6-11.3-7.1-12-13.8s2.8-13.1 8.7-16.1l40.8-20.4L294.4 28.8c-5.5-4.1-7.8-11.3-5.6-17.9S297.1 0 304 0H416h32 16c30.2 0 58.7 14.2 76.8 38.4l57.6 76.8c6.2 8.3 9.6 18.4 9.6 28.8c0 26.5-21.5 48-48 48H538.5c-17 0-33.3-6.7-45.3-18.7L480 160H448v21.5c0 24.8 12.8 47.9 33.8 61.1l106.6 66.6c32.1 20.1 51.6 55.2 51.6 93.1C640 462.9 590.9 512 530.2 512H496 432 32.3c-3.3 0-6.6-.4-9.6-1.4C13.5 507.8 6 501 2.4 492.1C1 488.7 .2 485.2 0 481.4c-.2-3.7 .3-7.3 1.3-10.7c2.8-9.2 9.6-16.7 18.6-20.4c3-1.2 6.2-2 9.5-2.2L433.3 412c8.3-.7 14.7-7.7 14.7-16.1c0-4.3-1.7-8.4-4.7-11.4l-44.4-44.4c-30-30-46.9-70.7-46.9-113.1V181.5v-57zM512 72.3c0-.1 0-.2 0-.3s0-.2 0-.3v.6zm-1.3 7.4L464.3 68.1c-.2 1.3-.3 2.6-.3 3.9c0 13.3 10.7 24 24 24c10.6 0 19.5-6.8 22.7-16.3zM130.9 116.5c16.3-14.5 40.4-16.2 58.5-4.1l130.6 87V227c0 32.8 8.4 64.8 24 93H112c-6.7 0-12.7-4.2-15-10.4s-.5-13.3 4.6-17.7L171 232.3 18.4 255.8c-7 1.1-13.9-2.6-16.9-9s-1.5-14.1 3.8-18.8L130.9 116.5z"
+    }), new Tuple("drum", {
+      box: "0 0 512 512",
+      path: "M501.2 76.1c11.1-7.3 14.2-22.1 6.9-33.2s-22.1-14.2-33.2-6.9L370.2 104.5C335.8 98.7 297 96 256 96C114.6 96 0 128 0 208V368c0 31.3 27.4 58.8 72 78.7V344c0-13.3 10.7-24 24-24s24 10.7 24 24V463.4c33 8.9 71.1 14.5 112 16.1V376c0-13.3 10.7-24 24-24s24 10.7 24 24V479.5c40.9-1.6 79-7.2 112-16.1V344c0-13.3 10.7-24 24-24s24 10.7 24 24V446.7c44.6-19.9 72-47.4 72-78.7V208c0-41.1-30.2-69.5-78.8-87.4l67.9-44.5zM307.4 145.6l-64.6 42.3c-11.1 7.3-14.2 22.1-6.9 33.2s22.1 14.2 33.2 6.9l111.1-72.8c14.7 3.2 27.9 7 39.4 11.5C458.4 181.8 464 197.4 464 208c0 .8-2.7 17.2-46 35.9C379.1 260.7 322 272 256 272s-123.1-11.3-162-28.1C50.7 225.2 48 208.8 48 208c0-10.6 5.6-26.2 44.4-41.3C130.6 151.9 187.8 144 256 144c18 0 35.1 .5 51.4 1.6z"
+    }), new Tuple("eye", {
+      box: "0 0 576 512",
+      path: "M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"
+    }), new Tuple("feather", {
+      box: "0 0 512 512",
+      path: "M278.5 215.6L23 471c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l57-57h68c49.7 0 97.9-14.4 139-41c11.1-7.2 5.5-23-7.8-23c-5.1 0-9.2-4.1-9.2-9.2c0-4.1 2.7-7.6 6.5-8.8l81-24.3c2.5-.8 4.8-2.1 6.7-4l22.4-22.4c10.1-10.1 2.9-27.3-11.3-27.3l-32.2 0c-5.1 0-9.2-4.1-9.2-9.2c0-4.1 2.7-7.6 6.5-8.8l112-33.6c4-1.2 7.4-3.9 9.3-7.7C506.4 207.6 512 184.1 512 160c0-41-16.3-80.3-45.3-109.3l-5.5-5.5C432.3 16.3 393 0 352 0s-80.3 16.3-109.3 45.3L139 149C91 197 64 262.1 64 330v55.3L253.6 195.8c6.2-6.2 16.4-6.2 22.6 0c5.4 5.4 6.1 13.6 2.2 19.8z"
+    }), new Tuple("fire", {
+      box: "0 0 448 512",
+      path: "M159.3 5.4c7.8-7.3 19.9-7.2 27.7 .1c27.6 25.9 53.5 53.8 77.7 84c11-14.4 23.5-30.1 37-42.9c7.9-7.4 20.1-7.4 28 .1c34.6 33 63.9 76.6 84.5 118c20.3 40.8 33.8 82.5 33.8 111.9C448 404.2 348.2 512 224 512C98.4 512 0 404.1 0 276.5c0-38.4 17.8-85.3 45.4-131.7C73.3 97.7 112.7 48.6 159.3 5.4zM225.7 416c25.3 0 47.7-7 68.8-21c42.1-29.4 53.4-88.2 28.1-134.4c-4.5-9-16-9.6-22.5-2l-25.2 29.3c-6.6 7.6-18.5 7.4-24.7-.5c-16.5-21-46-58.5-62.8-79.8c-6.3-8-18.3-8.1-24.7-.1c-33.8 42.5-50.8 69.3-50.8 99.4C112 375.4 162.6 416 225.7 416z"
+    }), new Tuple("fish", {
+      box: "0 0 576 512",
+      path: "M180.5 141.5C219.7 108.5 272.6 80 336 80s116.3 28.5 155.5 61.5c39.1 33 66.9 72.4 81 99.8c4.7 9.2 4.7 20.1 0 29.3c-14.1 27.4-41.9 66.8-81 99.8C452.3 403.5 399.4 432 336 432s-116.3-28.5-155.5-61.5c-16.2-13.7-30.5-28.5-42.7-43.1L48.1 379.6c-12.5 7.3-28.4 5.3-38.7-4.9S-3 348.7 4.2 336.1L50 256 4.2 175.9c-7.2-12.6-5-28.4 5.3-38.6s26.1-12.2 38.7-4.9l89.7 52.3c12.2-14.6 26.5-29.4 42.7-43.1zM448 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"
+    }), new Tuple("flask", {
+      box: "0 0 448 512",
+      path: "M288 0H160 128C110.3 0 96 14.3 96 32s14.3 32 32 32V196.8c0 11.8-3.3 23.5-9.5 33.5L10.3 406.2C3.6 417.2 0 429.7 0 442.6C0 480.9 31.1 512 69.4 512H378.6c38.3 0 69.4-31.1 69.4-69.4c0-12.8-3.6-25.4-10.3-36.4L329.5 230.4c-6.2-10.1-9.5-21.7-9.5-33.5V64c17.7 0 32-14.3 32-32s-14.3-32-32-32H288zM192 196.8V64h64V196.8c0 23.7 6.6 46.9 19 67.1L309.5 320h-171L173 263.9c12.4-20.2 19-43.4 19-67.1z"
+    }), new Tuple("frog", {
+      box: "0 0 576 512",
+      path: "M368 32c41.7 0 75.9 31.8 79.7 72.5l85.6 26.3c25.4 7.8 42.8 31.3 42.8 57.9c0 21.8-11.7 41.9-30.7 52.7L400.8 323.5 493.3 416H544c17.7 0 32 14.3 32 32s-14.3 32-32 32H480c-8.5 0-16.6-3.4-22.6-9.4L346.9 360.2c11.7-36 3.2-77.1-25.4-105.7c-40.6-40.6-106.3-40.6-146.9-.1L101 324.4c-6.4 6.1-6.7 16.2-.6 22.6s16.2 6.6 22.6 .6l73.8-70.2 .1-.1 .1-.1c3.5-3.5 7.3-6.6 11.3-9.2c27.9-18.5 65.9-15.4 90.5 9.2c24.7 24.7 27.7 62.9 9 90.9c-2.6 3.8-5.6 7.5-9 10.9L261.8 416H352c17.7 0 32 14.3 32 32s-14.3 32-32 32H64c-35.3 0-64-28.7-64-64C0 249.6 127 112.9 289.3 97.5C296.2 60.2 328.8 32 368 32zm0 104a24 24 0 1 0 0-48 24 24 0 1 0 0 48z"
+    }), new Tuple("gear", {
+      box: "0 0 512 512",
+      path: "M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"
+    }), new Tuple("gem", {
+      box: "0 0 512 512",
+      path: "M116.7 33.8c4.5-6.1 11.7-9.8 19.3-9.8H376c7.6 0 14.8 3.6 19.3 9.8l112 152c6.8 9.2 6.1 21.9-1.5 30.4l-232 256c-4.5 5-11 7.9-17.8 7.9s-13.2-2.9-17.8-7.9l-232-256c-7.7-8.5-8.3-21.2-1.5-30.4l112-152zm38.5 39.8c-3.3 2.5-4.2 7-2.1 10.5l57.4 95.6L63.3 192c-4.1 .3-7.3 3.8-7.3 8s3.2 7.6 7.3 8l192 16c.4 0 .9 0 1.3 0l192-16c4.1-.3 7.3-3.8 7.3-8s-3.2-7.6-7.3-8L301.5 179.8l57.4-95.6c2.1-3.5 1.2-8.1-2.1-10.5s-7.9-2-10.7 1L256 172.2 165.9 74.6c-2.8-3-7.4-3.4-10.7-1z"
+    }), new Tuple("ghost", {
+      box: "0 0 384 512",
+      path: "M40.1 467.1l-11.2 9c-3.2 2.5-7.1 3.9-11.1 3.9C8 480 0 472 0 462.2V192C0 86 86 0 192 0S384 86 384 192V462.2c0 9.8-8 17.8-17.8 17.8c-4 0-7.9-1.4-11.1-3.9l-11.2-9c-13.4-10.7-32.8-9-44.1 3.9L269.3 506c-3.3 3.8-8.2 6-13.3 6s-9.9-2.2-13.3-6l-26.6-30.5c-12.7-14.6-35.4-14.6-48.2 0L141.3 506c-3.3 3.8-8.2 6-13.3 6s-9.9-2.2-13.3-6L84.2 471c-11.3-12.9-30.7-14.6-44.1-3.9zM160 192a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm96 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"
+    }), new Tuple("guitar", {
+      box: "0 0 512 512",
+      path: "M465 7c-9.4-9.4-24.6-9.4-33.9 0L383 55c-2.4 2.4-4.3 5.3-5.5 8.5l-15.4 41-77.5 77.6c-45.1-29.4-99.3-30.2-131 1.6c-11 11-18 24.6-21.4 39.6c-3.7 16.6-19.1 30.7-36.1 31.6c-25.6 1.3-49.3 10.7-67.3 28.6C-16 328.4-7.6 409.4 47.5 464.5s136.1 63.5 180.9 18.7c17.9-17.9 27.4-41.7 28.6-67.3c.9-17 15-32.3 31.6-36.1c15-3.4 28.6-10.5 39.6-21.4c31.8-31.8 31-85.9 1.6-131l77.6-77.6 41-15.4c3.2-1.2 6.1-3.1 8.5-5.5l48-48c9.4-9.4 9.4-24.6 0-33.9L465 7zM208 256a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"
+    }), new Tuple("hammer", {
+      box: "0 0 576 512",
+      path: "M413.5 237.5c-28.2 4.8-58.2-3.6-80-25.4l-38.1-38.1C280.4 159 272 138.8 272 117.6V105.5L192.3 62c-5.3-2.9-8.6-8.6-8.3-14.7s3.9-11.5 9.5-14l47.2-21C259.1 4.2 279 0 299.2 0h18.1c36.7 0 72 14 98.7 39.1l44.6 42c24.2 22.8 33.2 55.7 26.6 86L503 183l8-8c9.4-9.4 24.6-9.4 33.9 0l24 24c9.4 9.4 9.4 24.6 0 33.9l-88 88c-9.4 9.4-24.6 9.4-33.9 0l-24-24c-9.4-9.4-9.4-24.6 0-33.9l8-8-17.5-17.5zM27.4 377.1L260.9 182.6c3.5 4.9 7.5 9.6 11.8 14l38.1 38.1c6 6 12.4 11.2 19.2 15.7L134.9 484.6c-14.5 17.4-36 27.4-58.6 27.4C34.1 512 0 477.8 0 435.7c0-22.6 10.1-44.1 27.4-58.6z"
+    }), new Tuple("heart", {
+      box: "0 0 512 512",
+      path: "M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"
+    }), new Tuple("hippo", {
+      box: "0 0 640 512",
+      path: "M407 47c9.4-9.4 24.6-9.4 33.9 0l17.2 17.2c1.9-.1 3.9-.2 5.8-.2h32c11.2 0 21.9 2.3 31.6 6.5L543 55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L564 101.9c7.6 12.2 12 26.7 12 42.1c0 10.2 7.4 18.8 16.7 23c27.9 12.5 47.3 40.5 47.3 73c0 26.2-12.6 49.4-32 64v32c0 8.8-7.2 16-16 16H560c-8.8 0-16-7.2-16-16V320H480v16c0 8.8-7.2 16-16 16H432c-8.8 0-16-7.2-16-16V318.4c-11.8-2.4-22.7-7.4-32-14.4c-1.5-1.1-2.9-2.3-4.3-3.5c-17-14.7-27.7-36.4-27.7-60.5c0-8.8-7.2-16-16-16s-16 7.2-16 16c0 44.7 26.2 83.2 64 101.2V352c0 17.7 14.3 32 32 32h32v64c0 17.7-14.3 32-32 32H352c-17.7 0-32-14.3-32-32V372c-19.8 7.7-41.4 12-64 12s-44.2-4.3-64-12v76c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V329.1L45.9 369.7c-5.4 12.1-19.6 17.6-31.7 12.2S-3.3 362.4 2.1 350.3L24 300.9c5.3-11.9 8-24.7 8-37.7C32 155.7 117.2 68 223.8 64.1l.2-.1h7.2H256h32c41.7 0 83.4 12.1 117.2 25.7c1.7-1.8 3.5-3.6 5.3-5.2L407 81c-9.4-9.4-9.4-24.6 0-33.9zm73 185a24 24 0 1 0 -48 0 24 24 0 1 0 48 0zm88 24a24 24 0 1 0 0-48 24 24 0 1 0 0 48zM480 144a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zm48 16a16 16 0 1 0 0-32 16 16 0 1 0 0 32z"
+    }), new Tuple("horse", {
+      box: "0 0 576 512",
+      path: "M448 238.1V160h16l9.8 19.6c12.5 25.1 42.2 36.4 68.3 26c20.5-8.2 33.9-28 33.9-50.1V80c0-19.1-8.4-36.3-21.7-48H560c8.8 0 16-7.2 16-16s-7.2-16-16-16H480 448C377.3 0 320 57.3 320 128H224 203.2 148.8c-30.7 0-57.6 16.3-72.5 40.8C33.2 174.5 0 211.4 0 256v56c0 13.3 10.7 24 24 24s24-10.7 24-24V256c0-13.4 6.6-25.2 16.7-32.5c1.6 13 6.3 25.4 13.6 36.4l28.2 42.4c8.3 12.4 6.4 28.7-1.2 41.6c-16.5 28-20.6 62.2-10 93.9l17.5 52.4c4.4 13.1 16.6 21.9 30.4 21.9h33.7c21.8 0 37.3-21.4 30.4-42.1l-20.8-62.5c-2.1-6.4-.5-13.4 4.3-18.2l12.7-12.7c13.2-13.2 20.6-31.1 20.6-49.7c0-2.3-.1-4.6-.3-6.9l84 24c4.1 1.2 8.2 2.1 12.3 2.8V480c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V315.7c19.2-19.2 31.5-45.7 32-75.7h0v-1.9zM496 64a16 16 0 1 1 0 32 16 16 0 1 1 0-32z"
+    }), new Tuple("key", {
+      box: "0 0 512 512",
+      path: "M336 352c97.2 0 176-78.8 176-176S433.2 0 336 0S160 78.8 160 176c0 18.7 2.9 36.8 8.3 53.7L7 391c-4.5 4.5-7 10.6-7 17v80c0 13.3 10.7 24 24 24h80c13.3 0 24-10.7 24-24V448h40c13.3 0 24-10.7 24-24V384h40c6.4 0 12.5-2.5 17-7l33.3-33.3c16.9 5.4 35 8.3 53.7 8.3zM376 96a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+    }), new Tuple("leaf", {
+      box: "0 0 512 512",
+      path: "M272 96c-78.6 0-145.1 51.5-167.7 122.5c33.6-17 71.5-26.5 111.7-26.5h88c8.8 0 16 7.2 16 16s-7.2 16-16 16H288 216s0 0 0 0c-16.6 0-32.7 1.9-48.3 5.4c-25.9 5.9-49.9 16.4-71.4 30.7c0 0 0 0 0 0C38.3 298.8 0 364.9 0 440v16c0 13.3 10.7 24 24 24s24-10.7 24-24V440c0-48.7 20.7-92.5 53.8-123.2C121.6 392.3 190.3 448 272 448l1 0c132.1-.7 239-130.9 239-291.4c0-42.6-7.5-83.1-21.1-119.6c-2.6-6.9-12.7-6.6-16.2-.1C455.9 72.1 418.7 96 376 96L272 96z"
+    }), new Tuple("lock", {
+      box: "0 0 448 512",
+      path: "M144 144v48H304V144c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192V144C80 64.5 144.5 0 224 0s144 64.5 144 144v48h16c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V256c0-35.3 28.7-64 64-64H80z"
+    }), new Tuple("map", {
+      box: "0 0 576 512",
+      path: "M384 476.1L192 421.2V35.9L384 90.8V476.1zm32-1.2V88.4L543.1 37.5c15.8-6.3 32.9 5.3 32.9 22.3V394.6c0 9.8-6 18.6-15.1 22.3L416 474.8zM15.1 95.1L160 37.2V423.6L32.9 474.5C17.1 480.8 0 469.2 0 452.2V117.4c0-9.8 6-18.6 15.1-22.3z"
+    }), new Tuple("meteor", {
+      box: "0 0 512 512",
+      path: "M493.7 .9L299.4 75.6l2.3-29.3c1-12.8-12.8-21.5-24-15.1L101.3 133.4C38.6 169.7 0 236.6 0 309C0 421.1 90.9 512 203 512c72.4 0 139.4-38.6 175.7-101.3L480.8 234.3c6.5-11.1-2.2-25-15.1-24l-29.3 2.3L511.1 18.3c.6-1.5 .9-3.2 .9-4.8C512 6 506 0 498.5 0c-1.7 0-3.3 .3-4.8 .9zM192 192a128 128 0 1 1 0 256 128 128 0 1 1 0-256zm0 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm16 96a16 16 0 1 0 0-32 16 16 0 1 0 0 32z"
+    }), new Tuple("moon", {
+      box: "0 0 384 512",
+      path: "M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"
+    }), new Tuple("mountain", {
+      box: "0 0 512 512",
+      path: "M256 32c12.5 0 24.1 6.4 30.8 17L503.4 394.4c5.6 8.9 8.6 19.2 8.6 29.7c0 30.9-25 55.9-55.9 55.9H55.9C25 480 0 455 0 424.1c0-10.5 3-20.8 8.6-29.7L225.2 49c6.6-10.6 18.3-17 30.8-17zm65 192L256 120.4 176.9 246.5l18.3 24.4c6.4 8.5 19.2 8.5 25.6 0l25.6-34.1c6-8.1 15.5-12.8 25.6-12.8h49z"
+    }), new Tuple("music", {
+      box: "0 0 512 512",
+      path: "M499.1 6.3c8.1 6 12.9 15.6 12.9 25.7v72V368c0 44.2-43 80-96 80s-96-35.8-96-80s43-80 96-80c11.2 0 22 1.6 32 4.6V147L192 223.8V432c0 44.2-43 80-96 80s-96-35.8-96-80s43-80 96-80c11.2 0 22 1.6 32 4.6V200 128c0-14.1 9.3-26.6 22.8-30.7l320-96c9.7-2.9 20.2-1.1 28.3 5z"
+    }), new Tuple("plane", {
+      box: "0 0 576 512",
+      path: "M482.3 192c34.2 0 93.7 29 93.7 64c0 36-59.5 64-93.7 64l-116.6 0L265.2 495.9c-5.7 10-16.3 16.1-27.8 16.1l-56.2 0c-10.6 0-18.3-10.2-15.4-20.4l49-171.6L112 320 68.8 377.6c-3 4-7.8 6.4-12.8 6.4l-42 0c-7.8 0-14-6.3-14-14c0-1.3 .2-2.6 .5-3.9L32 256 .5 145.9c-.4-1.3-.5-2.6-.5-3.9c0-7.8 6.3-14 14-14l42 0c5 0 9.8 2.4 12.8 6.4L112 192l102.9 0-49-171.6C162.9 10.2 170.6 0 181.2 0l56.2 0c11.5 0 22.1 6.2 27.8 16.1L365.7 192l116.6 0z"
+    }), new Tuple("plug", {
+      box: "0 0 384 512",
+      path: "M96 0C78.3 0 64 14.3 64 32v96h64V32c0-17.7-14.3-32-32-32zM288 0c-17.7 0-32 14.3-32 32v96h64V32c0-17.7-14.3-32-32-32zM32 160c-17.7 0-32 14.3-32 32s14.3 32 32 32v32c0 77.4 55 142 128 156.8V480c0 17.7 14.3 32 32 32s32-14.3 32-32V412.8C297 398 352 333.4 352 256V224c17.7 0 32-14.3 32-32s-14.3-32-32-32H32z"
+    }), new Tuple("rocket", {
+      box: "0 0 512 512",
+      path: "M156.6 384.9L125.7 354c-8.5-8.5-11.5-20.8-7.7-32.2c3-8.9 7-20.5 11.8-33.8L24 288c-8.6 0-16.6-4.6-20.9-12.1s-4.2-16.7 .2-24.1l52.5-88.5c13-21.9 36.5-35.3 61.9-35.3l82.3 0c2.4-4 4.8-7.7 7.2-11.3C289.1-4.1 411.1-8.1 483.9 5.3c11.6 2.1 20.6 11.2 22.8 22.8c13.4 72.9 9.3 194.8-111.4 276.7c-3.5 2.4-7.3 4.8-11.3 7.2v82.3c0 25.4-13.4 49-35.3 61.9l-88.5 52.5c-7.4 4.4-16.6 4.5-24.1 .2s-12.1-12.2-12.1-20.9V380.8c-14.1 4.9-26.4 8.9-35.7 11.9c-11.2 3.6-23.4 .5-31.8-7.8zM384 168a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"
+    }), new Tuple("seedling", {
+      box: "0 0 512 512",
+      path: "M512 32c0 113.6-84.6 207.5-194.2 222c-7.1-53.4-30.6-101.6-65.3-139.3C290.8 46.3 364 0 448 0h32c17.7 0 32 14.3 32 32zM0 96C0 78.3 14.3 64 32 64H64c123.7 0 224 100.3 224 224v32V480c0 17.7-14.3 32-32 32s-32-14.3-32-32V320C100.3 320 0 219.7 0 96z"
+    }), new Tuple("ship", {
+      box: "0 0 576 512",
+      path: "M192 32c0-17.7 14.3-32 32-32H352c17.7 0 32 14.3 32 32V64h48c26.5 0 48 21.5 48 48V240l44.4 14.8c23.1 7.7 29.5 37.5 11.5 53.9l-101 92.6c-16.2 9.4-34.7 15.1-50.9 15.1c-19.6 0-40.8-7.7-59.2-20.3c-22.1-15.5-51.6-15.5-73.7 0c-17.1 11.8-38 20.3-59.2 20.3c-16.2 0-34.7-5.7-50.9-15.1l-101-92.6c-18-16.5-11.6-46.2 11.5-53.9L96 240V112c0-26.5 21.5-48 48-48h48V32zM160 218.7l107.8-35.9c13.1-4.4 27.3-4.4 40.5 0L416 218.7V128H160v90.7zM306.5 421.9C329 437.4 356.5 448 384 448c26.9 0 55.4-10.8 77.4-26.1l0 0c11.9-8.5 28.1-7.8 39.2 1.7c14.4 11.9 32.5 21 50.6 25.2c17.2 4 27.9 21.2 23.9 38.4s-21.2 27.9-38.4 23.9c-24.5-5.7-44.9-16.5-58.2-25C449.5 501.7 417 512 384 512c-31.9 0-60.6-9.9-80.4-18.9c-5.8-2.7-11.1-5.3-15.6-7.7c-4.5 2.4-9.7 5.1-15.6 7.7c-19.8 9-48.5 18.9-80.4 18.9c-33 0-65.5-10.3-94.5-25.8c-13.4 8.4-33.7 19.3-58.2 25c-17.2 4-34.4-6.7-38.4-23.9s6.7-34.4 23.9-38.4c18.1-4.2 36.2-13.3 50.6-25.2c11.1-9.4 27.3-10.1 39.2-1.7l0 0C136.7 437.2 165.1 448 192 448c27.5 0 55-10.6 77.5-26.1c11.1-7.9 25.9-7.9 37 0z"
+    }), new Tuple("skull", {
+      box: "0 0 512 512",
+      path: "M416 398.9c58.5-41.1 96-104.1 96-174.9C512 100.3 397.4 0 256 0S0 100.3 0 224c0 70.7 37.5 133.8 96 174.9c0 .4 0 .7 0 1.1v64c0 26.5 21.5 48 48 48h48V464c0-8.8 7.2-16 16-16s16 7.2 16 16v48h64V464c0-8.8 7.2-16 16-16s16 7.2 16 16v48h48c26.5 0 48-21.5 48-48V400c0-.4 0-.7 0-1.1zM96 256a64 64 0 1 1 128 0A64 64 0 1 1 96 256zm256-64a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"
+    }), new Tuple("snowflake", {
+      box: "0 0 448 512",
+      path: "M224 0c17.7 0 32 14.3 32 32V62.1l15-15c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-49 49v70.3l61.4-35.8 17.7-66.1c3.4-12.8 16.6-20.4 29.4-17s20.4 16.6 17 29.4l-5.2 19.3 23.6-13.8c15.3-8.9 34.9-3.7 43.8 11.5s3.8 34.9-11.5 43.8l-25.3 14.8 21.7 5.8c12.8 3.4 20.4 16.6 17 29.4s-16.6 20.4-29.4 17l-67.7-18.1L287.5 256l60.9 35.5 67.7-18.1c12.8-3.4 26 4.2 29.4 17s-4.2 26-17 29.4l-21.7 5.8 25.3 14.8c15.3 8.9 20.4 28.5 11.5 43.8s-28.5 20.4-43.8 11.5l-23.6-13.8 5.2 19.3c3.4 12.8-4.2 26-17 29.4s-26-4.2-29.4-17l-17.7-66.1L256 311.7v70.3l49 49c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-15-15V480c0 17.7-14.3 32-32 32s-32-14.3-32-32V449.9l-15 15c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l49-49V311.7l-61.4 35.8-17.7 66.1c-3.4 12.8-16.6 20.4-29.4 17s-20.4-16.6-17-29.4l5.2-19.3L48.1 395.6c-15.3 8.9-34.9 3.7-43.8-11.5s-3.7-34.9 11.5-43.8l25.3-14.8-21.7-5.8c-12.8-3.4-20.4-16.6-17-29.4s16.6-20.4 29.4-17l67.7 18.1L160.5 256 99.6 220.5 31.9 238.6c-12.8 3.4-26-4.2-29.4-17s4.2-26 17-29.4l21.7-5.8L15.9 171.6C.6 162.7-4.5 143.1 4.4 127.9s28.5-20.4 43.8-11.5l23.6 13.8-5.2-19.3c-3.4-12.8 4.2-26 17-29.4s26 4.2 29.4 17l17.7 66.1L192 200.3V129.9L143 81c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l15 15V32c0-17.7 14.3-32 32-32z"
+    }), new Tuple("spa", {
+      box: "0 0 576 512",
+      path: "M183.1 235.3c33.7 20.7 62.9 48.1 85.8 80.5c7 9.9 13.4 20.3 19.1 31c5.7-10.8 12.1-21.1 19.1-31c22.9-32.4 52.1-59.8 85.8-80.5C437.6 207.8 490.1 192 546 192h9.9c11.1 0 20.1 9 20.1 20.1C576 360.1 456.1 480 308.1 480H288 267.9C119.9 480 0 360.1 0 212.1C0 201 9 192 20.1 192H30c55.9 0 108.4 15.8 153.1 43.3zM301.5 37.6c15.7 16.9 61.1 71.8 84.4 164.6c-38 21.6-71.4 50.8-97.9 85.6c-26.5-34.8-59.9-63.9-97.9-85.6c23.2-92.8 68.6-147.7 84.4-164.6C278 33.9 282.9 32 288 32s10 1.9 13.5 5.6z"
+    }), new Tuple("spider", {
+      box: "0 0 512 512",
+      path: "M158.4 32.6c4.8-12.4-1.4-26.3-13.8-31s-26.3 1.4-31 13.8L81.1 100c-7.9 20.7-3 44.1 12.7 59.7l57.4 57.4L70.8 190.3c-2.4-.8-4.3-2.7-5.1-5.1L46.8 128.4C42.6 115.8 29 109 16.4 113.2S-3 131 1.2 143.6l18.9 56.8c5.6 16.7 18.7 29.8 35.4 35.4L116.1 256 55.6 276.2c-16.7 5.6-29.8 18.7-35.4 35.4L1.2 368.4C-3 381 3.8 394.6 16.4 398.8s26.2-2.6 30.4-15.2l18.9-56.8c.8-2.4 2.7-4.3 5.1-5.1l80.4-26.8L93.7 352.3C78.1 368 73.1 391.4 81.1 412l32.5 84.6c4.8 12.4 18.6 18.5 31 13.8s18.5-18.6 13.8-31l-32.5-84.6c-1.1-3-.4-6.3 1.8-8.5L160 353.9c1 52.1 43.6 94.1 96 94.1s95-41.9 96-94.1l32.3 32.3c2.2 2.2 2.9 5.6 1.8 8.5l-32.5 84.6c-4.8 12.4 1.4 26.3 13.8 31s26.3-1.4 31-13.8L430.9 412c7.9-20.7 3-44.1-12.7-59.7l-57.4-57.4 80.4 26.8c2.4 .8 4.3 2.7 5.1 5.1l18.9 56.8c4.2 12.6 17.8 19.4 30.4 15.2s19.4-17.8 15.2-30.4l-18.9-56.8c-5.6-16.7-18.7-29.8-35.4-35.4L395.9 256l60.5-20.2c16.7-5.6 29.8-18.7 35.4-35.4l18.9-56.8c4.2-12.6-2.6-26.2-15.2-30.4s-26.2 2.6-30.4 15.2l-18.9 56.8c-.8 2.4-2.7 4.3-5.1 5.1l-80.4 26.8 57.4-57.4c15.6-15.6 20.6-39 12.7-59.7L398.4 15.4C393.6 3 379.8-3.2 367.4 1.6s-18.5 18.6-13.8 31l32.5 84.6c1.1 3 .4 6.3-1.8 8.5L336 174.1V160c0-31.8-18.6-59.3-45.5-72.2c-9.1-4.4-18.5 3.3-18.5 13.4V112c0 8.8-7.2 16-16 16s-16-7.2-16-16V101.2c0-10.1-9.4-17.7-18.5-13.4C194.6 100.7 176 128.2 176 160v14.1l-48.3-48.3c-2.2-2.2-2.9-5.6-1.8-8.5l32.5-84.6z"
+    }), new Tuple("star", {
+      box: "0 0 576 512",
+      path: "M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"
+    }), new Tuple("sun", {
+      box: "0 0 512 512",
+      path: "M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"
+    }), new Tuple("tornado", {
+      box: "0 0 448 512",
+      path: "M0 32V45.6C0 62.7 1.7 79.6 5 96H357.8c3.2-6.9 7.5-13.3 13-18.8l38.6-38.6c4.2-4.2 6.6-10 6.6-16C416 10.1 405.9 0 393.4 0H32C14.3 0 0 14.3 0 32zm352.2 96H13.6c12.2 35.9 32.3 68.7 58.8 96H412l-47.2-62.9c-7.3-9.7-11.6-21.2-12.6-33.1zm-226 138.2l116.4 68.5c8.2 4.8 15.8 10.7 22.5 17.3H445c2-9.8 3-19.9 3-30.1c0-23-5.3-45.5-15.3-65.9H110.2c5.2 3.6 10.5 7 16 10.2zM288 384c10.3 21.4 13.8 45.5 9.9 69l-5.9 35.7c-2 12.2 7.4 23.4 19.8 23.4c5.3 0 10.4-2.1 14.2-5.9l78.2-78.2c12.8-12.8 23.1-27.7 30.4-43.9H288z"
+    }), new Tuple("tractor", {
+      box: "0 0 640 512",
+      path: "M96 64c0-35.3 28.7-64 64-64H266.3c26.2 0 49.7 15.9 59.4 40.2L373.7 160H480V126.2c0-24.8 5.8-49.3 16.9-71.6l2.5-5c7.9-15.8 27.1-22.2 42.9-14.3s22.2 27.1 14.3 42.9l-2.5 5c-6.7 13.3-10.1 28-10.1 42.9V160h56c22.1 0 40 17.9 40 40v45.4c0 16.5-8.5 31.9-22.6 40.7l-43.3 27.1c-14.2-5.9-29.8-9.2-46.1-9.2c-39.3 0-74.1 18.9-96 48H352c0 17.7-14.3 32-32 32h-8.2c-1.7 4.8-3.7 9.5-5.8 14.1l5.8 5.8c12.5 12.5 12.5 32.8 0 45.3l-22.6 22.6c-12.5 12.5-32.8 12.5-45.3 0l-5.8-5.8c-4.6 2.2-9.3 4.1-14.1 5.8V480c0 17.7-14.3 32-32 32H160c-17.7 0-32-14.3-32-32v-8.2c-4.8-1.7-9.5-3.7-14.1-5.8l-5.8 5.8c-12.5 12.5-32.8 12.5-45.3 0L40.2 449.1c-12.5-12.5-12.5-32.8 0-45.3l5.8-5.8c-2.2-4.6-4.1-9.3-5.8-14.1H32c-17.7 0-32-14.3-32-32V320c0-17.7 14.3-32 32-32h8.2c1.7-4.8 3.7-9.5 5.8-14.1l-5.8-5.8c-12.5-12.5-12.5-32.8 0-45.3l22.6-22.6c9-9 21.9-11.5 33.1-7.6V192 160 64zm170.3 0H160v96h32H304.7L266.3 64zM176 256a80 80 0 1 0 0 160 80 80 0 1 0 0-160zM528 448a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm0 64c-48.6 0-88-39.4-88-88c0-29.8 14.8-56.1 37.4-72c14.3-10.1 31.8-16 50.6-16c2.7 0 5.3 .1 7.9 .3c44.9 4 80.1 41.7 80.1 87.7c0 48.6-39.4 88-88 88z"
+    }), new Tuple("tree", {
+      box: "0 0 448 512",
+      path: "M210.6 5.9L62 169.4c-3.9 4.2-6 9.8-6 15.5C56 197.7 66.3 208 79.1 208H104L30.6 281.4c-4.2 4.2-6.6 10-6.6 16C24 309.9 34.1 320 46.6 320H80L5.4 409.5C1.9 413.7 0 419 0 424.5c0 13 10.5 23.5 23.5 23.5H192v32c0 17.7 14.3 32 32 32s32-14.3 32-32V448H424.5c13 0 23.5-10.5 23.5-23.5c0-5.5-1.9-10.8-5.4-15L368 320h33.4c12.5 0 22.6-10.1 22.6-22.6c0-6-2.4-11.8-6.6-16L344 208h24.9c12.7 0 23.1-10.3 23.1-23.1c0-5.7-2.1-11.3-6-15.5L237.4 5.9C234 2.1 229.1 0 224 0s-10 2.1-13.4 5.9z"
+    }), new Tuple("truck", {
+      box: "0 0 640 512",
+      path: "M48 0C21.5 0 0 21.5 0 48V368c0 26.5 21.5 48 48 48H64c0 53 43 96 96 96s96-43 96-96H384c0 53 43 96 96 96s96-43 96-96h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V288 256 237.3c0-17-6.7-33.3-18.7-45.3L512 114.7c-12-12-28.3-18.7-45.3-18.7H416V48c0-26.5-21.5-48-48-48H48zM416 160h50.7L544 237.3V256H416V160zM112 416a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm368-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"
+    }), new Tuple("umbrella", {
+      box: "0 0 576 512",
+      path: "M288 0c17.7 0 32 14.3 32 32V49.7C451.8 63.4 557.7 161 573.9 285.9c2 15.6-17.3 24.4-27.8 12.7C532.1 283 504.8 272 480 272c-38.7 0-71 27.5-78.4 64.1c-1.7 8.7-8.7 15.9-17.6 15.9s-15.8-7.2-17.6-15.9C359 299.5 326.7 272 288 272s-71 27.5-78.4 64.1c-1.7 8.7-8.7 15.9-17.6 15.9s-15.8-7.2-17.6-15.9C167 299.5 134.7 272 96 272c-24.8 0-52.1 11-66.1 26.7C19.4 310.4 .1 301.5 2.1 285.9C18.3 161 124.2 63.4 256 49.7V32c0-17.7 14.3-32 32-32zm0 304c12.3 0 23.5 4.6 32 12.2V430.6c0 45-36.5 81.4-81.4 81.4c-30.8 0-59-17.4-72.8-45l-2.3-4.7c-7.9-15.8-1.5-35 14.3-42.9s35-1.5 42.9 14.3l2.3 4.7c3 5.9 9 9.6 15.6 9.6c9.6 0 17.4-7.8 17.4-17.4V316.2c8.5-7.6 19.7-12.2 32-12.2z"
+    }), new Tuple("wrench", {
+      box: "0 0 512 512",
+      path: "M352 320c88.4 0 160-71.6 160-160c0-15.3-2.2-30.1-6.2-44.2c-3.1-10.8-16.4-13.2-24.3-5.3l-76.8 76.8c-3 3-7.1 4.7-11.3 4.7H336c-8.8 0-16-7.2-16-16V118.6c0-4.2 1.7-8.3 4.7-11.3l76.8-76.8c7.9-7.9 5.4-21.2-5.3-24.3C382.1 2.2 367.3 0 352 0C263.6 0 192 71.6 192 160c0 19.1 3.4 37.5 9.5 54.5L19.9 396.1C7.2 408.8 0 426.1 0 444.1C0 481.6 30.4 512 67.9 512c18 0 35.3-7.2 48-19.9L297.5 310.5c17 6.2 35.4 9.5 54.5 9.5zM80 408a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"
+    })]);
+  })();
+  var iconOf = function(name16) {
+    return lookup5(name16)(icons);
   };
 
   // output/DOM.HTML.Indexed.InputType/index.js
@@ -10336,6 +10654,1631 @@
     }
     ;
     throw new Error("Failed pattern match at DOM.HTML.Indexed.StepValue (line 13, column 19 - line 15, column 19): " + [v.constructor.name]);
+  };
+
+  // output/Halogen.Query.Input/index.js
+  var RefUpdate = /* @__PURE__ */ (function() {
+    function RefUpdate2(value0, value1) {
+      this.value0 = value0;
+      this.value1 = value1;
+    }
+    ;
+    RefUpdate2.create = function(value0) {
+      return function(value1) {
+        return new RefUpdate2(value0, value1);
+      };
+    };
+    return RefUpdate2;
+  })();
+  var Action = /* @__PURE__ */ (function() {
+    function Action3(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Action3.create = function(value0) {
+      return new Action3(value0);
+    };
+    return Action3;
+  })();
+
+  // output/Data.Nullable/foreign.js
+  var nullImpl = null;
+  function nullable(a2, r, f) {
+    return a2 == null ? r : f(a2);
+  }
+  function notNull(x) {
+    return x;
+  }
+
+  // output/Data.Nullable/index.js
+  var toNullable = /* @__PURE__ */ maybe(nullImpl)(notNull);
+  var toMaybe = function(n) {
+    return nullable(n, Nothing.value, Just.create);
+  };
+
+  // output/Halogen.VDom.Machine/index.js
+  var Step2 = /* @__PURE__ */ (function() {
+    function Step4(value0, value1, value22, value32) {
+      this.value0 = value0;
+      this.value1 = value1;
+      this.value2 = value22;
+      this.value3 = value32;
+    }
+    ;
+    Step4.create = function(value0) {
+      return function(value1) {
+        return function(value22) {
+          return function(value32) {
+            return new Step4(value0, value1, value22, value32);
+          };
+        };
+      };
+    };
+    return Step4;
+  })();
+  var unStep = unsafeCoerce2;
+  var step = function(v, a2) {
+    return v.value2(v.value1, a2);
+  };
+  var mkStep = unsafeCoerce2;
+  var halt = function(v) {
+    return v.value3(v.value1);
+  };
+  var extract2 = /* @__PURE__ */ unStep(function(v) {
+    return v.value0;
+  });
+
+  // output/Halogen.VDom.Types/index.js
+  var map15 = /* @__PURE__ */ map(functorArray);
+  var map16 = /* @__PURE__ */ map(functorTuple);
+  var Text2 = /* @__PURE__ */ (function() {
+    function Text3(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Text3.create = function(value0) {
+      return new Text3(value0);
+    };
+    return Text3;
+  })();
+  var Elem2 = /* @__PURE__ */ (function() {
+    function Elem3(value0, value1, value22, value32) {
+      this.value0 = value0;
+      this.value1 = value1;
+      this.value2 = value22;
+      this.value3 = value32;
+    }
+    ;
+    Elem3.create = function(value0) {
+      return function(value1) {
+        return function(value22) {
+          return function(value32) {
+            return new Elem3(value0, value1, value22, value32);
+          };
+        };
+      };
+    };
+    return Elem3;
+  })();
+  var Keyed = /* @__PURE__ */ (function() {
+    function Keyed2(value0, value1, value22, value32) {
+      this.value0 = value0;
+      this.value1 = value1;
+      this.value2 = value22;
+      this.value3 = value32;
+    }
+    ;
+    Keyed2.create = function(value0) {
+      return function(value1) {
+        return function(value22) {
+          return function(value32) {
+            return new Keyed2(value0, value1, value22, value32);
+          };
+        };
+      };
+    };
+    return Keyed2;
+  })();
+  var Widget = /* @__PURE__ */ (function() {
+    function Widget2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Widget2.create = function(value0) {
+      return new Widget2(value0);
+    };
+    return Widget2;
+  })();
+  var Grafted = /* @__PURE__ */ (function() {
+    function Grafted2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Grafted2.create = function(value0) {
+      return new Grafted2(value0);
+    };
+    return Grafted2;
+  })();
+  var Graft = /* @__PURE__ */ (function() {
+    function Graft2(value0, value1, value22) {
+      this.value0 = value0;
+      this.value1 = value1;
+      this.value2 = value22;
+    }
+    ;
+    Graft2.create = function(value0) {
+      return function(value1) {
+        return function(value22) {
+          return new Graft2(value0, value1, value22);
+        };
+      };
+    };
+    return Graft2;
+  })();
+  var unGraft = function(f) {
+    return function($61) {
+      return f($61);
+    };
+  };
+  var graft = unsafeCoerce2;
+  var bifunctorGraft = {
+    bimap: function(f) {
+      return function(g) {
+        return unGraft(function(v) {
+          return graft(new Graft(function($63) {
+            return f(v.value0($63));
+          }, function($64) {
+            return g(v.value1($64));
+          }, v.value2));
+        });
+      };
+    }
+  };
+  var bimap2 = /* @__PURE__ */ bimap(bifunctorGraft);
+  var runGraft = /* @__PURE__ */ unGraft(function(v) {
+    var go2 = function(v2) {
+      if (v2 instanceof Text2) {
+        return new Text2(v2.value0);
+      }
+      ;
+      if (v2 instanceof Elem2) {
+        return new Elem2(v2.value0, v2.value1, v.value0(v2.value2), map15(go2)(v2.value3));
+      }
+      ;
+      if (v2 instanceof Keyed) {
+        return new Keyed(v2.value0, v2.value1, v.value0(v2.value2), map15(map16(go2))(v2.value3));
+      }
+      ;
+      if (v2 instanceof Widget) {
+        return new Widget(v.value1(v2.value0));
+      }
+      ;
+      if (v2 instanceof Grafted) {
+        return new Grafted(bimap2(v.value0)(v.value1)(v2.value0));
+      }
+      ;
+      throw new Error("Failed pattern match at Halogen.VDom.Types (line 86, column 7 - line 86, column 27): " + [v2.constructor.name]);
+    };
+    return go2(v.value2);
+  });
+
+  // output/Halogen.VDom.Util/foreign.js
+  function unsafeGetAny(key2, obj) {
+    return obj[key2];
+  }
+  function unsafeHasAny(key2, obj) {
+    return obj.hasOwnProperty(key2);
+  }
+  function unsafeSetAny(key2, val, obj) {
+    obj[key2] = val;
+  }
+  function forE2(a2, f) {
+    var b2 = [];
+    for (var i2 = 0; i2 < a2.length; i2++) {
+      b2.push(f(i2, a2[i2]));
+    }
+    return b2;
+  }
+  function forEachE(a2, f) {
+    for (var i2 = 0; i2 < a2.length; i2++) {
+      f(a2[i2]);
+    }
+  }
+  function forInE(o, f) {
+    var ks = Object.keys(o);
+    for (var i2 = 0; i2 < ks.length; i2++) {
+      var k = ks[i2];
+      f(k, o[k]);
+    }
+  }
+  function diffWithIxE(a1, a2, f1, f2, f3) {
+    var a3 = [];
+    var l1 = a1.length;
+    var l2 = a2.length;
+    var i2 = 0;
+    while (1) {
+      if (i2 < l1) {
+        if (i2 < l2) {
+          a3.push(f1(i2, a1[i2], a2[i2]));
+        } else {
+          f2(i2, a1[i2]);
+        }
+      } else if (i2 < l2) {
+        a3.push(f3(i2, a2[i2]));
+      } else {
+        break;
+      }
+      i2++;
+    }
+    return a3;
+  }
+  function strMapWithIxE(as, fk, f) {
+    var o = {};
+    for (var i2 = 0; i2 < as.length; i2++) {
+      var a2 = as[i2];
+      var k = fk(a2);
+      o[k] = f(k, i2, a2);
+    }
+    return o;
+  }
+  function diffWithKeyAndIxE(o1, as, fk, f1, f2, f3) {
+    var o2 = {};
+    for (var i2 = 0; i2 < as.length; i2++) {
+      var a2 = as[i2];
+      var k = fk(a2);
+      if (o1.hasOwnProperty(k)) {
+        o2[k] = f1(k, i2, o1[k], a2);
+      } else {
+        o2[k] = f3(k, i2, a2);
+      }
+    }
+    for (var k in o1) {
+      if (k in o2) {
+        continue;
+      }
+      f2(k, o1[k]);
+    }
+    return o2;
+  }
+  function refEq2(a2, b2) {
+    return a2 === b2;
+  }
+  function createTextNode(s, doc) {
+    return doc.createTextNode(s);
+  }
+  function setTextContent(s, n) {
+    n.textContent = s;
+  }
+  function createElement(ns, name16, doc) {
+    if (ns != null) {
+      return doc.createElementNS(ns, name16);
+    } else {
+      return doc.createElement(name16);
+    }
+  }
+  function insertChildIx(i2, a2, b2) {
+    var n = b2.childNodes.item(i2) || null;
+    if (n !== a2) {
+      b2.insertBefore(a2, n);
+    }
+  }
+  function removeChild(a2, b2) {
+    if (b2 && a2.parentNode === b2) {
+      b2.removeChild(a2);
+    }
+  }
+  function parentNode(a2) {
+    return a2.parentNode;
+  }
+  function setAttribute(ns, attr3, val, el) {
+    if (ns != null) {
+      el.setAttributeNS(ns, attr3, val);
+    } else {
+      el.setAttribute(attr3, val);
+    }
+  }
+  function removeAttribute(ns, attr3, el) {
+    if (ns != null) {
+      el.removeAttributeNS(ns, attr3);
+    } else {
+      el.removeAttribute(attr3);
+    }
+  }
+  function hasAttribute(ns, attr3, el) {
+    if (ns != null) {
+      return el.hasAttributeNS(ns, attr3);
+    } else {
+      return el.hasAttribute(attr3);
+    }
+  }
+  function addEventListener(ev, listener, el) {
+    el.addEventListener(ev, listener, false);
+  }
+  function removeEventListener(ev, listener, el) {
+    el.removeEventListener(ev, listener, false);
+  }
+  var jsUndefined = void 0;
+
+  // output/Foreign.Object.ST/foreign.js
+  var newImpl = function() {
+    return {};
+  };
+
+  // output/Halogen.VDom.Util/index.js
+  var unsafeLookup = unsafeGetAny;
+  var unsafeFreeze2 = unsafeCoerce2;
+  var pokeMutMap = unsafeSetAny;
+  var newMutMap = newImpl;
+
+  // output/Web.DOM.Element/foreign.js
+  var getProp = function(name16) {
+    return function(doctype) {
+      return doctype[name16];
+    };
+  };
+  var _namespaceURI = getProp("namespaceURI");
+  var _prefix = getProp("prefix");
+  var localName = getProp("localName");
+  var tagName = getProp("tagName");
+
+  // output/Web.DOM.ParentNode/foreign.js
+  var getEffProp = function(name16) {
+    return function(node) {
+      return function() {
+        return node[name16];
+      };
+    };
+  };
+  var children = getEffProp("children");
+  var _firstElementChild = getEffProp("firstElementChild");
+  var _lastElementChild = getEffProp("lastElementChild");
+  var childElementCount = getEffProp("childElementCount");
+  function _querySelector(selector) {
+    return function(node) {
+      return function() {
+        return node.querySelector(selector);
+      };
+    };
+  }
+
+  // output/Web.DOM.ParentNode/index.js
+  var map17 = /* @__PURE__ */ map(functorEffect);
+  var querySelector = function(qs) {
+    var $2 = map17(toMaybe);
+    var $3 = _querySelector(qs);
+    return function($4) {
+      return $2($3($4));
+    };
+  };
+
+  // output/Web.Internal.FFI/foreign.js
+  function _unsafeReadProtoTagged(nothing, just, name16, value14) {
+    if (typeof window !== "undefined") {
+      var ty = window[name16];
+      if (ty != null && value14 instanceof ty) {
+        return just(value14);
+      }
+    }
+    var obj = value14;
+    while (obj != null) {
+      var proto = Object.getPrototypeOf(obj);
+      var constructorName = proto.constructor.name;
+      if (constructorName === name16) {
+        return just(value14);
+      } else if (constructorName === "Object") {
+        return nothing;
+      }
+      obj = proto;
+    }
+    return nothing;
+  }
+
+  // output/Web.Internal.FFI/index.js
+  var unsafeReadProtoTagged = function(name16) {
+    return function(value14) {
+      return _unsafeReadProtoTagged(Nothing.value, Just.create, name16, value14);
+    };
+  };
+
+  // output/Web.DOM.Element/index.js
+  var toNode = unsafeCoerce2;
+  var fromEventTarget = /* @__PURE__ */ unsafeReadProtoTagged("Element");
+
+  // output/Halogen.VDom.DOM/index.js
+  var $runtime_lazy5 = function(name16, moduleName, init3) {
+    var state3 = 0;
+    var val;
+    return function(lineNumber) {
+      if (state3 === 2) return val;
+      if (state3 === 1) throw new ReferenceError(name16 + " was needed before it finished initializing (module " + moduleName + ", line " + lineNumber + ")", moduleName, lineNumber);
+      state3 = 1;
+      val = init3();
+      state3 = 2;
+      return val;
+    };
+  };
+  var haltWidget = function(v) {
+    return halt(v.widget);
+  };
+  var $lazy_patchWidget = /* @__PURE__ */ $runtime_lazy5("patchWidget", "Halogen.VDom.DOM", function() {
+    return function(state3, vdom) {
+      if (vdom instanceof Grafted) {
+        return $lazy_patchWidget(291)(state3, runGraft(vdom.value0));
+      }
+      ;
+      if (vdom instanceof Widget) {
+        var res = step(state3.widget, vdom.value0);
+        var res$prime = unStep(function(v) {
+          return mkStep(new Step2(v.value0, {
+            build: state3.build,
+            widget: res
+          }, $lazy_patchWidget(296), haltWidget));
+        })(res);
+        return res$prime;
+      }
+      ;
+      haltWidget(state3);
+      return state3.build(vdom);
+    };
+  });
+  var patchWidget = /* @__PURE__ */ $lazy_patchWidget(286);
+  var haltText = function(v) {
+    var parent2 = parentNode(v.node);
+    return removeChild(v.node, parent2);
+  };
+  var $lazy_patchText = /* @__PURE__ */ $runtime_lazy5("patchText", "Halogen.VDom.DOM", function() {
+    return function(state3, vdom) {
+      if (vdom instanceof Grafted) {
+        return $lazy_patchText(82)(state3, runGraft(vdom.value0));
+      }
+      ;
+      if (vdom instanceof Text2) {
+        if (state3.value === vdom.value0) {
+          return mkStep(new Step2(state3.node, state3, $lazy_patchText(85), haltText));
+        }
+        ;
+        if (otherwise) {
+          var nextState = {
+            build: state3.build,
+            node: state3.node,
+            value: vdom.value0
+          };
+          setTextContent(vdom.value0, state3.node);
+          return mkStep(new Step2(state3.node, nextState, $lazy_patchText(89), haltText));
+        }
+        ;
+      }
+      ;
+      haltText(state3);
+      return state3.build(vdom);
+    };
+  });
+  var patchText = /* @__PURE__ */ $lazy_patchText(77);
+  var haltKeyed = function(v) {
+    var parent2 = parentNode(v.node);
+    removeChild(v.node, parent2);
+    forInE(v.children, function(v1, s) {
+      return halt(s);
+    });
+    return halt(v.attrs);
+  };
+  var haltElem = function(v) {
+    var parent2 = parentNode(v.node);
+    removeChild(v.node, parent2);
+    forEachE(v.children, halt);
+    return halt(v.attrs);
+  };
+  var eqElemSpec = function(ns1, v, ns2, v1) {
+    var $63 = v === v1;
+    if ($63) {
+      if (ns1 instanceof Just && (ns2 instanceof Just && ns1.value0 === ns2.value0)) {
+        return true;
+      }
+      ;
+      if (ns1 instanceof Nothing && ns2 instanceof Nothing) {
+        return true;
+      }
+      ;
+      return false;
+    }
+    ;
+    return false;
+  };
+  var $lazy_patchElem = /* @__PURE__ */ $runtime_lazy5("patchElem", "Halogen.VDom.DOM", function() {
+    return function(state3, vdom) {
+      if (vdom instanceof Grafted) {
+        return $lazy_patchElem(135)(state3, runGraft(vdom.value0));
+      }
+      ;
+      if (vdom instanceof Elem2 && eqElemSpec(state3.ns, state3.name, vdom.value0, vdom.value1)) {
+        var v = length(vdom.value3);
+        var v1 = length(state3.children);
+        if (v1 === 0 && v === 0) {
+          var attrs2 = step(state3.attrs, vdom.value2);
+          var nextState = {
+            build: state3.build,
+            node: state3.node,
+            attrs: attrs2,
+            ns: vdom.value0,
+            name: vdom.value1,
+            children: state3.children
+          };
+          return mkStep(new Step2(state3.node, nextState, $lazy_patchElem(149), haltElem));
+        }
+        ;
+        var onThis = function(v2, s) {
+          return halt(s);
+        };
+        var onThese = function(ix, s, v2) {
+          var res = step(s, v2);
+          insertChildIx(ix, extract2(res), state3.node);
+          return res;
+        };
+        var onThat = function(ix, v2) {
+          var res = state3.build(v2);
+          insertChildIx(ix, extract2(res), state3.node);
+          return res;
+        };
+        var children2 = diffWithIxE(state3.children, vdom.value3, onThese, onThis, onThat);
+        var attrs2 = step(state3.attrs, vdom.value2);
+        var nextState = {
+          build: state3.build,
+          node: state3.node,
+          attrs: attrs2,
+          ns: vdom.value0,
+          name: vdom.value1,
+          children: children2
+        };
+        return mkStep(new Step2(state3.node, nextState, $lazy_patchElem(172), haltElem));
+      }
+      ;
+      haltElem(state3);
+      return state3.build(vdom);
+    };
+  });
+  var patchElem = /* @__PURE__ */ $lazy_patchElem(130);
+  var $lazy_patchKeyed = /* @__PURE__ */ $runtime_lazy5("patchKeyed", "Halogen.VDom.DOM", function() {
+    return function(state3, vdom) {
+      if (vdom instanceof Grafted) {
+        return $lazy_patchKeyed(222)(state3, runGraft(vdom.value0));
+      }
+      ;
+      if (vdom instanceof Keyed && eqElemSpec(state3.ns, state3.name, vdom.value0, vdom.value1)) {
+        var v = length(vdom.value3);
+        if (state3.length === 0 && v === 0) {
+          var attrs2 = step(state3.attrs, vdom.value2);
+          var nextState = {
+            build: state3.build,
+            node: state3.node,
+            attrs: attrs2,
+            ns: vdom.value0,
+            name: vdom.value1,
+            children: state3.children,
+            length: 0
+          };
+          return mkStep(new Step2(state3.node, nextState, $lazy_patchKeyed(237), haltKeyed));
+        }
+        ;
+        var onThis = function(v2, s) {
+          return halt(s);
+        };
+        var onThese = function(v2, ix$prime, s, v3) {
+          var res = step(s, v3.value1);
+          insertChildIx(ix$prime, extract2(res), state3.node);
+          return res;
+        };
+        var onThat = function(v2, ix, v3) {
+          var res = state3.build(v3.value1);
+          insertChildIx(ix, extract2(res), state3.node);
+          return res;
+        };
+        var children2 = diffWithKeyAndIxE(state3.children, vdom.value3, fst, onThese, onThis, onThat);
+        var attrs2 = step(state3.attrs, vdom.value2);
+        var nextState = {
+          build: state3.build,
+          node: state3.node,
+          attrs: attrs2,
+          ns: vdom.value0,
+          name: vdom.value1,
+          children: children2,
+          length: v
+        };
+        return mkStep(new Step2(state3.node, nextState, $lazy_patchKeyed(261), haltKeyed));
+      }
+      ;
+      haltKeyed(state3);
+      return state3.build(vdom);
+    };
+  });
+  var patchKeyed = /* @__PURE__ */ $lazy_patchKeyed(217);
+  var buildWidget = function(v, build, w) {
+    var res = v.buildWidget(v)(w);
+    var res$prime = unStep(function(v1) {
+      return mkStep(new Step2(v1.value0, {
+        build,
+        widget: res
+      }, patchWidget, haltWidget));
+    })(res);
+    return res$prime;
+  };
+  var buildText = function(v, build, s) {
+    var node = createTextNode(s, v.document);
+    var state3 = {
+      build,
+      node,
+      value: s
+    };
+    return mkStep(new Step2(node, state3, patchText, haltText));
+  };
+  var buildKeyed = function(v, build, ns1, name1, as1, ch1) {
+    var el = createElement(toNullable(ns1), name1, v.document);
+    var node = toNode(el);
+    var onChild = function(v1, ix, v2) {
+      var res = build(v2.value1);
+      insertChildIx(ix, extract2(res), node);
+      return res;
+    };
+    var children2 = strMapWithIxE(ch1, fst, onChild);
+    var attrs = v.buildAttributes(el)(as1);
+    var state3 = {
+      build,
+      node,
+      attrs,
+      ns: ns1,
+      name: name1,
+      children: children2,
+      length: length(ch1)
+    };
+    return mkStep(new Step2(node, state3, patchKeyed, haltKeyed));
+  };
+  var buildElem = function(v, build, ns1, name1, as1, ch1) {
+    var el = createElement(toNullable(ns1), name1, v.document);
+    var node = toNode(el);
+    var onChild = function(ix, child) {
+      var res = build(child);
+      insertChildIx(ix, extract2(res), node);
+      return res;
+    };
+    var children2 = forE2(ch1, onChild);
+    var attrs = v.buildAttributes(el)(as1);
+    var state3 = {
+      build,
+      node,
+      attrs,
+      ns: ns1,
+      name: name1,
+      children: children2
+    };
+    return mkStep(new Step2(node, state3, patchElem, haltElem));
+  };
+  var buildVDom = function(spec) {
+    var $lazy_build = $runtime_lazy5("build", "Halogen.VDom.DOM", function() {
+      return function(v) {
+        if (v instanceof Text2) {
+          return buildText(spec, $lazy_build(59), v.value0);
+        }
+        ;
+        if (v instanceof Elem2) {
+          return buildElem(spec, $lazy_build(60), v.value0, v.value1, v.value2, v.value3);
+        }
+        ;
+        if (v instanceof Keyed) {
+          return buildKeyed(spec, $lazy_build(61), v.value0, v.value1, v.value2, v.value3);
+        }
+        ;
+        if (v instanceof Widget) {
+          return buildWidget(spec, $lazy_build(62), v.value0);
+        }
+        ;
+        if (v instanceof Grafted) {
+          return $lazy_build(63)(runGraft(v.value0));
+        }
+        ;
+        throw new Error("Failed pattern match at Halogen.VDom.DOM (line 58, column 27 - line 63, column 52): " + [v.constructor.name]);
+      };
+    });
+    var build = $lazy_build(58);
+    return build;
+  };
+
+  // output/Foreign/foreign.js
+  function typeOf(value14) {
+    return typeof value14;
+  }
+  function tagOf(value14) {
+    return Object.prototype.toString.call(value14).slice(8, -1);
+  }
+
+  // output/Effect.Exception/foreign.js
+  function error(msg) {
+    return new Error(msg);
+  }
+  function throwException(e) {
+    return function() {
+      throw e;
+    };
+  }
+
+  // output/Effect.Exception/index.js
+  var $$throw = function($4) {
+    return throwException(error($4));
+  };
+
+  // output/Control.Monad.Error.Class/index.js
+  var throwError = function(dict) {
+    return dict.throwError;
+  };
+  var catchError = function(dict) {
+    return dict.catchError;
+  };
+  var $$try = function(dictMonadError) {
+    var catchError1 = catchError(dictMonadError);
+    var Monad0 = dictMonadError.MonadThrow0().Monad0();
+    var map33 = map(Monad0.Bind1().Apply0().Functor0());
+    var pure19 = pure(Monad0.Applicative0());
+    return function(a2) {
+      return catchError1(map33(Right.create)(a2))(function($52) {
+        return pure19(Left.create($52));
+      });
+    };
+  };
+
+  // output/Control.Monad.State.Class/index.js
+  var state = function(dict) {
+    return dict.state;
+  };
+  var modify_2 = function(dictMonadState) {
+    var state1 = state(dictMonadState);
+    return function(f) {
+      return state1(function(s) {
+        return new Tuple(unit, f(s));
+      });
+    };
+  };
+  var gets = function(dictMonadState) {
+    var state1 = state(dictMonadState);
+    return function(f) {
+      return state1(function(s) {
+        return new Tuple(f(s), s);
+      });
+    };
+  };
+  var get = function(dictMonadState) {
+    return state(dictMonadState)(function(s) {
+      return new Tuple(s, s);
+    });
+  };
+
+  // output/Effect.Class/index.js
+  var monadEffectEffect = {
+    liftEffect: /* @__PURE__ */ identity(categoryFn),
+    Monad0: function() {
+      return monadEffect;
+    }
+  };
+  var liftEffect = function(dict) {
+    return dict.liftEffect;
+  };
+
+  // output/Control.Monad.Except.Trans/index.js
+  var map18 = /* @__PURE__ */ map(functorEither);
+  var ExceptT = function(x) {
+    return x;
+  };
+  var runExceptT = function(v) {
+    return v;
+  };
+  var mapExceptT = function(f) {
+    return function(v) {
+      return f(v);
+    };
+  };
+  var functorExceptT = function(dictFunctor) {
+    var map114 = map(dictFunctor);
+    return {
+      map: function(f) {
+        return mapExceptT(map114(map18(f)));
+      }
+    };
+  };
+  var monadExceptT = function(dictMonad) {
+    return {
+      Applicative0: function() {
+        return applicativeExceptT(dictMonad);
+      },
+      Bind1: function() {
+        return bindExceptT(dictMonad);
+      }
+    };
+  };
+  var bindExceptT = function(dictMonad) {
+    var bind17 = bind(dictMonad.Bind1());
+    var pure19 = pure(dictMonad.Applicative0());
+    return {
+      bind: function(v) {
+        return function(k) {
+          return bind17(v)(either(function($193) {
+            return pure19(Left.create($193));
+          })(function(a2) {
+            var v1 = k(a2);
+            return v1;
+          }));
+        };
+      },
+      Apply0: function() {
+        return applyExceptT(dictMonad);
+      }
+    };
+  };
+  var applyExceptT = function(dictMonad) {
+    var functorExceptT1 = functorExceptT(dictMonad.Bind1().Apply0().Functor0());
+    return {
+      apply: ap(monadExceptT(dictMonad)),
+      Functor0: function() {
+        return functorExceptT1;
+      }
+    };
+  };
+  var applicativeExceptT = function(dictMonad) {
+    return {
+      pure: (function() {
+        var $194 = pure(dictMonad.Applicative0());
+        return function($195) {
+          return ExceptT($194(Right.create($195)));
+        };
+      })(),
+      Apply0: function() {
+        return applyExceptT(dictMonad);
+      }
+    };
+  };
+  var monadThrowExceptT = function(dictMonad) {
+    var monadExceptT1 = monadExceptT(dictMonad);
+    return {
+      throwError: (function() {
+        var $204 = pure(dictMonad.Applicative0());
+        return function($205) {
+          return ExceptT($204(Left.create($205)));
+        };
+      })(),
+      Monad0: function() {
+        return monadExceptT1;
+      }
+    };
+  };
+
+  // output/Partial.Unsafe/foreign.js
+  var _unsafePartial = function(f) {
+    return f();
+  };
+
+  // output/Partial/foreign.js
+  var _crashWith = function(msg) {
+    throw new Error(msg);
+  };
+
+  // output/Partial/index.js
+  var crashWith = function() {
+    return _crashWith;
+  };
+
+  // output/Partial.Unsafe/index.js
+  var crashWith2 = /* @__PURE__ */ crashWith();
+  var unsafePartial = _unsafePartial;
+  var unsafeCrashWith = function(msg) {
+    return unsafePartial(function() {
+      return crashWith2(msg);
+    });
+  };
+
+  // output/Data.List.NonEmpty/index.js
+  var singleton7 = /* @__PURE__ */ (function() {
+    var $200 = singleton3(plusList);
+    return function($201) {
+      return NonEmptyList($200($201));
+    };
+  })();
+  var cons2 = function(y) {
+    return function(v) {
+      return new NonEmpty(y, new Cons(v.value0, v.value1));
+    };
+  };
+
+  // output/Foreign/index.js
+  var TypeMismatch = /* @__PURE__ */ (function() {
+    function TypeMismatch2(value0, value1) {
+      this.value0 = value0;
+      this.value1 = value1;
+    }
+    ;
+    TypeMismatch2.create = function(value0) {
+      return function(value1) {
+        return new TypeMismatch2(value0, value1);
+      };
+    };
+    return TypeMismatch2;
+  })();
+  var unsafeToForeign = unsafeCoerce2;
+  var unsafeFromForeign = unsafeCoerce2;
+  var fail = function(dictMonad) {
+    var $153 = throwError(monadThrowExceptT(dictMonad));
+    return function($154) {
+      return $153(singleton7($154));
+    };
+  };
+  var unsafeReadTagged = function(dictMonad) {
+    var pure19 = pure(applicativeExceptT(dictMonad));
+    var fail1 = fail(dictMonad);
+    return function(tag) {
+      return function(value14) {
+        if (tagOf(value14) === tag) {
+          return pure19(unsafeFromForeign(value14));
+        }
+        ;
+        if (otherwise) {
+          return fail1(new TypeMismatch(tag, tagOf(value14)));
+        }
+        ;
+        throw new Error("Failed pattern match at Foreign (line 123, column 1 - line 123, column 104): " + [tag.constructor.name, value14.constructor.name]);
+      };
+    };
+  };
+  var readString = function(dictMonad) {
+    return unsafeReadTagged(dictMonad)("String");
+  };
+
+  // output/Foreign.Object/foreign.js
+  function _lookup(no, yes, k, m) {
+    return k in m ? yes(m[k]) : no;
+  }
+  function toArrayWithKey(f) {
+    return function(m) {
+      var r = [];
+      for (var k in m) {
+        if (hasOwnProperty.call(m, k)) {
+          r.push(f(k)(m[k]));
+        }
+      }
+      return r;
+    };
+  }
+  var keys3 = Object.keys || toArrayWithKey(function(k) {
+    return function() {
+      return k;
+    };
+  });
+
+  // output/Foreign.Object/index.js
+  var lookup6 = /* @__PURE__ */ (function() {
+    return runFn4(_lookup)(Nothing.value)(Just.create);
+  })();
+
+  // output/Web.Event.EventTarget/foreign.js
+  function eventListener(fn) {
+    return function() {
+      return function(event) {
+        return fn(event)();
+      };
+    };
+  }
+  function addEventListener2(type) {
+    return function(listener) {
+      return function(useCapture) {
+        return function(target6) {
+          return function() {
+            return target6.addEventListener(type, listener, useCapture);
+          };
+        };
+      };
+    };
+  }
+  function removeEventListener2(type) {
+    return function(listener) {
+      return function(useCapture) {
+        return function(target6) {
+          return function() {
+            return target6.removeEventListener(type, listener, useCapture);
+          };
+        };
+      };
+    };
+  }
+
+  // output/Halogen.VDom.DOM.Prop/index.js
+  var $runtime_lazy6 = function(name16, moduleName, init3) {
+    var state3 = 0;
+    var val;
+    return function(lineNumber) {
+      if (state3 === 2) return val;
+      if (state3 === 1) throw new ReferenceError(name16 + " was needed before it finished initializing (module " + moduleName + ", line " + lineNumber + ")", moduleName, lineNumber);
+      state3 = 1;
+      val = init3();
+      state3 = 2;
+      return val;
+    };
+  };
+  var Created = /* @__PURE__ */ (function() {
+    function Created2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Created2.create = function(value0) {
+      return new Created2(value0);
+    };
+    return Created2;
+  })();
+  var Removed = /* @__PURE__ */ (function() {
+    function Removed2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Removed2.create = function(value0) {
+      return new Removed2(value0);
+    };
+    return Removed2;
+  })();
+  var Attribute = /* @__PURE__ */ (function() {
+    function Attribute2(value0, value1, value22) {
+      this.value0 = value0;
+      this.value1 = value1;
+      this.value2 = value22;
+    }
+    ;
+    Attribute2.create = function(value0) {
+      return function(value1) {
+        return function(value22) {
+          return new Attribute2(value0, value1, value22);
+        };
+      };
+    };
+    return Attribute2;
+  })();
+  var Property = /* @__PURE__ */ (function() {
+    function Property2(value0, value1) {
+      this.value0 = value0;
+      this.value1 = value1;
+    }
+    ;
+    Property2.create = function(value0) {
+      return function(value1) {
+        return new Property2(value0, value1);
+      };
+    };
+    return Property2;
+  })();
+  var Handler = /* @__PURE__ */ (function() {
+    function Handler2(value0, value1) {
+      this.value0 = value0;
+      this.value1 = value1;
+    }
+    ;
+    Handler2.create = function(value0) {
+      return function(value1) {
+        return new Handler2(value0, value1);
+      };
+    };
+    return Handler2;
+  })();
+  var Ref = /* @__PURE__ */ (function() {
+    function Ref2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    Ref2.create = function(value0) {
+      return new Ref2(value0);
+    };
+    return Ref2;
+  })();
+  var unsafeGetProperty = unsafeGetAny;
+  var setProperty = unsafeSetAny;
+  var removeProperty = function(key2, el) {
+    var v = hasAttribute(nullImpl, key2, el);
+    if (v) {
+      return removeAttribute(nullImpl, key2, el);
+    }
+    ;
+    var v1 = typeOf(unsafeGetAny(key2, el));
+    if (v1 === "string") {
+      return unsafeSetAny(key2, "", el);
+    }
+    ;
+    if (key2 === "rowSpan") {
+      return unsafeSetAny(key2, 1, el);
+    }
+    ;
+    if (key2 === "colSpan") {
+      return unsafeSetAny(key2, 1, el);
+    }
+    ;
+    return unsafeSetAny(key2, jsUndefined, el);
+  };
+  var propToStrKey = function(v) {
+    if (v instanceof Attribute && v.value0 instanceof Just) {
+      return "attr/" + (v.value0.value0 + (":" + v.value1));
+    }
+    ;
+    if (v instanceof Attribute) {
+      return "attr/:" + v.value1;
+    }
+    ;
+    if (v instanceof Property) {
+      return "prop/" + v.value0;
+    }
+    ;
+    if (v instanceof Handler) {
+      return "handler/" + v.value0;
+    }
+    ;
+    if (v instanceof Ref) {
+      return "ref";
+    }
+    ;
+    throw new Error("Failed pattern match at Halogen.VDom.DOM.Prop (line 182, column 16 - line 187, column 16): " + [v.constructor.name]);
+  };
+  var propFromString = unsafeCoerce2;
+  var propFromNumber = unsafeCoerce2;
+  var propFromBoolean = unsafeCoerce2;
+  var buildProp = function(emit) {
+    return function(el) {
+      var removeProp = function(prevEvents) {
+        return function(v, v1) {
+          if (v1 instanceof Attribute) {
+            return removeAttribute(toNullable(v1.value0), v1.value1, el);
+          }
+          ;
+          if (v1 instanceof Property) {
+            return removeProperty(v1.value0, el);
+          }
+          ;
+          if (v1 instanceof Handler) {
+            var handler3 = unsafeLookup(v1.value0, prevEvents);
+            return removeEventListener(v1.value0, fst(handler3), el);
+          }
+          ;
+          if (v1 instanceof Ref) {
+            return unit;
+          }
+          ;
+          throw new Error("Failed pattern match at Halogen.VDom.DOM.Prop (line 169, column 5 - line 179, column 18): " + [v1.constructor.name]);
+        };
+      };
+      var mbEmit = function(v) {
+        if (v instanceof Just) {
+          return emit(v.value0)();
+        }
+        ;
+        return unit;
+      };
+      var haltProp = function(state3) {
+        var v = lookup6("ref")(state3.props);
+        if (v instanceof Just && v.value0 instanceof Ref) {
+          return mbEmit(v.value0.value0(new Removed(el)));
+        }
+        ;
+        return unit;
+      };
+      var diffProp = function(prevEvents, events) {
+        return function(v, v1, v11, v2) {
+          if (v11 instanceof Attribute && v2 instanceof Attribute) {
+            var $66 = v11.value2 === v2.value2;
+            if ($66) {
+              return v2;
+            }
+            ;
+            setAttribute(toNullable(v2.value0), v2.value1, v2.value2, el);
+            return v2;
+          }
+          ;
+          if (v11 instanceof Property && v2 instanceof Property) {
+            var v4 = refEq2(v11.value1, v2.value1);
+            if (v4) {
+              return v2;
+            }
+            ;
+            if (v2.value0 === "value") {
+              var elVal = unsafeGetProperty("value", el);
+              var $75 = refEq2(elVal, v2.value1);
+              if ($75) {
+                return v2;
+              }
+              ;
+              setProperty(v2.value0, v2.value1, el);
+              return v2;
+            }
+            ;
+            setProperty(v2.value0, v2.value1, el);
+            return v2;
+          }
+          ;
+          if (v11 instanceof Handler && v2 instanceof Handler) {
+            var handler3 = unsafeLookup(v2.value0, prevEvents);
+            write(v2.value1)(snd(handler3))();
+            pokeMutMap(v2.value0, handler3, events);
+            return v2;
+          }
+          ;
+          return v2;
+        };
+      };
+      var applyProp = function(events) {
+        return function(v, v1, v2) {
+          if (v2 instanceof Attribute) {
+            setAttribute(toNullable(v2.value0), v2.value1, v2.value2, el);
+            return v2;
+          }
+          ;
+          if (v2 instanceof Property) {
+            setProperty(v2.value0, v2.value1, el);
+            return v2;
+          }
+          ;
+          if (v2 instanceof Handler) {
+            var v3 = unsafeGetAny(v2.value0, events);
+            if (unsafeHasAny(v2.value0, events)) {
+              write(v2.value1)(snd(v3))();
+              return v2;
+            }
+            ;
+            var ref2 = $$new(v2.value1)();
+            var listener = eventListener(function(ev) {
+              return function __do2() {
+                var f$prime = read(ref2)();
+                return mbEmit(f$prime(ev));
+              };
+            })();
+            pokeMutMap(v2.value0, new Tuple(listener, ref2), events);
+            addEventListener(v2.value0, listener, el);
+            return v2;
+          }
+          ;
+          if (v2 instanceof Ref) {
+            mbEmit(v2.value0(new Created(el)));
+            return v2;
+          }
+          ;
+          throw new Error("Failed pattern match at Halogen.VDom.DOM.Prop (line 113, column 5 - line 135, column 15): " + [v2.constructor.name]);
+        };
+      };
+      var $lazy_patchProp = $runtime_lazy6("patchProp", "Halogen.VDom.DOM.Prop", function() {
+        return function(state3, ps2) {
+          var events = newMutMap();
+          var onThis = removeProp(state3.events);
+          var onThese = diffProp(state3.events, events);
+          var onThat = applyProp(events);
+          var props = diffWithKeyAndIxE(state3.props, ps2, propToStrKey, onThese, onThis, onThat);
+          var nextState = {
+            events: unsafeFreeze2(events),
+            props
+          };
+          return mkStep(new Step2(unit, nextState, $lazy_patchProp(100), haltProp));
+        };
+      });
+      var patchProp = $lazy_patchProp(87);
+      var renderProp = function(ps1) {
+        var events = newMutMap();
+        var ps1$prime = strMapWithIxE(ps1, propToStrKey, applyProp(events));
+        var state3 = {
+          events: unsafeFreeze2(events),
+          props: ps1$prime
+        };
+        return mkStep(new Step2(unit, state3, patchProp, haltProp));
+      };
+      return renderProp;
+    };
+  };
+
+  // output/Halogen.HTML.Core/index.js
+  var HTML = function(x) {
+    return x;
+  };
+  var toPropValue = function(dict) {
+    return dict.toPropValue;
+  };
+  var text = function($29) {
+    return HTML(Text2.create($29));
+  };
+  var prop = function(dictIsProp) {
+    var toPropValue1 = toPropValue(dictIsProp);
+    return function(v) {
+      var $31 = Property.create(v);
+      return function($32) {
+        return $31(toPropValue1($32));
+      };
+    };
+  };
+  var keyed = function(ns) {
+    return function(name16) {
+      return function(props) {
+        return function(children2) {
+          return new Keyed(ns, name16, props, children2);
+        };
+      };
+    };
+  };
+  var isPropString = {
+    toPropValue: propFromString
+  };
+  var isPropStepValue = {
+    toPropValue: function($36) {
+      return propFromString(renderStepValue($36));
+    }
+  };
+  var isPropNumber = {
+    toPropValue: propFromNumber
+  };
+  var isPropInputType = {
+    toPropValue: function($45) {
+      return propFromString(renderInputType($45));
+    }
+  };
+  var isPropBoolean = {
+    toPropValue: propFromBoolean
+  };
+  var handler = /* @__PURE__ */ (function() {
+    return Handler.create;
+  })();
+  var element = function(ns) {
+    return function(name16) {
+      return function(props) {
+        return function(children2) {
+          return new Elem2(ns, name16, props, children2);
+        };
+      };
+    };
+  };
+  var attr = function(ns) {
+    return function(v) {
+      return Attribute.create(ns)(v);
+    };
+  };
+
+  // output/Halogen.HTML.Elements/index.js
+  var pure5 = /* @__PURE__ */ pure(applicativeMaybe);
+  var keyed2 = /* @__PURE__ */ (function() {
+    return keyed(Nothing.value);
+  })();
+  var elementNS = function($15) {
+    return element(pure5($15));
+  };
+  var element2 = /* @__PURE__ */ (function() {
+    return element(Nothing.value);
+  })();
+  var h1 = /* @__PURE__ */ element2("h1");
+  var h1_ = /* @__PURE__ */ h1([]);
+  var h2 = /* @__PURE__ */ element2("h2");
+  var h2_ = /* @__PURE__ */ h2([]);
+  var header = /* @__PURE__ */ element2("header");
+  var input = function(props) {
+    return element2("input")(props)([]);
+  };
+  var li = /* @__PURE__ */ element2("li");
+  var li_ = /* @__PURE__ */ li([]);
+  var nav = /* @__PURE__ */ element2("nav");
+  var option = /* @__PURE__ */ element2("option");
+  var p = /* @__PURE__ */ element2("p");
+  var section = /* @__PURE__ */ element2("section");
+  var select = /* @__PURE__ */ element2("select");
+  var span3 = /* @__PURE__ */ element2("span");
+  var strong = /* @__PURE__ */ element2("strong");
+  var strong_ = /* @__PURE__ */ strong([]);
+  var ul = /* @__PURE__ */ element2("ul");
+  var div4 = /* @__PURE__ */ element2("div");
+  var button = /* @__PURE__ */ element2("button");
+  var aside = /* @__PURE__ */ element2("aside");
+  var a = /* @__PURE__ */ element2("a");
+
+  // output/Halogen.HTML.Properties/index.js
+  var unwrap2 = /* @__PURE__ */ unwrap();
+  var prop2 = function(dictIsProp) {
+    return prop(dictIsProp);
+  };
+  var prop1 = /* @__PURE__ */ prop2(isPropBoolean);
+  var prop22 = /* @__PURE__ */ prop2(isPropString);
+  var prop4 = /* @__PURE__ */ prop2(isPropNumber);
+  var selected = /* @__PURE__ */ prop1("selected");
+  var step2 = /* @__PURE__ */ prop2(isPropStepValue)("step");
+  var title = /* @__PURE__ */ prop22("title");
+  var type_ = function(dictIsProp) {
+    return prop2(dictIsProp)("type");
+  };
+  var value = function(dictIsProp) {
+    return prop2(dictIsProp)("value");
+  };
+  var min7 = /* @__PURE__ */ prop4("min");
+  var max11 = /* @__PURE__ */ prop4("max");
+  var id2 = /* @__PURE__ */ prop22("id");
+  var href = /* @__PURE__ */ prop22("href");
+  var class_ = /* @__PURE__ */ (function() {
+    var $36 = prop22("className");
+    return function($37) {
+      return $36(unwrap2($37));
+    };
+  })();
+  var attr2 = /* @__PURE__ */ (function() {
+    return attr(Nothing.value);
+  })();
+  var style = /* @__PURE__ */ attr2("style");
+
+  // output/Chimera.Rebus/index.js
+  var bind5 = /* @__PURE__ */ bind(bindMaybe);
+  var mapFlipped9 = /* @__PURE__ */ mapFlipped(functorMaybe);
+  var show8 = /* @__PURE__ */ show(showNumber);
+  var aspect = function(box) {
+    var v = drop(2)(split(" ")(box));
+    if (v.length === 2) {
+      return fromMaybe(1)(bind5(fromString(v[0]))(function(wide) {
+        return bind5(fromString(v[1]))(function(high2) {
+          var $8 = high2 <= 0;
+          if ($8) {
+            return Nothing.value;
+          }
+          ;
+          return new Just(wide / high2);
+        });
+      }));
+    }
+    ;
+    return 1;
+  };
+  var rebus = function(height8) {
+    return function(glyph) {
+      var one2 = function(painted) {
+        return mapFlipped9(iconOf(painted.icon))(function(icon) {
+          return elementNS("http://www.w3.org/2000/svg")("svg")([attr2("viewBox")(icon.box), attr2("height")(show8(height8)), attr2("width")(show8(height8 * aspect(icon.box))), attr2("role")("img"), attr2("aria-label")(painted.icon)])([elementNS("http://www.w3.org/2000/svg")("path")([attr2("d")(icon.path), attr2("fill")(painted.color)])([])]);
+        });
+      };
+      return span3([class_("rebus"), title(glyph.alias)])(mapMaybe(one2)(glyph.icons));
+    };
+  };
+
+  // output/Chimera.Save/foreign.js
+  var standalone = (selector, css2) => {
+    const svg = document.querySelector(selector + " svg");
+    if (!svg) return null;
+    const copy2 = svg.cloneNode(true);
+    const [, , width8, height8] = (svg.getAttribute("viewBox") || "0 0 960 720").split(/\s+/).map(Number);
+    copy2.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    copy2.setAttribute("width", width8);
+    copy2.setAttribute("height", height8);
+    const style4 = document.createElementNS("http://www.w3.org/2000/svg", "style");
+    style4.textContent = css2;
+    copy2.insertBefore(style4, copy2.firstChild);
+    return { text: new XMLSerializer().serializeToString(copy2), width: width8, height: height8 };
+  };
+  var download = (blob, filename) => {
+    const url2 = URL.createObjectURL(blob);
+    const link3 = document.createElement("a");
+    link3.href = url2;
+    link3.download = filename;
+    document.body.appendChild(link3);
+    link3.click();
+    link3.remove();
+    setTimeout(() => URL.revokeObjectURL(url2), 1e3);
+  };
+  var saveSvgImpl = (selector) => (css2) => (filename) => () => {
+    const drawn = standalone(selector, css2);
+    if (drawn) download(new Blob([drawn.text], { type: "image/svg+xml" }), filename);
+  };
+  var savePngImpl = (selector) => (css2) => (scale) => (background) => (filename) => () => {
+    const drawn = standalone(selector, css2);
+    if (!drawn) return;
+    const image = new Image();
+    image.onload = () => {
+      const canvas2 = document.createElement("canvas");
+      canvas2.width = drawn.width * scale;
+      canvas2.height = drawn.height * scale;
+      const context = canvas2.getContext("2d");
+      context.fillStyle = background;
+      context.fillRect(0, 0, canvas2.width, canvas2.height);
+      context.drawImage(image, 0, 0, canvas2.width, canvas2.height);
+      canvas2.toBlob((blob) => download(blob, filename), "image/png");
+    };
+    image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(drawn.text);
+  };
+
+  // output/Data.String.Regex/foreign.js
+  var regexImpl = function(left) {
+    return function(right) {
+      return function(s1) {
+        return function(s2) {
+          try {
+            return right(new RegExp(s1, s2));
+          } catch (e) {
+            return left(e.message);
+          }
+        };
+      };
+    };
+  };
+  var replace2 = function(r) {
+    return function(s1) {
+      return function(s2) {
+        return s2.replace(r, s1);
+      };
+    };
+  };
+
+  // output/Data.String.Regex.Flags/index.js
+  var global = {
+    global: true,
+    ignoreCase: false,
+    multiline: false,
+    dotAll: false,
+    sticky: false,
+    unicode: false
+  };
+
+  // output/Data.String.Regex/index.js
+  var renderFlags = function(v) {
+    return (function() {
+      if (v.global) {
+        return "g";
+      }
+      ;
+      return "";
+    })() + ((function() {
+      if (v.ignoreCase) {
+        return "i";
+      }
+      ;
+      return "";
+    })() + ((function() {
+      if (v.multiline) {
+        return "m";
+      }
+      ;
+      return "";
+    })() + ((function() {
+      if (v.dotAll) {
+        return "s";
+      }
+      ;
+      return "";
+    })() + ((function() {
+      if (v.sticky) {
+        return "y";
+      }
+      ;
+      return "";
+    })() + (function() {
+      if (v.unicode) {
+        return "u";
+      }
+      ;
+      return "";
+    })()))));
+  };
+  var regex = function(s) {
+    return function(f) {
+      return regexImpl(Left.create)(Right.create)(s)(renderFlags(f));
+    };
+  };
+
+  // output/Data.String.Regex.Unsafe/index.js
+  var identity5 = /* @__PURE__ */ identity(categoryFn);
+  var unsafeRegex = function(s) {
+    return function(f) {
+      return either(unsafeCrashWith)(identity5)(regex(s)(f));
+    };
+  };
+
+  // output/Chimera.Save/index.js
+  var style2 = ".chimera-mark { stroke: #fff; stroke-linejoin: round; } .chimera-link { fill: none; stroke: #8f887e; stroke-width: 0.9; }";
+  var saveSvg = function(selector) {
+    return saveSvgImpl(selector)(style2);
+  };
+  var savePng = function(selector) {
+    return savePngImpl(selector)(style2)(2)("#ffffff");
+  };
+  var filenameFor = function(recipe2) {
+    var slug = (function() {
+      var $2 = replace2(unsafeRegex("^-+|-+$")(global))("");
+      var $3 = replace2(unsafeRegex("[^a-z0-9]+")(global))("-");
+      return function($4) {
+        return $2($3(toLower($4)));
+      };
+    })();
+    return slug(binomial(recipe2)) + ("--" + slug(replaceAll("/")(" ")(toSlug(recipe2))));
   };
 
   // output/Data.DateTime.Instant/index.js
@@ -10871,7 +12814,7 @@
       function kill2(error4, par2, cb2) {
         var step4 = par2;
         var head3 = null;
-        var tail = null;
+        var tail2 = null;
         var count = 0;
         var kills2 = {};
         var tmp, kid;
@@ -10894,11 +12837,11 @@
                 break loop;
               }
               step4 = head3._2;
-              if (tail === null) {
+              if (tail2 === null) {
                 head3 = null;
               } else {
-                head3 = tail._1;
-                tail = tail._2;
+                head3 = tail2._1;
+                tail2 = tail2._2;
               }
               break;
             case MAP:
@@ -10907,7 +12850,7 @@
             case APPLY:
             case ALT:
               if (head3) {
-                tail = new Aff2(CONS, head3, tail);
+                tail2 = new Aff2(CONS, head3, tail2);
               }
               head3 = step4;
               step4 = step4._1;
@@ -10925,7 +12868,7 @@
         }
         return kills2;
       }
-      function join3(result, head3, tail) {
+      function join3(result, head3, tail2) {
         var fail2, step4, lhs, rhs, tmp, kid;
         if (util.isLeft(result)) {
           fail2 = result;
@@ -10970,10 +12913,10 @@
                     delete kills[kid];
                     if (tmp) {
                       tmp = false;
-                    } else if (tail === null) {
+                    } else if (tail2 === null) {
                       join3(fail2, null, null);
                     } else {
-                      join3(fail2, tail._1, tail._2);
+                      join3(fail2, tail2._1, tail2._2);
                     }
                   };
                 });
@@ -11007,10 +12950,10 @@
                     delete kills[kid];
                     if (tmp) {
                       tmp = false;
-                    } else if (tail === null) {
+                    } else if (tail2 === null) {
                       join3(step4, null, null);
                     } else {
-                      join3(step4, tail._1, tail._2);
+                      join3(step4, tail2._1, tail2._2);
                     }
                   };
                 });
@@ -11021,11 +12964,11 @@
               }
               break;
           }
-          if (tail === null) {
+          if (tail2 === null) {
             head3 = null;
           } else {
-            head3 = tail._1;
-            tail = tail._2;
+            head3 = tail2._1;
+            tail2 = tail2._2;
           }
         }
       }
@@ -11042,7 +12985,7 @@
         var status = CONTINUE;
         var step4 = par;
         var head3 = null;
-        var tail = null;
+        var tail2 = null;
         var tmp, fid;
         loop: while (true) {
           tmp = null;
@@ -11052,21 +12995,21 @@
               switch (step4.tag) {
                 case MAP:
                   if (head3) {
-                    tail = new Aff2(CONS, head3, tail);
+                    tail2 = new Aff2(CONS, head3, tail2);
                   }
                   head3 = new Aff2(MAP, step4._1, EMPTY, EMPTY);
                   step4 = step4._2;
                   break;
                 case APPLY:
                   if (head3) {
-                    tail = new Aff2(CONS, head3, tail);
+                    tail2 = new Aff2(CONS, head3, tail2);
                   }
                   head3 = new Aff2(APPLY, EMPTY, step4._2, EMPTY);
                   step4 = step4._1;
                   break;
                 case ALT:
                   if (head3) {
-                    tail = new Aff2(CONS, head3, tail);
+                    tail2 = new Aff2(CONS, head3, tail2);
                   }
                   head3 = new Aff2(ALT, EMPTY, step4._2, EMPTY);
                   step4 = step4._1;
@@ -11075,7 +13018,7 @@
                   fid = fiberId++;
                   status = RETURN;
                   tmp = step4;
-                  step4 = new Aff2(FORKED, fid, new Aff2(CONS, head3, tail), EMPTY);
+                  step4 = new Aff2(FORKED, fid, new Aff2(CONS, head3, tail2), EMPTY);
                   tmp = Fiber(util, supervisor, tmp);
                   tmp.onComplete({
                     rethrow: false,
@@ -11099,11 +13042,11 @@
               } else {
                 head3._2 = step4;
                 step4 = head3;
-                if (tail === null) {
+                if (tail2 === null) {
                   head3 = null;
                 } else {
-                  head3 = tail._1;
-                  tail = tail._2;
+                  head3 = tail2._1;
+                  tail2 = tail2._2;
                 }
               }
           }
@@ -11258,138 +13201,6 @@
   })();
   var _sequential = Aff.Seq;
 
-  // output/Effect.Exception/foreign.js
-  function error(msg) {
-    return new Error(msg);
-  }
-  function throwException(e) {
-    return function() {
-      throw e;
-    };
-  }
-
-  // output/Effect.Exception/index.js
-  var $$throw = function($4) {
-    return throwException(error($4));
-  };
-
-  // output/Control.Monad.Error.Class/index.js
-  var throwError = function(dict) {
-    return dict.throwError;
-  };
-  var catchError = function(dict) {
-    return dict.catchError;
-  };
-  var $$try = function(dictMonadError) {
-    var catchError1 = catchError(dictMonadError);
-    var Monad0 = dictMonadError.MonadThrow0().Monad0();
-    var map32 = map(Monad0.Bind1().Apply0().Functor0());
-    var pure18 = pure(Monad0.Applicative0());
-    return function(a2) {
-      return catchError1(map32(Right.create)(a2))(function($52) {
-        return pure18(Left.create($52));
-      });
-    };
-  };
-
-  // output/Effect.Class/index.js
-  var monadEffectEffect = {
-    liftEffect: /* @__PURE__ */ identity(categoryFn),
-    Monad0: function() {
-      return monadEffect;
-    }
-  };
-  var liftEffect = function(dict) {
-    return dict.liftEffect;
-  };
-
-  // output/Control.Monad.Except.Trans/index.js
-  var map14 = /* @__PURE__ */ map(functorEither);
-  var ExceptT = function(x) {
-    return x;
-  };
-  var runExceptT = function(v) {
-    return v;
-  };
-  var mapExceptT = function(f) {
-    return function(v) {
-      return f(v);
-    };
-  };
-  var functorExceptT = function(dictFunctor) {
-    var map114 = map(dictFunctor);
-    return {
-      map: function(f) {
-        return mapExceptT(map114(map14(f)));
-      }
-    };
-  };
-  var monadExceptT = function(dictMonad) {
-    return {
-      Applicative0: function() {
-        return applicativeExceptT(dictMonad);
-      },
-      Bind1: function() {
-        return bindExceptT(dictMonad);
-      }
-    };
-  };
-  var bindExceptT = function(dictMonad) {
-    var bind11 = bind(dictMonad.Bind1());
-    var pure18 = pure(dictMonad.Applicative0());
-    return {
-      bind: function(v) {
-        return function(k) {
-          return bind11(v)(either(function($193) {
-            return pure18(Left.create($193));
-          })(function(a2) {
-            var v1 = k(a2);
-            return v1;
-          }));
-        };
-      },
-      Apply0: function() {
-        return applyExceptT(dictMonad);
-      }
-    };
-  };
-  var applyExceptT = function(dictMonad) {
-    var functorExceptT1 = functorExceptT(dictMonad.Bind1().Apply0().Functor0());
-    return {
-      apply: ap(monadExceptT(dictMonad)),
-      Functor0: function() {
-        return functorExceptT1;
-      }
-    };
-  };
-  var applicativeExceptT = function(dictMonad) {
-    return {
-      pure: (function() {
-        var $194 = pure(dictMonad.Applicative0());
-        return function($195) {
-          return ExceptT($194(Right.create($195)));
-        };
-      })(),
-      Apply0: function() {
-        return applyExceptT(dictMonad);
-      }
-    };
-  };
-  var monadThrowExceptT = function(dictMonad) {
-    var monadExceptT1 = monadExceptT(dictMonad);
-    return {
-      throwError: (function() {
-        var $204 = pure(dictMonad.Applicative0());
-        return function($205) {
-          return ExceptT($204(Left.create($205)));
-        };
-      })(),
-      Monad0: function() {
-        return monadExceptT1;
-      }
-    };
-  };
-
   // output/Control.Parallel.Class/index.js
   var sequential = function(dict) {
     return dict.sequential;
@@ -11434,7 +13245,7 @@
   };
 
   // output/Effect.Aff/index.js
-  var $runtime_lazy5 = function(name16, moduleName, init3) {
+  var $runtime_lazy7 = function(name16, moduleName, init3) {
     var state3 = 0;
     var val;
     return function(lineNumber) {
@@ -11446,9 +13257,9 @@
       return val;
     };
   };
-  var pure5 = /* @__PURE__ */ pure(applicativeEffect);
+  var pure6 = /* @__PURE__ */ pure(applicativeEffect);
   var $$void4 = /* @__PURE__ */ $$void(functorEffect);
-  var map15 = /* @__PURE__ */ map(functorEffect);
+  var map19 = /* @__PURE__ */ map(functorEffect);
   var Canceler = function(x) {
     return x;
   };
@@ -11459,7 +13270,7 @@
   var functorAff = {
     map: _map
   };
-  var map16 = /* @__PURE__ */ map(functorAff);
+  var map110 = /* @__PURE__ */ map(functorAff);
   var forkAff = /* @__PURE__ */ _fork(true);
   var ffiUtil = /* @__PURE__ */ (function() {
     var unsafeFromRight = function(v) {
@@ -11551,7 +13362,7 @@
       return $lazy_applyAff(0);
     }
   };
-  var $lazy_applyAff = /* @__PURE__ */ $runtime_lazy5("applyAff", "Effect.Aff", function() {
+  var $lazy_applyAff = /* @__PURE__ */ $runtime_lazy7("applyAff", "Effect.Aff", function() {
     return {
       apply: ap(monadAff),
       Functor0: function() {
@@ -11599,13 +13410,13 @@
   };
   var joinFiber = function(v) {
     return makeAff(function(k) {
-      return map15(effectCanceler)(v.join(k));
+      return map19(effectCanceler)(v.join(k));
     });
   };
   var functorFiber = {
     map: function(f) {
       return function(t) {
-        return unsafePerformEffect(makeFiber(map16(f)(joinFiber(t))));
+        return unsafePerformEffect(makeFiber(map110(f)(joinFiber(t))));
       };
     }
   };
@@ -11613,11 +13424,11 @@
     return function(v) {
       return bind12(liftEffect2(v.isSuspended))(function(suspended) {
         if (suspended) {
-          return liftEffect2($$void4(v.kill(e, $$const(pure5(unit)))));
+          return liftEffect2($$void4(v.kill(e, $$const(pure6(unit)))));
         }
         ;
         return makeAff(function(k) {
-          return map15(effectCanceler)(v.kill(e, k));
+          return map19(effectCanceler)(v.kill(e, k));
         });
       });
     };
@@ -11689,114 +13500,9 @@
   // output/Effect.Random/foreign.js
   var random = Math.random;
 
-  // output/Web.DOM.ParentNode/foreign.js
-  var getEffProp = function(name16) {
-    return function(node) {
-      return function() {
-        return node[name16];
-      };
-    };
-  };
-  var children = getEffProp("children");
-  var _firstElementChild = getEffProp("firstElementChild");
-  var _lastElementChild = getEffProp("lastElementChild");
-  var childElementCount = getEffProp("childElementCount");
-  function _querySelector(selector) {
-    return function(node) {
-      return function() {
-        return node.querySelector(selector);
-      };
-    };
-  }
-
-  // output/Data.Nullable/foreign.js
-  var nullImpl = null;
-  function nullable(a2, r, f) {
-    return a2 == null ? r : f(a2);
-  }
-  function notNull(x) {
-    return x;
-  }
-
-  // output/Data.Nullable/index.js
-  var toNullable = /* @__PURE__ */ maybe(nullImpl)(notNull);
-  var toMaybe = function(n) {
-    return nullable(n, Nothing.value, Just.create);
-  };
-
-  // output/Web.DOM.ParentNode/index.js
-  var map17 = /* @__PURE__ */ map(functorEffect);
-  var querySelector = function(qs) {
-    var $2 = map17(toMaybe);
-    var $3 = _querySelector(qs);
-    return function($4) {
-      return $2($3($4));
-    };
-  };
-
-  // output/Web.Event.EventTarget/foreign.js
-  function eventListener(fn) {
-    return function() {
-      return function(event) {
-        return fn(event)();
-      };
-    };
-  }
-  function addEventListener(type) {
-    return function(listener) {
-      return function(useCapture) {
-        return function(target6) {
-          return function() {
-            return target6.addEventListener(type, listener, useCapture);
-          };
-        };
-      };
-    };
-  }
-  function removeEventListener(type) {
-    return function(listener) {
-      return function(useCapture) {
-        return function(target6) {
-          return function() {
-            return target6.removeEventListener(type, listener, useCapture);
-          };
-        };
-      };
-    };
-  }
-
   // output/Web.HTML/foreign.js
   var windowImpl = function() {
     return window;
-  };
-
-  // output/Web.Internal.FFI/foreign.js
-  function _unsafeReadProtoTagged(nothing, just, name16, value14) {
-    if (typeof window !== "undefined") {
-      var ty = window[name16];
-      if (ty != null && value14 instanceof ty) {
-        return just(value14);
-      }
-    }
-    var obj = value14;
-    while (obj != null) {
-      var proto = Object.getPrototypeOf(obj);
-      var constructorName = proto.constructor.name;
-      if (constructorName === name16) {
-        return just(value14);
-      } else if (constructorName === "Object") {
-        return nothing;
-      }
-      obj = proto;
-    }
-    return nothing;
-  }
-
-  // output/Web.Internal.FFI/index.js
-  var unsafeReadProtoTagged = function(name16) {
-    return function(value14) {
-      return _unsafeReadProtoTagged(Nothing.value, Just.create, name16, value14);
-    };
   };
 
   // output/Web.HTML.HTMLDocument/foreign.js
@@ -11843,11 +13549,11 @@
   };
 
   // output/Web.HTML.HTMLDocument/index.js
-  var map18 = /* @__PURE__ */ map(functorEffect);
+  var map20 = /* @__PURE__ */ map(functorEffect);
   var toParentNode = unsafeCoerce2;
   var toDocument = unsafeCoerce2;
   var readyState = function(doc) {
-    return map18((function() {
+    return map20((function() {
       var $4 = fromMaybe(Loading.value);
       return function($5) {
         return $4(parse2($5));
@@ -11868,7 +13574,7 @@
   }
 
   // output/Web.HTML.HTMLElement/index.js
-  var toNode = unsafeCoerce2;
+  var toNode2 = unsafeCoerce2;
   var fromElement = function(x) {
     return _read(Nothing.value, Just.create, x);
   };
@@ -11919,29 +13625,29 @@
   var toEventTarget = unsafeCoerce2;
 
   // output/Web.HTML.Event.EventTypes/index.js
-  var input = "input";
+  var input2 = "input";
   var domcontentloaded = "DOMContentLoaded";
   var change = "change";
 
   // output/Halogen.Aff.Util/index.js
-  var bind5 = /* @__PURE__ */ bind(bindAff);
+  var bind6 = /* @__PURE__ */ bind(bindAff);
   var liftEffect3 = /* @__PURE__ */ liftEffect(monadEffectAff);
   var bindFlipped4 = /* @__PURE__ */ bindFlipped(bindEffect);
   var composeKleisliFlipped2 = /* @__PURE__ */ composeKleisliFlipped(bindEffect);
-  var pure6 = /* @__PURE__ */ pure(applicativeAff);
+  var pure7 = /* @__PURE__ */ pure(applicativeAff);
   var bindFlipped1 = /* @__PURE__ */ bindFlipped(bindMaybe);
   var pure12 = /* @__PURE__ */ pure(applicativeEffect);
-  var map19 = /* @__PURE__ */ map(functorEffect);
+  var map21 = /* @__PURE__ */ map(functorEffect);
   var discard2 = /* @__PURE__ */ discard(discardUnit);
   var throwError2 = /* @__PURE__ */ throwError(monadThrowAff);
   var selectElement = function(query2) {
-    return bind5(liftEffect3(bindFlipped4(composeKleisliFlipped2((function() {
+    return bind6(liftEffect3(bindFlipped4(composeKleisliFlipped2((function() {
       var $16 = querySelector(query2);
       return function($17) {
         return $16(toParentNode($17));
       };
     })())(document2))(windowImpl)))(function(mel) {
-      return pure6(bindFlipped1(fromElement)(mel));
+      return pure7(bindFlipped1(fromElement)(mel));
     });
   };
   var runHalogenAff = /* @__PURE__ */ runAff_(/* @__PURE__ */ either(throwException)(/* @__PURE__ */ $$const(/* @__PURE__ */ pure12(unit))));
@@ -11949,12 +13655,12 @@
     return function __do2() {
       var rs = bindFlipped4(readyState)(bindFlipped4(document2)(windowImpl))();
       if (rs instanceof Loading) {
-        var et = map19(toEventTarget)(windowImpl)();
+        var et = map21(toEventTarget)(windowImpl)();
         var listener = eventListener(function(v) {
           return callback(new Right(unit));
         })();
-        addEventListener(domcontentloaded)(listener)(false)(et)();
-        return effectCanceler(removeEventListener(domcontentloaded)(listener)(false)(et));
+        addEventListener2(domcontentloaded)(listener)(false)(et)();
+        return effectCanceler(removeEventListener2(domcontentloaded)(listener)(false)(et));
       }
       ;
       callback(new Right(unit))();
@@ -11962,8 +13668,8 @@
     };
   });
   var awaitBody = /* @__PURE__ */ discard2(bindAff)(awaitLoad)(function() {
-    return bind5(selectElement("body"))(function(body2) {
-      return maybe(throwError2(error("Could not find body")))(pure6)(body2);
+    return bind6(selectElement("body"))(function(body2) {
+      return maybe(throwError2(error("Could not find body")))(pure7)(body2);
     });
   });
 
@@ -12021,1096 +13727,7 @@
       };
     };
   };
-  var empty4 = empty2;
-
-  // output/Halogen.Query.Input/index.js
-  var RefUpdate = /* @__PURE__ */ (function() {
-    function RefUpdate2(value0, value1) {
-      this.value0 = value0;
-      this.value1 = value1;
-    }
-    ;
-    RefUpdate2.create = function(value0) {
-      return function(value1) {
-        return new RefUpdate2(value0, value1);
-      };
-    };
-    return RefUpdate2;
-  })();
-  var Action = /* @__PURE__ */ (function() {
-    function Action3(value0) {
-      this.value0 = value0;
-    }
-    ;
-    Action3.create = function(value0) {
-      return new Action3(value0);
-    };
-    return Action3;
-  })();
-
-  // output/Halogen.VDom.Machine/index.js
-  var Step2 = /* @__PURE__ */ (function() {
-    function Step4(value0, value1, value22, value32) {
-      this.value0 = value0;
-      this.value1 = value1;
-      this.value2 = value22;
-      this.value3 = value32;
-    }
-    ;
-    Step4.create = function(value0) {
-      return function(value1) {
-        return function(value22) {
-          return function(value32) {
-            return new Step4(value0, value1, value22, value32);
-          };
-        };
-      };
-    };
-    return Step4;
-  })();
-  var unStep = unsafeCoerce2;
-  var step2 = function(v, a2) {
-    return v.value2(v.value1, a2);
-  };
-  var mkStep = unsafeCoerce2;
-  var halt = function(v) {
-    return v.value3(v.value1);
-  };
-  var extract2 = /* @__PURE__ */ unStep(function(v) {
-    return v.value0;
-  });
-
-  // output/Halogen.VDom.Types/index.js
-  var map20 = /* @__PURE__ */ map(functorArray);
-  var map110 = /* @__PURE__ */ map(functorTuple);
-  var Text2 = /* @__PURE__ */ (function() {
-    function Text3(value0) {
-      this.value0 = value0;
-    }
-    ;
-    Text3.create = function(value0) {
-      return new Text3(value0);
-    };
-    return Text3;
-  })();
-  var Elem2 = /* @__PURE__ */ (function() {
-    function Elem3(value0, value1, value22, value32) {
-      this.value0 = value0;
-      this.value1 = value1;
-      this.value2 = value22;
-      this.value3 = value32;
-    }
-    ;
-    Elem3.create = function(value0) {
-      return function(value1) {
-        return function(value22) {
-          return function(value32) {
-            return new Elem3(value0, value1, value22, value32);
-          };
-        };
-      };
-    };
-    return Elem3;
-  })();
-  var Keyed = /* @__PURE__ */ (function() {
-    function Keyed2(value0, value1, value22, value32) {
-      this.value0 = value0;
-      this.value1 = value1;
-      this.value2 = value22;
-      this.value3 = value32;
-    }
-    ;
-    Keyed2.create = function(value0) {
-      return function(value1) {
-        return function(value22) {
-          return function(value32) {
-            return new Keyed2(value0, value1, value22, value32);
-          };
-        };
-      };
-    };
-    return Keyed2;
-  })();
-  var Widget = /* @__PURE__ */ (function() {
-    function Widget2(value0) {
-      this.value0 = value0;
-    }
-    ;
-    Widget2.create = function(value0) {
-      return new Widget2(value0);
-    };
-    return Widget2;
-  })();
-  var Grafted = /* @__PURE__ */ (function() {
-    function Grafted2(value0) {
-      this.value0 = value0;
-    }
-    ;
-    Grafted2.create = function(value0) {
-      return new Grafted2(value0);
-    };
-    return Grafted2;
-  })();
-  var Graft = /* @__PURE__ */ (function() {
-    function Graft2(value0, value1, value22) {
-      this.value0 = value0;
-      this.value1 = value1;
-      this.value2 = value22;
-    }
-    ;
-    Graft2.create = function(value0) {
-      return function(value1) {
-        return function(value22) {
-          return new Graft2(value0, value1, value22);
-        };
-      };
-    };
-    return Graft2;
-  })();
-  var unGraft = function(f) {
-    return function($61) {
-      return f($61);
-    };
-  };
-  var graft = unsafeCoerce2;
-  var bifunctorGraft = {
-    bimap: function(f) {
-      return function(g) {
-        return unGraft(function(v) {
-          return graft(new Graft(function($63) {
-            return f(v.value0($63));
-          }, function($64) {
-            return g(v.value1($64));
-          }, v.value2));
-        });
-      };
-    }
-  };
-  var bimap2 = /* @__PURE__ */ bimap(bifunctorGraft);
-  var runGraft = /* @__PURE__ */ unGraft(function(v) {
-    var go2 = function(v2) {
-      if (v2 instanceof Text2) {
-        return new Text2(v2.value0);
-      }
-      ;
-      if (v2 instanceof Elem2) {
-        return new Elem2(v2.value0, v2.value1, v.value0(v2.value2), map20(go2)(v2.value3));
-      }
-      ;
-      if (v2 instanceof Keyed) {
-        return new Keyed(v2.value0, v2.value1, v.value0(v2.value2), map20(map110(go2))(v2.value3));
-      }
-      ;
-      if (v2 instanceof Widget) {
-        return new Widget(v.value1(v2.value0));
-      }
-      ;
-      if (v2 instanceof Grafted) {
-        return new Grafted(bimap2(v.value0)(v.value1)(v2.value0));
-      }
-      ;
-      throw new Error("Failed pattern match at Halogen.VDom.Types (line 86, column 7 - line 86, column 27): " + [v2.constructor.name]);
-    };
-    return go2(v.value2);
-  });
-
-  // output/Halogen.VDom.Util/foreign.js
-  function unsafeGetAny(key2, obj) {
-    return obj[key2];
-  }
-  function unsafeHasAny(key2, obj) {
-    return obj.hasOwnProperty(key2);
-  }
-  function unsafeSetAny(key2, val, obj) {
-    obj[key2] = val;
-  }
-  function forE2(a2, f) {
-    var b2 = [];
-    for (var i2 = 0; i2 < a2.length; i2++) {
-      b2.push(f(i2, a2[i2]));
-    }
-    return b2;
-  }
-  function forEachE(a2, f) {
-    for (var i2 = 0; i2 < a2.length; i2++) {
-      f(a2[i2]);
-    }
-  }
-  function forInE(o, f) {
-    var ks = Object.keys(o);
-    for (var i2 = 0; i2 < ks.length; i2++) {
-      var k = ks[i2];
-      f(k, o[k]);
-    }
-  }
-  function diffWithIxE(a1, a2, f1, f2, f3) {
-    var a3 = [];
-    var l1 = a1.length;
-    var l2 = a2.length;
-    var i2 = 0;
-    while (1) {
-      if (i2 < l1) {
-        if (i2 < l2) {
-          a3.push(f1(i2, a1[i2], a2[i2]));
-        } else {
-          f2(i2, a1[i2]);
-        }
-      } else if (i2 < l2) {
-        a3.push(f3(i2, a2[i2]));
-      } else {
-        break;
-      }
-      i2++;
-    }
-    return a3;
-  }
-  function strMapWithIxE(as, fk, f) {
-    var o = {};
-    for (var i2 = 0; i2 < as.length; i2++) {
-      var a2 = as[i2];
-      var k = fk(a2);
-      o[k] = f(k, i2, a2);
-    }
-    return o;
-  }
-  function diffWithKeyAndIxE(o1, as, fk, f1, f2, f3) {
-    var o2 = {};
-    for (var i2 = 0; i2 < as.length; i2++) {
-      var a2 = as[i2];
-      var k = fk(a2);
-      if (o1.hasOwnProperty(k)) {
-        o2[k] = f1(k, i2, o1[k], a2);
-      } else {
-        o2[k] = f3(k, i2, a2);
-      }
-    }
-    for (var k in o1) {
-      if (k in o2) {
-        continue;
-      }
-      f2(k, o1[k]);
-    }
-    return o2;
-  }
-  function refEq2(a2, b2) {
-    return a2 === b2;
-  }
-  function createTextNode(s, doc) {
-    return doc.createTextNode(s);
-  }
-  function setTextContent(s, n) {
-    n.textContent = s;
-  }
-  function createElement(ns, name16, doc) {
-    if (ns != null) {
-      return doc.createElementNS(ns, name16);
-    } else {
-      return doc.createElement(name16);
-    }
-  }
-  function insertChildIx(i2, a2, b2) {
-    var n = b2.childNodes.item(i2) || null;
-    if (n !== a2) {
-      b2.insertBefore(a2, n);
-    }
-  }
-  function removeChild(a2, b2) {
-    if (b2 && a2.parentNode === b2) {
-      b2.removeChild(a2);
-    }
-  }
-  function parentNode(a2) {
-    return a2.parentNode;
-  }
-  function setAttribute(ns, attr3, val, el) {
-    if (ns != null) {
-      el.setAttributeNS(ns, attr3, val);
-    } else {
-      el.setAttribute(attr3, val);
-    }
-  }
-  function removeAttribute(ns, attr3, el) {
-    if (ns != null) {
-      el.removeAttributeNS(ns, attr3);
-    } else {
-      el.removeAttribute(attr3);
-    }
-  }
-  function hasAttribute(ns, attr3, el) {
-    if (ns != null) {
-      return el.hasAttributeNS(ns, attr3);
-    } else {
-      return el.hasAttribute(attr3);
-    }
-  }
-  function addEventListener2(ev, listener, el) {
-    el.addEventListener(ev, listener, false);
-  }
-  function removeEventListener2(ev, listener, el) {
-    el.removeEventListener(ev, listener, false);
-  }
-  var jsUndefined = void 0;
-
-  // output/Foreign.Object.ST/foreign.js
-  var newImpl = function() {
-    return {};
-  };
-
-  // output/Halogen.VDom.Util/index.js
-  var unsafeLookup = unsafeGetAny;
-  var unsafeFreeze2 = unsafeCoerce2;
-  var pokeMutMap = unsafeSetAny;
-  var newMutMap = newImpl;
-
-  // output/Web.DOM.Element/foreign.js
-  var getProp = function(name16) {
-    return function(doctype) {
-      return doctype[name16];
-    };
-  };
-  var _namespaceURI = getProp("namespaceURI");
-  var _prefix = getProp("prefix");
-  var localName = getProp("localName");
-  var tagName = getProp("tagName");
-
-  // output/Web.DOM.Element/index.js
-  var toNode2 = unsafeCoerce2;
-  var fromEventTarget = /* @__PURE__ */ unsafeReadProtoTagged("Element");
-
-  // output/Halogen.VDom.DOM/index.js
-  var $runtime_lazy6 = function(name16, moduleName, init3) {
-    var state3 = 0;
-    var val;
-    return function(lineNumber) {
-      if (state3 === 2) return val;
-      if (state3 === 1) throw new ReferenceError(name16 + " was needed before it finished initializing (module " + moduleName + ", line " + lineNumber + ")", moduleName, lineNumber);
-      state3 = 1;
-      val = init3();
-      state3 = 2;
-      return val;
-    };
-  };
-  var haltWidget = function(v) {
-    return halt(v.widget);
-  };
-  var $lazy_patchWidget = /* @__PURE__ */ $runtime_lazy6("patchWidget", "Halogen.VDom.DOM", function() {
-    return function(state3, vdom) {
-      if (vdom instanceof Grafted) {
-        return $lazy_patchWidget(291)(state3, runGraft(vdom.value0));
-      }
-      ;
-      if (vdom instanceof Widget) {
-        var res = step2(state3.widget, vdom.value0);
-        var res$prime = unStep(function(v) {
-          return mkStep(new Step2(v.value0, {
-            build: state3.build,
-            widget: res
-          }, $lazy_patchWidget(296), haltWidget));
-        })(res);
-        return res$prime;
-      }
-      ;
-      haltWidget(state3);
-      return state3.build(vdom);
-    };
-  });
-  var patchWidget = /* @__PURE__ */ $lazy_patchWidget(286);
-  var haltText = function(v) {
-    var parent2 = parentNode(v.node);
-    return removeChild(v.node, parent2);
-  };
-  var $lazy_patchText = /* @__PURE__ */ $runtime_lazy6("patchText", "Halogen.VDom.DOM", function() {
-    return function(state3, vdom) {
-      if (vdom instanceof Grafted) {
-        return $lazy_patchText(82)(state3, runGraft(vdom.value0));
-      }
-      ;
-      if (vdom instanceof Text2) {
-        if (state3.value === vdom.value0) {
-          return mkStep(new Step2(state3.node, state3, $lazy_patchText(85), haltText));
-        }
-        ;
-        if (otherwise) {
-          var nextState = {
-            build: state3.build,
-            node: state3.node,
-            value: vdom.value0
-          };
-          setTextContent(vdom.value0, state3.node);
-          return mkStep(new Step2(state3.node, nextState, $lazy_patchText(89), haltText));
-        }
-        ;
-      }
-      ;
-      haltText(state3);
-      return state3.build(vdom);
-    };
-  });
-  var patchText = /* @__PURE__ */ $lazy_patchText(77);
-  var haltKeyed = function(v) {
-    var parent2 = parentNode(v.node);
-    removeChild(v.node, parent2);
-    forInE(v.children, function(v1, s) {
-      return halt(s);
-    });
-    return halt(v.attrs);
-  };
-  var haltElem = function(v) {
-    var parent2 = parentNode(v.node);
-    removeChild(v.node, parent2);
-    forEachE(v.children, halt);
-    return halt(v.attrs);
-  };
-  var eqElemSpec = function(ns1, v, ns2, v1) {
-    var $63 = v === v1;
-    if ($63) {
-      if (ns1 instanceof Just && (ns2 instanceof Just && ns1.value0 === ns2.value0)) {
-        return true;
-      }
-      ;
-      if (ns1 instanceof Nothing && ns2 instanceof Nothing) {
-        return true;
-      }
-      ;
-      return false;
-    }
-    ;
-    return false;
-  };
-  var $lazy_patchElem = /* @__PURE__ */ $runtime_lazy6("patchElem", "Halogen.VDom.DOM", function() {
-    return function(state3, vdom) {
-      if (vdom instanceof Grafted) {
-        return $lazy_patchElem(135)(state3, runGraft(vdom.value0));
-      }
-      ;
-      if (vdom instanceof Elem2 && eqElemSpec(state3.ns, state3.name, vdom.value0, vdom.value1)) {
-        var v = length(vdom.value3);
-        var v1 = length(state3.children);
-        if (v1 === 0 && v === 0) {
-          var attrs2 = step2(state3.attrs, vdom.value2);
-          var nextState = {
-            build: state3.build,
-            node: state3.node,
-            attrs: attrs2,
-            ns: vdom.value0,
-            name: vdom.value1,
-            children: state3.children
-          };
-          return mkStep(new Step2(state3.node, nextState, $lazy_patchElem(149), haltElem));
-        }
-        ;
-        var onThis = function(v2, s) {
-          return halt(s);
-        };
-        var onThese = function(ix, s, v2) {
-          var res = step2(s, v2);
-          insertChildIx(ix, extract2(res), state3.node);
-          return res;
-        };
-        var onThat = function(ix, v2) {
-          var res = state3.build(v2);
-          insertChildIx(ix, extract2(res), state3.node);
-          return res;
-        };
-        var children2 = diffWithIxE(state3.children, vdom.value3, onThese, onThis, onThat);
-        var attrs2 = step2(state3.attrs, vdom.value2);
-        var nextState = {
-          build: state3.build,
-          node: state3.node,
-          attrs: attrs2,
-          ns: vdom.value0,
-          name: vdom.value1,
-          children: children2
-        };
-        return mkStep(new Step2(state3.node, nextState, $lazy_patchElem(172), haltElem));
-      }
-      ;
-      haltElem(state3);
-      return state3.build(vdom);
-    };
-  });
-  var patchElem = /* @__PURE__ */ $lazy_patchElem(130);
-  var $lazy_patchKeyed = /* @__PURE__ */ $runtime_lazy6("patchKeyed", "Halogen.VDom.DOM", function() {
-    return function(state3, vdom) {
-      if (vdom instanceof Grafted) {
-        return $lazy_patchKeyed(222)(state3, runGraft(vdom.value0));
-      }
-      ;
-      if (vdom instanceof Keyed && eqElemSpec(state3.ns, state3.name, vdom.value0, vdom.value1)) {
-        var v = length(vdom.value3);
-        if (state3.length === 0 && v === 0) {
-          var attrs2 = step2(state3.attrs, vdom.value2);
-          var nextState = {
-            build: state3.build,
-            node: state3.node,
-            attrs: attrs2,
-            ns: vdom.value0,
-            name: vdom.value1,
-            children: state3.children,
-            length: 0
-          };
-          return mkStep(new Step2(state3.node, nextState, $lazy_patchKeyed(237), haltKeyed));
-        }
-        ;
-        var onThis = function(v2, s) {
-          return halt(s);
-        };
-        var onThese = function(v2, ix$prime, s, v3) {
-          var res = step2(s, v3.value1);
-          insertChildIx(ix$prime, extract2(res), state3.node);
-          return res;
-        };
-        var onThat = function(v2, ix, v3) {
-          var res = state3.build(v3.value1);
-          insertChildIx(ix, extract2(res), state3.node);
-          return res;
-        };
-        var children2 = diffWithKeyAndIxE(state3.children, vdom.value3, fst, onThese, onThis, onThat);
-        var attrs2 = step2(state3.attrs, vdom.value2);
-        var nextState = {
-          build: state3.build,
-          node: state3.node,
-          attrs: attrs2,
-          ns: vdom.value0,
-          name: vdom.value1,
-          children: children2,
-          length: v
-        };
-        return mkStep(new Step2(state3.node, nextState, $lazy_patchKeyed(261), haltKeyed));
-      }
-      ;
-      haltKeyed(state3);
-      return state3.build(vdom);
-    };
-  });
-  var patchKeyed = /* @__PURE__ */ $lazy_patchKeyed(217);
-  var buildWidget = function(v, build, w) {
-    var res = v.buildWidget(v)(w);
-    var res$prime = unStep(function(v1) {
-      return mkStep(new Step2(v1.value0, {
-        build,
-        widget: res
-      }, patchWidget, haltWidget));
-    })(res);
-    return res$prime;
-  };
-  var buildText = function(v, build, s) {
-    var node = createTextNode(s, v.document);
-    var state3 = {
-      build,
-      node,
-      value: s
-    };
-    return mkStep(new Step2(node, state3, patchText, haltText));
-  };
-  var buildKeyed = function(v, build, ns1, name1, as1, ch1) {
-    var el = createElement(toNullable(ns1), name1, v.document);
-    var node = toNode2(el);
-    var onChild = function(v1, ix, v2) {
-      var res = build(v2.value1);
-      insertChildIx(ix, extract2(res), node);
-      return res;
-    };
-    var children2 = strMapWithIxE(ch1, fst, onChild);
-    var attrs = v.buildAttributes(el)(as1);
-    var state3 = {
-      build,
-      node,
-      attrs,
-      ns: ns1,
-      name: name1,
-      children: children2,
-      length: length(ch1)
-    };
-    return mkStep(new Step2(node, state3, patchKeyed, haltKeyed));
-  };
-  var buildElem = function(v, build, ns1, name1, as1, ch1) {
-    var el = createElement(toNullable(ns1), name1, v.document);
-    var node = toNode2(el);
-    var onChild = function(ix, child) {
-      var res = build(child);
-      insertChildIx(ix, extract2(res), node);
-      return res;
-    };
-    var children2 = forE2(ch1, onChild);
-    var attrs = v.buildAttributes(el)(as1);
-    var state3 = {
-      build,
-      node,
-      attrs,
-      ns: ns1,
-      name: name1,
-      children: children2
-    };
-    return mkStep(new Step2(node, state3, patchElem, haltElem));
-  };
-  var buildVDom = function(spec) {
-    var $lazy_build = $runtime_lazy6("build", "Halogen.VDom.DOM", function() {
-      return function(v) {
-        if (v instanceof Text2) {
-          return buildText(spec, $lazy_build(59), v.value0);
-        }
-        ;
-        if (v instanceof Elem2) {
-          return buildElem(spec, $lazy_build(60), v.value0, v.value1, v.value2, v.value3);
-        }
-        ;
-        if (v instanceof Keyed) {
-          return buildKeyed(spec, $lazy_build(61), v.value0, v.value1, v.value2, v.value3);
-        }
-        ;
-        if (v instanceof Widget) {
-          return buildWidget(spec, $lazy_build(62), v.value0);
-        }
-        ;
-        if (v instanceof Grafted) {
-          return $lazy_build(63)(runGraft(v.value0));
-        }
-        ;
-        throw new Error("Failed pattern match at Halogen.VDom.DOM (line 58, column 27 - line 63, column 52): " + [v.constructor.name]);
-      };
-    });
-    var build = $lazy_build(58);
-    return build;
-  };
-
-  // output/Foreign/foreign.js
-  function typeOf(value14) {
-    return typeof value14;
-  }
-  function tagOf(value14) {
-    return Object.prototype.toString.call(value14).slice(8, -1);
-  }
-
-  // output/Data.List.NonEmpty/index.js
-  var singleton7 = /* @__PURE__ */ (function() {
-    var $200 = singleton3(plusList);
-    return function($201) {
-      return NonEmptyList($200($201));
-    };
-  })();
-  var cons = function(y) {
-    return function(v) {
-      return new NonEmpty(y, new Cons(v.value0, v.value1));
-    };
-  };
-
-  // output/Foreign/index.js
-  var TypeMismatch = /* @__PURE__ */ (function() {
-    function TypeMismatch2(value0, value1) {
-      this.value0 = value0;
-      this.value1 = value1;
-    }
-    ;
-    TypeMismatch2.create = function(value0) {
-      return function(value1) {
-        return new TypeMismatch2(value0, value1);
-      };
-    };
-    return TypeMismatch2;
-  })();
-  var unsafeToForeign = unsafeCoerce2;
-  var unsafeFromForeign = unsafeCoerce2;
-  var fail = function(dictMonad) {
-    var $153 = throwError(monadThrowExceptT(dictMonad));
-    return function($154) {
-      return $153(singleton7($154));
-    };
-  };
-  var unsafeReadTagged = function(dictMonad) {
-    var pure18 = pure(applicativeExceptT(dictMonad));
-    var fail1 = fail(dictMonad);
-    return function(tag) {
-      return function(value14) {
-        if (tagOf(value14) === tag) {
-          return pure18(unsafeFromForeign(value14));
-        }
-        ;
-        if (otherwise) {
-          return fail1(new TypeMismatch(tag, tagOf(value14)));
-        }
-        ;
-        throw new Error("Failed pattern match at Foreign (line 123, column 1 - line 123, column 104): " + [tag.constructor.name, value14.constructor.name]);
-      };
-    };
-  };
-  var readString = function(dictMonad) {
-    return unsafeReadTagged(dictMonad)("String");
-  };
-
-  // output/Foreign.Object/foreign.js
-  function _lookup(no, yes, k, m) {
-    return k in m ? yes(m[k]) : no;
-  }
-  function toArrayWithKey(f) {
-    return function(m) {
-      var r = [];
-      for (var k in m) {
-        if (hasOwnProperty.call(m, k)) {
-          r.push(f(k)(m[k]));
-        }
-      }
-      return r;
-    };
-  }
-  var keys3 = Object.keys || toArrayWithKey(function(k) {
-    return function() {
-      return k;
-    };
-  });
-
-  // output/Foreign.Object/index.js
-  var lookup4 = /* @__PURE__ */ (function() {
-    return runFn4(_lookup)(Nothing.value)(Just.create);
-  })();
-
-  // output/Halogen.VDom.DOM.Prop/index.js
-  var $runtime_lazy7 = function(name16, moduleName, init3) {
-    var state3 = 0;
-    var val;
-    return function(lineNumber) {
-      if (state3 === 2) return val;
-      if (state3 === 1) throw new ReferenceError(name16 + " was needed before it finished initializing (module " + moduleName + ", line " + lineNumber + ")", moduleName, lineNumber);
-      state3 = 1;
-      val = init3();
-      state3 = 2;
-      return val;
-    };
-  };
-  var Created = /* @__PURE__ */ (function() {
-    function Created2(value0) {
-      this.value0 = value0;
-    }
-    ;
-    Created2.create = function(value0) {
-      return new Created2(value0);
-    };
-    return Created2;
-  })();
-  var Removed = /* @__PURE__ */ (function() {
-    function Removed2(value0) {
-      this.value0 = value0;
-    }
-    ;
-    Removed2.create = function(value0) {
-      return new Removed2(value0);
-    };
-    return Removed2;
-  })();
-  var Attribute = /* @__PURE__ */ (function() {
-    function Attribute2(value0, value1, value22) {
-      this.value0 = value0;
-      this.value1 = value1;
-      this.value2 = value22;
-    }
-    ;
-    Attribute2.create = function(value0) {
-      return function(value1) {
-        return function(value22) {
-          return new Attribute2(value0, value1, value22);
-        };
-      };
-    };
-    return Attribute2;
-  })();
-  var Property = /* @__PURE__ */ (function() {
-    function Property2(value0, value1) {
-      this.value0 = value0;
-      this.value1 = value1;
-    }
-    ;
-    Property2.create = function(value0) {
-      return function(value1) {
-        return new Property2(value0, value1);
-      };
-    };
-    return Property2;
-  })();
-  var Handler = /* @__PURE__ */ (function() {
-    function Handler2(value0, value1) {
-      this.value0 = value0;
-      this.value1 = value1;
-    }
-    ;
-    Handler2.create = function(value0) {
-      return function(value1) {
-        return new Handler2(value0, value1);
-      };
-    };
-    return Handler2;
-  })();
-  var Ref = /* @__PURE__ */ (function() {
-    function Ref2(value0) {
-      this.value0 = value0;
-    }
-    ;
-    Ref2.create = function(value0) {
-      return new Ref2(value0);
-    };
-    return Ref2;
-  })();
-  var unsafeGetProperty = unsafeGetAny;
-  var setProperty = unsafeSetAny;
-  var removeProperty = function(key2, el) {
-    var v = hasAttribute(nullImpl, key2, el);
-    if (v) {
-      return removeAttribute(nullImpl, key2, el);
-    }
-    ;
-    var v1 = typeOf(unsafeGetAny(key2, el));
-    if (v1 === "string") {
-      return unsafeSetAny(key2, "", el);
-    }
-    ;
-    if (key2 === "rowSpan") {
-      return unsafeSetAny(key2, 1, el);
-    }
-    ;
-    if (key2 === "colSpan") {
-      return unsafeSetAny(key2, 1, el);
-    }
-    ;
-    return unsafeSetAny(key2, jsUndefined, el);
-  };
-  var propToStrKey = function(v) {
-    if (v instanceof Attribute && v.value0 instanceof Just) {
-      return "attr/" + (v.value0.value0 + (":" + v.value1));
-    }
-    ;
-    if (v instanceof Attribute) {
-      return "attr/:" + v.value1;
-    }
-    ;
-    if (v instanceof Property) {
-      return "prop/" + v.value0;
-    }
-    ;
-    if (v instanceof Handler) {
-      return "handler/" + v.value0;
-    }
-    ;
-    if (v instanceof Ref) {
-      return "ref";
-    }
-    ;
-    throw new Error("Failed pattern match at Halogen.VDom.DOM.Prop (line 182, column 16 - line 187, column 16): " + [v.constructor.name]);
-  };
-  var propFromString = unsafeCoerce2;
-  var propFromNumber = unsafeCoerce2;
-  var propFromBoolean = unsafeCoerce2;
-  var buildProp = function(emit) {
-    return function(el) {
-      var removeProp = function(prevEvents) {
-        return function(v, v1) {
-          if (v1 instanceof Attribute) {
-            return removeAttribute(toNullable(v1.value0), v1.value1, el);
-          }
-          ;
-          if (v1 instanceof Property) {
-            return removeProperty(v1.value0, el);
-          }
-          ;
-          if (v1 instanceof Handler) {
-            var handler3 = unsafeLookup(v1.value0, prevEvents);
-            return removeEventListener2(v1.value0, fst(handler3), el);
-          }
-          ;
-          if (v1 instanceof Ref) {
-            return unit;
-          }
-          ;
-          throw new Error("Failed pattern match at Halogen.VDom.DOM.Prop (line 169, column 5 - line 179, column 18): " + [v1.constructor.name]);
-        };
-      };
-      var mbEmit = function(v) {
-        if (v instanceof Just) {
-          return emit(v.value0)();
-        }
-        ;
-        return unit;
-      };
-      var haltProp = function(state3) {
-        var v = lookup4("ref")(state3.props);
-        if (v instanceof Just && v.value0 instanceof Ref) {
-          return mbEmit(v.value0.value0(new Removed(el)));
-        }
-        ;
-        return unit;
-      };
-      var diffProp = function(prevEvents, events) {
-        return function(v, v1, v11, v2) {
-          if (v11 instanceof Attribute && v2 instanceof Attribute) {
-            var $66 = v11.value2 === v2.value2;
-            if ($66) {
-              return v2;
-            }
-            ;
-            setAttribute(toNullable(v2.value0), v2.value1, v2.value2, el);
-            return v2;
-          }
-          ;
-          if (v11 instanceof Property && v2 instanceof Property) {
-            var v4 = refEq2(v11.value1, v2.value1);
-            if (v4) {
-              return v2;
-            }
-            ;
-            if (v2.value0 === "value") {
-              var elVal = unsafeGetProperty("value", el);
-              var $75 = refEq2(elVal, v2.value1);
-              if ($75) {
-                return v2;
-              }
-              ;
-              setProperty(v2.value0, v2.value1, el);
-              return v2;
-            }
-            ;
-            setProperty(v2.value0, v2.value1, el);
-            return v2;
-          }
-          ;
-          if (v11 instanceof Handler && v2 instanceof Handler) {
-            var handler3 = unsafeLookup(v2.value0, prevEvents);
-            write(v2.value1)(snd(handler3))();
-            pokeMutMap(v2.value0, handler3, events);
-            return v2;
-          }
-          ;
-          return v2;
-        };
-      };
-      var applyProp = function(events) {
-        return function(v, v1, v2) {
-          if (v2 instanceof Attribute) {
-            setAttribute(toNullable(v2.value0), v2.value1, v2.value2, el);
-            return v2;
-          }
-          ;
-          if (v2 instanceof Property) {
-            setProperty(v2.value0, v2.value1, el);
-            return v2;
-          }
-          ;
-          if (v2 instanceof Handler) {
-            var v3 = unsafeGetAny(v2.value0, events);
-            if (unsafeHasAny(v2.value0, events)) {
-              write(v2.value1)(snd(v3))();
-              return v2;
-            }
-            ;
-            var ref2 = $$new(v2.value1)();
-            var listener = eventListener(function(ev) {
-              return function __do2() {
-                var f$prime = read(ref2)();
-                return mbEmit(f$prime(ev));
-              };
-            })();
-            pokeMutMap(v2.value0, new Tuple(listener, ref2), events);
-            addEventListener2(v2.value0, listener, el);
-            return v2;
-          }
-          ;
-          if (v2 instanceof Ref) {
-            mbEmit(v2.value0(new Created(el)));
-            return v2;
-          }
-          ;
-          throw new Error("Failed pattern match at Halogen.VDom.DOM.Prop (line 113, column 5 - line 135, column 15): " + [v2.constructor.name]);
-        };
-      };
-      var $lazy_patchProp = $runtime_lazy7("patchProp", "Halogen.VDom.DOM.Prop", function() {
-        return function(state3, ps2) {
-          var events = newMutMap();
-          var onThis = removeProp(state3.events);
-          var onThese = diffProp(state3.events, events);
-          var onThat = applyProp(events);
-          var props = diffWithKeyAndIxE(state3.props, ps2, propToStrKey, onThese, onThis, onThat);
-          var nextState = {
-            events: unsafeFreeze2(events),
-            props
-          };
-          return mkStep(new Step2(unit, nextState, $lazy_patchProp(100), haltProp));
-        };
-      });
-      var patchProp = $lazy_patchProp(87);
-      var renderProp = function(ps1) {
-        var events = newMutMap();
-        var ps1$prime = strMapWithIxE(ps1, propToStrKey, applyProp(events));
-        var state3 = {
-          events: unsafeFreeze2(events),
-          props: ps1$prime
-        };
-        return mkStep(new Step2(unit, state3, patchProp, haltProp));
-      };
-      return renderProp;
-    };
-  };
-
-  // output/Halogen.HTML.Core/index.js
-  var HTML = function(x) {
-    return x;
-  };
-  var toPropValue = function(dict) {
-    return dict.toPropValue;
-  };
-  var text5 = function($29) {
-    return HTML(Text2.create($29));
-  };
-  var prop = function(dictIsProp) {
-    var toPropValue1 = toPropValue(dictIsProp);
-    return function(v) {
-      var $31 = Property.create(v);
-      return function($32) {
-        return $31(toPropValue1($32));
-      };
-    };
-  };
-  var keyed = function(ns) {
-    return function(name16) {
-      return function(props) {
-        return function(children2) {
-          return new Keyed(ns, name16, props, children2);
-        };
-      };
-    };
-  };
-  var isPropString = {
-    toPropValue: propFromString
-  };
-  var isPropStepValue = {
-    toPropValue: function($36) {
-      return propFromString(renderStepValue($36));
-    }
-  };
-  var isPropNumber = {
-    toPropValue: propFromNumber
-  };
-  var isPropInputType = {
-    toPropValue: function($45) {
-      return propFromString(renderInputType($45));
-    }
-  };
-  var isPropBoolean = {
-    toPropValue: propFromBoolean
-  };
-  var handler = /* @__PURE__ */ (function() {
-    return Handler.create;
-  })();
-  var element = function(ns) {
-    return function(name16) {
-      return function(props) {
-        return function(children2) {
-          return new Elem2(ns, name16, props, children2);
-        };
-      };
-    };
-  };
-  var attr = function(ns) {
-    return function(v) {
-      return Attribute.create(ns)(v);
-    };
-  };
+  var empty5 = empty2;
 
   // output/Control.Applicative.Free/index.js
   var identity7 = /* @__PURE__ */ identity(categoryFn);
@@ -13156,7 +13773,7 @@
     return Lift.create;
   })();
   var goLeft = function(dictApplicative) {
-    var pure18 = pure(dictApplicative);
+    var pure19 = pure(dictApplicative);
     return function(fStack) {
       return function(valStack) {
         return function(nat) {
@@ -13164,7 +13781,7 @@
             return function(count) {
               if (func instanceof Pure) {
                 return new Tuple(new Cons({
-                  func: pure18(func.value0),
+                  func: pure19(func.value0),
                   count
                 }, fStack), valStack);
               }
@@ -13177,7 +13794,7 @@
               }
               ;
               if (func instanceof Ap) {
-                return goLeft(dictApplicative)(fStack)(cons(func.value1)(valStack))(nat)(func.value0)(count + 1 | 0);
+                return goLeft(dictApplicative)(fStack)(cons2(func.value1)(valStack))(nat)(func.value0)(count + 1 | 0);
               }
               ;
               throw new Error("Failed pattern match at Control.Applicative.Free (line 102, column 41 - line 105, column 81): " + [func.constructor.name]);
@@ -13235,7 +13852,7 @@
   };
   var foldFreeAp = function(dictApplicative) {
     var goApply1 = goApply(dictApplicative);
-    var pure18 = pure(dictApplicative);
+    var pure19 = pure(dictApplicative);
     var goLeft1 = goLeft(dictApplicative);
     return function(nat) {
       return function(z) {
@@ -13244,7 +13861,7 @@
           var $tco_result;
           function $tco_loop(v) {
             if (v.value1.value0 instanceof Pure) {
-              var v1 = goApply1(v.value0)(v.value1.value1)(pure18(v.value1.value0.value0));
+              var v1 = goApply1(v.value0)(v.value1.value1)(pure19(v.value1.value0.value0));
               if (v1 instanceof Left) {
                 $tco_done = true;
                 return v1.value0;
@@ -13507,13 +14124,13 @@
   var empty7 = /* @__PURE__ */ (function() {
     return CatNil.value;
   })();
-  var append9 = link;
+  var append10 = link;
   var semigroupCatList = {
-    append: append9
+    append: append10
   };
   var snoc4 = function(cat) {
     return function(a2) {
-      return append9(cat)(new CatCons(a2, empty6));
+      return append10(cat)(new CatCons(a2, empty6));
     };
   };
 
@@ -13530,7 +14147,7 @@
       return val;
     };
   };
-  var append10 = /* @__PURE__ */ append(semigroupCatList);
+  var append11 = /* @__PURE__ */ append(semigroupCatList);
   var Free = /* @__PURE__ */ (function() {
     function Free2(value0, value1) {
       this.value0 = value0;
@@ -13576,7 +14193,7 @@
       };
       var concatF = function(v22) {
         return function(r) {
-          return new Free(v22.value0, append10(v22.value1)(r));
+          return new Free(v22.value0, append11(v22.value1)(r));
         };
       };
       if (v.value0 instanceof Return) {
@@ -13659,22 +14276,22 @@
       }
     };
   });
-  var pure7 = /* @__PURE__ */ pure(freeApplicative);
+  var pure8 = /* @__PURE__ */ pure(freeApplicative);
   var liftF = function(f) {
     return fromView(new Bind(f, function($192) {
-      return pure7($192);
+      return pure8($192);
     }));
   };
   var foldFree = function(dictMonadRec) {
     var Monad0 = dictMonadRec.Monad0();
     var map114 = map(Monad0.Bind1().Apply0().Functor0());
-    var pure18 = pure(Monad0.Applicative0());
+    var pure19 = pure(Monad0.Applicative0());
     var tailRecM4 = tailRecM(dictMonadRec);
     return function(k) {
       var go2 = function(f) {
         var v = toView(f);
         if (v instanceof Return) {
-          return map114(Done.create)(pure18(v.value0));
+          return map114(Done.create)(pure19(v.value0));
         }
         ;
         if (v instanceof Bind) {
@@ -13705,8 +14322,8 @@
   // output/Halogen.Subscription/index.js
   var $$void5 = /* @__PURE__ */ $$void(functorEffect);
   var coerce4 = /* @__PURE__ */ coerce();
-  var bind6 = /* @__PURE__ */ bind(bindEffect);
-  var append11 = /* @__PURE__ */ append(semigroupArray);
+  var bind7 = /* @__PURE__ */ bind(bindEffect);
+  var append15 = /* @__PURE__ */ append(semigroupArray);
   var traverse_2 = /* @__PURE__ */ traverse_(applicativeEffect);
   var traverse_1 = /* @__PURE__ */ traverse_2(foldableArray);
   var unsubscribe = function(v) {
@@ -13731,13 +14348,13 @@
       emitter: function(k) {
         return function __do2() {
           modify_(function(v) {
-            return append11(v)([k]);
+            return append15(v)([k]);
           })(subscribers)();
           return modify_(deleteBy(unsafeRefEq)(k))(subscribers);
         };
       },
       listener: function(a2) {
-        return bind6(read(subscribers))(traverse_1(function(k) {
+        return bind7(read(subscribers))(traverse_1(function(k) {
           return k(a2);
         }));
       }
@@ -13937,19 +14554,19 @@
     return liftF(new Fork(hmu, identity8));
   };
   var bindHalogenM = freeBind;
-  var bind7 = /* @__PURE__ */ bind(bindHalogenM);
+  var bind8 = /* @__PURE__ */ bind(bindHalogenM);
   var applicativeHalogenM = freeApplicative;
-  var pure8 = /* @__PURE__ */ pure(applicativeHalogenM);
+  var pure9 = /* @__PURE__ */ pure(applicativeHalogenM);
   var monadRecHalogenM = {
     tailRecM: function(k) {
       return function(a2) {
-        return bind7(k(a2))(function(v) {
+        return bind8(k(a2))(function(v) {
           if (v instanceof Loop) {
             return tailRecM(monadRecHalogenM)(k)(v.value0);
           }
           ;
           if (v instanceof Done) {
-            return pure8(v.value0);
+            return pure9(v.value0);
           }
           ;
           throw new Error("Failed pattern match at Halogen.Query.HalogenM (line 105, column 26 - line 107, column 21): " + [v.constructor.name]);
@@ -14052,7 +14669,7 @@
           return mkStep(new Step2(extract2(state3.vdom), state3, $lazy_patchThunk(112), haltThunk));
         }
         ;
-        var vdom = step2(state3.vdom, toVDom(runThunk(t2)));
+        var vdom = step(state3.vdom, toVDom(runThunk(t2)));
         return mkStep(new Step2(extract2(vdom), {
           vdom,
           thunk: t2
@@ -14075,8 +14692,8 @@
   // output/Halogen.Component/index.js
   var voidLeft4 = /* @__PURE__ */ voidLeft(functorHalogenM);
   var traverse_3 = /* @__PURE__ */ traverse_(applicativeHalogenM)(foldableMaybe);
-  var map21 = /* @__PURE__ */ map(functorHalogenM);
-  var pure9 = /* @__PURE__ */ pure(applicativeHalogenM);
+  var map23 = /* @__PURE__ */ map(functorHalogenM);
+  var pure10 = /* @__PURE__ */ pure(applicativeHalogenM);
   var ComponentSlot = /* @__PURE__ */ (function() {
     function ComponentSlot2(value0) {
       this.value0 = value0;
@@ -14119,7 +14736,7 @@
       ;
       if (v instanceof Query) {
         return unCoyoneda(function(g) {
-          var $45 = map21(maybe(v.value1(unit))(g));
+          var $45 = map23(maybe(v.value1(unit))(g));
           return function($46) {
             return $45(args.handleQuery($46));
           };
@@ -14132,52 +14749,21 @@
   var mkComponent = unsafeCoerce2;
   var defaultEval = /* @__PURE__ */ (function() {
     return {
-      handleAction: $$const(pure9(unit)),
-      handleQuery: $$const(pure9(Nothing.value)),
+      handleAction: $$const(pure10(unit)),
+      handleQuery: $$const(pure10(Nothing.value)),
       receive: $$const(Nothing.value),
       initialize: Nothing.value,
       finalize: Nothing.value
     };
   })();
 
-  // output/Halogen.HTML.Elements/index.js
-  var keyed2 = /* @__PURE__ */ (function() {
-    return keyed(Nothing.value);
-  })();
-  var element2 = /* @__PURE__ */ (function() {
-    return element(Nothing.value);
-  })();
-  var h1 = /* @__PURE__ */ element2("h1");
-  var h1_ = /* @__PURE__ */ h1([]);
-  var h2 = /* @__PURE__ */ element2("h2");
-  var h2_ = /* @__PURE__ */ h2([]);
-  var header = /* @__PURE__ */ element2("header");
-  var input2 = function(props) {
-    return element2("input")(props)([]);
-  };
-  var li = /* @__PURE__ */ element2("li");
-  var li_ = /* @__PURE__ */ li([]);
-  var nav = /* @__PURE__ */ element2("nav");
-  var option = /* @__PURE__ */ element2("option");
-  var p = /* @__PURE__ */ element2("p");
-  var section = /* @__PURE__ */ element2("section");
-  var select3 = /* @__PURE__ */ element2("select");
-  var span3 = /* @__PURE__ */ element2("span");
-  var strong = /* @__PURE__ */ element2("strong");
-  var strong_ = /* @__PURE__ */ strong([]);
-  var ul = /* @__PURE__ */ element2("ul");
-  var div4 = /* @__PURE__ */ element2("div");
-  var button = /* @__PURE__ */ element2("button");
-  var aside = /* @__PURE__ */ element2("aside");
-  var a = /* @__PURE__ */ element2("a");
-
   // output/Halogen.HTML.Elements.Keyed/index.js
   var div5 = /* @__PURE__ */ keyed2("div");
 
   // output/Control.Monad.Except/index.js
-  var unwrap2 = /* @__PURE__ */ unwrap();
+  var unwrap3 = /* @__PURE__ */ unwrap();
   var runExcept = function($3) {
-    return unwrap2(runExceptT($3));
+    return unwrap3(runExceptT($3));
   };
 
   // output/Foreign.Index/foreign.js
@@ -14188,10 +14774,10 @@
   // output/Foreign.Index/index.js
   var unsafeReadProp = function(dictMonad) {
     var fail2 = fail(dictMonad);
-    var pure18 = pure(applicativeExceptT(dictMonad));
+    var pure19 = pure(applicativeExceptT(dictMonad));
     return function(k) {
       return function(value14) {
-        return unsafeReadPropImpl(fail2(new TypeMismatch("object", typeOf(value14))), pure18, k, value14);
+        return unsafeReadPropImpl(fail2(new TypeMismatch("object", typeOf(value14))), pure19, k, value14);
       };
     };
   };
@@ -14219,7 +14805,7 @@
   var click2 = "click";
 
   // output/Halogen.HTML.Events/index.js
-  var map23 = /* @__PURE__ */ map(functorMaybe);
+  var map24 = /* @__PURE__ */ map(functorMaybe);
   var composeKleisli2 = /* @__PURE__ */ composeKleisli(bindMaybe);
   var composeKleisliFlipped3 = /* @__PURE__ */ composeKleisliFlipped(/* @__PURE__ */ bindExceptT(monadIdentity));
   var readProp2 = /* @__PURE__ */ readProp(monadIdentity);
@@ -14228,7 +14814,7 @@
   var handler$prime = function(et) {
     return function(f) {
       return handler(et)(function(ev) {
-        return map23(Action.create)(f(ev));
+        return map24(Action.create)(f(ev));
       });
     };
   };
@@ -14262,39 +14848,7 @@
     };
   };
   var onValueChange = /* @__PURE__ */ addForeignPropHandler(change)("value")(readString2);
-  var onValueInput = /* @__PURE__ */ addForeignPropHandler(input)("value")(readString2);
-
-  // output/Halogen.HTML.Properties/index.js
-  var unwrap3 = /* @__PURE__ */ unwrap();
-  var prop2 = function(dictIsProp) {
-    return prop(dictIsProp);
-  };
-  var prop1 = /* @__PURE__ */ prop2(isPropBoolean);
-  var prop22 = /* @__PURE__ */ prop2(isPropString);
-  var prop4 = /* @__PURE__ */ prop2(isPropNumber);
-  var selected2 = /* @__PURE__ */ prop1("selected");
-  var step3 = /* @__PURE__ */ prop2(isPropStepValue)("step");
-  var title2 = /* @__PURE__ */ prop22("title");
-  var type_18 = function(dictIsProp) {
-    return prop2(dictIsProp)("type");
-  };
-  var value12 = function(dictIsProp) {
-    return prop2(dictIsProp)("value");
-  };
-  var min9 = /* @__PURE__ */ prop4("min");
-  var max15 = /* @__PURE__ */ prop4("max");
-  var id2 = /* @__PURE__ */ prop22("id");
-  var href4 = /* @__PURE__ */ prop22("href");
-  var class_ = /* @__PURE__ */ (function() {
-    var $36 = prop22("className");
-    return function($37) {
-      return $36(unwrap3($37));
-    };
-  })();
-  var attr2 = /* @__PURE__ */ (function() {
-    return attr(Nothing.value);
-  })();
-  var style2 = /* @__PURE__ */ attr2("style");
+  var onValueInput = /* @__PURE__ */ addForeignPropHandler(input2)("value")(readString2);
 
   // output/Halogen.Query.Event/index.js
   var traverse_4 = /* @__PURE__ */ traverse_(applicativeEffect)(foldableMaybe);
@@ -14306,8 +14860,8 @@
             var listener = eventListener(function(ev) {
               return traverse_4(push2)(f(ev));
             })();
-            addEventListener(eventType)(listener)(false)(target6)();
-            return removeEventListener(eventType)(listener)(false)(target6);
+            addEventListener2(eventType)(listener)(false)(target6)();
+            return removeEventListener2(eventType)(listener)(false)(target6);
           };
         });
       };
@@ -14368,8 +14922,8 @@
         return function(lchs) {
           return function __do2() {
             var selfRef = $$new({})();
-            var childrenIn = $$new(empty4)();
-            var childrenOut = $$new(empty4)();
+            var childrenIn = $$new(empty5)();
+            var childrenOut = $$new(empty5)();
             var handlerRef = $$new(handler3)();
             var pendingQueries = $$new(new Just(Nil.value))();
             var pendingOuts = $$new(new Just(Nil.value))();
@@ -14381,7 +14935,7 @@
               component,
               state: component.initialState(input3),
               refs: empty2,
-              children: empty4,
+              children: empty5,
               childrenIn,
               childrenOut,
               selfRef,
@@ -14406,7 +14960,7 @@
   // output/Halogen.Aff.Driver.Eval/index.js
   var traverse_5 = /* @__PURE__ */ traverse_(applicativeEffect)(foldableMaybe);
   var bindFlipped5 = /* @__PURE__ */ bindFlipped(bindMaybe);
-  var lookup6 = /* @__PURE__ */ lookup(ordSubscriptionId);
+  var lookup8 = /* @__PURE__ */ lookup(ordSubscriptionId);
   var bind13 = /* @__PURE__ */ bind(bindAff);
   var liftEffect4 = /* @__PURE__ */ liftEffect(monadEffectAff);
   var discard3 = /* @__PURE__ */ discard(discardUnit);
@@ -14415,15 +14969,15 @@
   var traverse_22 = /* @__PURE__ */ traverse_12(foldableList);
   var fork3 = /* @__PURE__ */ fork2(monadForkAff);
   var parSequence_2 = /* @__PURE__ */ parSequence_(parallelAff)(applicativeParAff)(foldableList);
-  var pure10 = /* @__PURE__ */ pure(applicativeAff);
-  var map25 = /* @__PURE__ */ map(functorCoyoneda);
+  var pure11 = /* @__PURE__ */ pure(applicativeAff);
+  var map26 = /* @__PURE__ */ map(functorCoyoneda);
   var parallel3 = /* @__PURE__ */ parallel(parallelAff);
   var map111 = /* @__PURE__ */ map(functorAff);
   var sequential2 = /* @__PURE__ */ sequential(parallelAff);
-  var map26 = /* @__PURE__ */ map(functorMaybe);
-  var insert5 = /* @__PURE__ */ insert(ordSubscriptionId);
+  var map27 = /* @__PURE__ */ map(functorMaybe);
+  var insert6 = /* @__PURE__ */ insert(ordSubscriptionId);
   var retractFreeAp2 = /* @__PURE__ */ retractFreeAp(applicativeParAff);
-  var $$delete2 = /* @__PURE__ */ $$delete(ordForkId);
+  var $$delete3 = /* @__PURE__ */ $$delete(ordForkId);
   var unlessM2 = /* @__PURE__ */ unlessM(monadEffect);
   var insert1 = /* @__PURE__ */ insert(ordForkId);
   var traverse_32 = /* @__PURE__ */ traverse_12(foldableMaybe);
@@ -14436,7 +14990,7 @@
       return function __do2() {
         var v = read(ref2)();
         var subs = read(v.subscriptions)();
-        return traverse_5(unsubscribe)(bindFlipped5(lookup6(sid))(subs))();
+        return traverse_5(unsubscribe)(bindFlipped5(lookup8(sid))(subs))();
       };
     };
   };
@@ -14465,7 +15019,7 @@
           return bind13(liftEffect4(read(lchs)))(function(v) {
             return discard1(traverse_22(fork3)(v.finalizers))(function() {
               return discard1(parSequence_2(v.initializers))(function() {
-                return pure10(result);
+                return pure11(result);
               });
             });
           });
@@ -14490,7 +15044,7 @@
     return function(ref2) {
       return function(q2) {
         return bind13(liftEffect4(read(ref2)))(function(v) {
-          return evalM(render2)(ref2)(v["component"]["eval"](new Query(map25(Just.create)(liftCoyoneda(q2)), $$const(Nothing.value))));
+          return evalM(render2)(ref2)(v["component"]["eval"](new Query(map26(Just.create)(liftCoyoneda(q2)), $$const(Nothing.value))));
         });
       };
     };
@@ -14520,7 +15074,7 @@
               return bind13(liftEffect4(read(ref2)))(function(v2) {
                 var v3 = v1.value0(v2.state);
                 if (unsafeRefEq(v2.state)(v3.value1)) {
-                  return pure10(v3.value0);
+                  return pure11(v3.value0);
                 }
                 ;
                 if (otherwise) {
@@ -14543,7 +15097,7 @@
                     state: v3.value1
                   })(ref2)))(function() {
                     return discard1(handleLifecycle(v2.lifecycleHandlers)(render2(v2.lifecycleHandlers)(ref2)))(function() {
-                      return pure10(v3.value0);
+                      return pure11(v3.value0);
                     });
                   });
                 }
@@ -14558,8 +15112,8 @@
                   return handleAff(evalF(render2)(ref2)(new Action(act)));
                 })))(function(finalize) {
                   return bind13(liftEffect4(read(ref2)))(function(v2) {
-                    return discard1(liftEffect4(modify_(map26(insert5(sid)(finalize)))(v2.subscriptions)))(function() {
-                      return pure10(v1.value1(sid));
+                    return discard1(liftEffect4(modify_(map27(insert6(sid)(finalize)))(v2.subscriptions)))(function() {
+                      return pure11(v1.value1(sid));
                     });
                   });
                 });
@@ -14568,7 +15122,7 @@
             ;
             if (v1 instanceof Unsubscribe) {
               return discard1(liftEffect4(unsubscribe3(v1.value0)(ref2)))(function() {
-                return pure10(v1.value1);
+                return pure11(v1.value1);
               });
             }
             ;
@@ -14584,7 +15138,7 @@
               return bind13(liftEffect4(read(ref2)))(function(v2) {
                 return bind13(liftEffect4(read(v2.handlerRef)))(function(handler3) {
                   return discard1(queueOrRun(v2.pendingOuts)(handler3(v1.value0)))(function() {
-                    return pure10(v1.value1);
+                    return pure11(v1.value1);
                   });
                 });
               });
@@ -14604,11 +15158,11 @@
                 return bind13(liftEffect4(read(ref2)))(function(v2) {
                   return bind13(liftEffect4($$new(false)))(function(doneRef) {
                     return bind13(fork3($$finally(liftEffect4(function __do2() {
-                      modify_($$delete2(fid))(v2.forks)();
+                      modify_($$delete3(fid))(v2.forks)();
                       return write(true)(doneRef)();
                     }))(evalM(render2)(ref2)(v1.value0))))(function(fiber) {
                       return discard1(liftEffect4(unlessM2(read(doneRef))(modify_(insert1(fid)(fiber))(v2.forks))))(function() {
-                        return pure10(v1.value1(fid));
+                        return pure11(v1.value1(fid));
                       });
                     });
                   });
@@ -14620,7 +15174,7 @@
               return bind13(liftEffect4(read(ref2)))(function(v2) {
                 return bind13(liftEffect4(read(v2.forks)))(function(forkMap) {
                   return discard1(traverse_32(joinFiber)(lookup1(v1.value0)(forkMap)))(function() {
-                    return pure10(v1.value1);
+                    return pure11(v1.value1);
                   });
                 });
               });
@@ -14630,7 +15184,7 @@
               return bind13(liftEffect4(read(ref2)))(function(v2) {
                 return bind13(liftEffect4(read(v2.forks)))(function(forkMap) {
                   return discard1(traverse_32(killFiber(error("Cancelled")))(lookup1(v1.value0)(forkMap)))(function() {
-                    return pure10(v1.value1);
+                    return pure11(v1.value1);
                   });
                 });
               });
@@ -14638,7 +15192,7 @@
             ;
             if (v1 instanceof GetRef) {
               return bind13(liftEffect4(read(ref2)))(function(v2) {
-                return pure10(v1.value1(lookup22(v1.value0)(v2.refs)));
+                return pure11(v1.value1(lookup22(v1.value0)(v2.refs)));
               });
             }
             ;
@@ -14687,7 +15241,7 @@
   };
 
   // output/Halogen.Aff.Driver/index.js
-  var bind8 = /* @__PURE__ */ bind(bindEffect);
+  var bind9 = /* @__PURE__ */ bind(bindEffect);
   var discard4 = /* @__PURE__ */ discard(discardUnit);
   var for_2 = /* @__PURE__ */ for_(applicativeEffect)(foldableMaybe);
   var traverse_6 = /* @__PURE__ */ traverse_(applicativeAff)(foldableList);
@@ -14699,9 +15253,9 @@
   var discard22 = /* @__PURE__ */ discard4(bindAff);
   var parSequence_3 = /* @__PURE__ */ parSequence_(parallelAff)(applicativeParAff)(foldableList);
   var liftEffect5 = /* @__PURE__ */ liftEffect(monadEffectAff);
-  var pure11 = /* @__PURE__ */ pure(applicativeEffect);
-  var map27 = /* @__PURE__ */ map(functorEffect);
-  var pure13 = /* @__PURE__ */ pure(applicativeAff);
+  var pure13 = /* @__PURE__ */ pure(applicativeEffect);
+  var map28 = /* @__PURE__ */ map(functorEffect);
+  var pure14 = /* @__PURE__ */ pure(applicativeAff);
   var when3 = /* @__PURE__ */ when(applicativeEffect);
   var renderStateX2 = /* @__PURE__ */ renderStateX(functorEffect);
   var $$void6 = /* @__PURE__ */ $$void(functorAff);
@@ -14798,7 +15352,7 @@
               return function(childrenOutRef) {
                 return unComponentSlot(function(slot) {
                   return function __do2() {
-                    var childrenIn = map27(slot.pop)(read(childrenInRef))();
+                    var childrenIn = map28(slot.pop)(read(childrenInRef))();
                     var $$var2 = (function() {
                       if (childrenIn instanceof Just) {
                         write(childrenIn.value0.value1)(childrenInRef)();
@@ -14806,7 +15360,7 @@
                         unDriverStateX(function(st) {
                           return function __do3() {
                             flip(write)(st.handlerRef)((function() {
-                              var $65 = maybe(pure13(unit))(handler3);
+                              var $65 = maybe(pure14(unit))(handler3);
                               return function($66) {
                                 return $65(slot.output($66));
                               };
@@ -14819,7 +15373,7 @@
                       ;
                       if (childrenIn instanceof Nothing) {
                         return runComponent(lchs)((function() {
-                          var $67 = maybe(pure13(unit))(handler3);
+                          var $67 = maybe(pure14(unit))(handler3);
                           return function($68) {
                             return $67(slot.output($68));
                           };
@@ -14828,18 +15382,18 @@
                       ;
                       throw new Error("Failed pattern match at Halogen.Aff.Driver (line 213, column 14 - line 222, column 98): " + [childrenIn.constructor.name]);
                     })();
-                    var isDuplicate = map27(function($69) {
+                    var isDuplicate = map28(function($69) {
                       return isJust(slot.get($69));
                     })(read(childrenOutRef))();
                     when3(isDuplicate)(warn("Halogen: Duplicate slot address was detected during rendering, unexpected results may occur"))();
                     modify_(slot.set($$var2))(childrenOutRef)();
-                    return bind8(read($$var2))(renderStateX2(function(v) {
+                    return bind9(read($$var2))(renderStateX2(function(v) {
                       if (v instanceof Nothing) {
                         return $$throw("Halogen internal error: child was not initialized in renderChild");
                       }
                       ;
                       if (v instanceof Just) {
-                        return pure11(renderSpec2.renderChild(v.value0));
+                        return pure13(renderSpec2.renderChild(v.value0));
                       }
                       ;
                       throw new Error("Failed pattern match at Halogen.Aff.Driver (line 227, column 37 - line 229, column 50): " + [v.constructor.name]);
@@ -14854,9 +15408,9 @@
           return function($$var2) {
             return function __do2() {
               var v = read($$var2)();
-              var shouldProcessHandlers = map27(isNothing)(read(v.pendingHandlers))();
+              var shouldProcessHandlers = map28(isNothing)(read(v.pendingHandlers))();
               when3(shouldProcessHandlers)(write(new Just(Nil.value))(v.pendingHandlers))();
-              write(empty4)(v.childrenOut)();
+              write(empty5)(v.childrenOut)();
               write(v.children)(v.childrenIn)();
               var handler3 = (function() {
                 var $70 = queueOrRun(v.pendingHandlers);
@@ -14950,7 +15504,7 @@
             return function(q2) {
               return bind14(liftEffect5(read(disposed)))(function(v) {
                 if (v) {
-                  return pure13(Nothing.value);
+                  return pure14(Nothing.value);
                 }
                 ;
                 return evalQ(render2)(ref2)(q2);
@@ -14990,7 +15544,7 @@
                 };
               })())(i2)(component))();
               return unDriverStateX(function(st) {
-                return pure11({
+                return pure13({
                   query: evalDriver(disposed)(st.selfRef),
                   messages: sio.emitter,
                   dispose: dispose(disposed)(lchs)(dsx)
@@ -15047,15 +15601,15 @@
   }
 
   // output/Web.DOM.Node/index.js
-  var map28 = /* @__PURE__ */ map(functorEffect);
+  var map29 = /* @__PURE__ */ map(functorEffect);
   var parentNode2 = /* @__PURE__ */ (function() {
-    var $6 = map28(toMaybe);
+    var $6 = map29(toMaybe);
     return function($7) {
       return $6(_parentNode($7));
     };
   })();
   var nextSibling = /* @__PURE__ */ (function() {
-    var $15 = map28(toMaybe);
+    var $15 = map29(toMaybe);
     return function($16) {
       return $15(_nextSibling($16));
     };
@@ -15075,7 +15629,7 @@
     };
   };
   var $$void7 = /* @__PURE__ */ $$void(functorEffect);
-  var pure14 = /* @__PURE__ */ pure(applicativeEffect);
+  var pure15 = /* @__PURE__ */ pure(applicativeEffect);
   var traverse_7 = /* @__PURE__ */ traverse_(applicativeEffect)(foldableMaybe);
   var unwrap4 = /* @__PURE__ */ unwrap();
   var when4 = /* @__PURE__ */ when(applicativeEffect);
@@ -15083,7 +15637,7 @@
   var identity9 = /* @__PURE__ */ identity(categoryFn);
   var bind15 = /* @__PURE__ */ bind(bindAff);
   var liftEffect6 = /* @__PURE__ */ liftEffect(monadEffectAff);
-  var map29 = /* @__PURE__ */ map(functorEffect);
+  var map30 = /* @__PURE__ */ map(functorEffect);
   var bindFlipped7 = /* @__PURE__ */ bindFlipped(bindEffect);
   var substInParent = function(v) {
     return function(v1) {
@@ -15096,7 +15650,7 @@
           return $$void7(appendChild(v)(v2.value0));
         }
         ;
-        return pure14(unit);
+        return pure15(unit);
       };
     };
   };
@@ -15132,7 +15686,7 @@
                 }
                 ;
                 if (slot instanceof ThunkSlot) {
-                  var step$prime = step2(st.value0, slot.value0);
+                  var step$prime = step(st.value0, slot.value0);
                   return mkStep(new Step2(extract2(step$prime), new Just(step$prime), $lazy_patch(103), done));
                 }
                 ;
@@ -15190,7 +15744,7 @@
                   var spec = mkSpec(handler3)(renderChildRef)(document3);
                   var machine = buildVDom(spec)(v);
                   var node = extract2(machine);
-                  $$void7(appendChild(node)(toNode(container)))();
+                  $$void7(appendChild(node)(toNode2(container)))();
                   return {
                     machine,
                     node,
@@ -15204,7 +15758,7 @@
                   write(child)(v1.value0.renderChildRef)();
                   var parent2 = parentNode2(v1.value0.node)();
                   var nextSib = nextSibling(v1.value0.node)();
-                  var machine$prime = step2(v1.value0.machine, v);
+                  var machine$prime = step(v1.value0.machine, v);
                   var newNode = extract2(machine$prime);
                   when4(not2(unsafeRefEq)(v1.value0.node)(newNode))(substInParent(newNode)(nextSib)(parent2))();
                   return {
@@ -15231,7 +15785,7 @@
   var runUI2 = function(component) {
     return function(i2) {
       return function(element3) {
-        return bind15(liftEffect6(map29(toDocument)(bindFlipped7(document2)(windowImpl))))(function(document3) {
+        return bind15(liftEffect6(map30(toDocument)(bindFlipped7(document2)(windowImpl))))(function(document3) {
           return runUI(renderSpec(document3)(element3))(component)(i2);
         });
       };
@@ -15993,19 +16547,19 @@
     }
   }
   var attachCoordinatedHighlightThunked = (element3) => (identifyThunk) => (classifyFn) => (groupName) => (tooltipContentThunk) => (tooltipTrigger) => (tooltipBorderColor) => () => {
-    const group3 = groupName;
-    const fields = { element: element3, identifyThunk, classifyFn, tooltipContentThunk, tooltipTrigger, tooltipBorderColor, group: group3, stale: false };
+    const group4 = groupName;
+    const fields = { element: element3, identifyThunk, classifyFn, tooltipContentThunk, tooltipTrigger, tooltipBorderColor, group: group4, stale: false };
     const existing = element3.__hatsHighlight;
     if (existing) {
-      if (existing.group !== group3) {
+      if (existing.group !== group4) {
         removeEntry(getHatsHighlightGroup(existing.group), existing);
-        getHatsHighlightGroup(group3).push(existing);
+        getHatsHighlightGroup(group4).push(existing);
       }
       Object.assign(existing, fields);
       return;
     }
     element3.__hatsHighlight = fields;
-    getHatsHighlightGroup(group3).push(fields);
+    getHatsHighlightGroup(group4).push(fields);
     if (element3.__hatsHighlightListening) return;
     element3.__hatsHighlightListening = true;
     element3.addEventListener("mouseenter", function(event) {
@@ -16021,8 +16575,8 @@
     });
   };
   function applyHatsHighlightsWithTooltips(groupName, hoveredId, triggerElement, event) {
-    const group3 = getHatsHighlightGroup(groupName);
-    group3.forEach((entry) => {
+    const group4 = getHatsHighlightGroup(groupName);
+    group4.forEach((entry) => {
       const { element: element3, classifyFn, tooltipContentThunk, tooltipTrigger } = entry;
       ALL_HIGHLIGHT_CLASSES.forEach((cls) => element3.classList.remove(cls));
       const classification = classifyFn(hoveredId);
@@ -16074,8 +16628,8 @@
     });
   }
   function clearHatsHighlightsInGroupWithTooltips(groupName) {
-    const group3 = getHatsHighlightGroup(groupName);
-    group3.forEach((entry) => {
+    const group4 = getHatsHighlightGroup(groupName);
+    group4.forEach((entry) => {
       ALL_HIGHLIGHT_CLASSES.forEach((cls) => entry.element.classList.remove(cls));
       const tooltip = hatsElementTooltips.get(entry.element);
       if (tooltip) {
@@ -16122,16 +16676,16 @@
     }
   }
   function applyHoverInteraction(groupName, hoveredId) {
-    const group3 = getCoordInteractionGroup(groupName);
-    group3.forEach((entry) => {
+    const group4 = getCoordInteractionGroup(groupName);
+    group4.forEach((entry) => {
       const state3 = entry.respondToHover(hoveredId);
       applyStateClass(entry.element, state3);
     });
   }
   function applyBrushInteraction(groupName, box, sourceCell) {
-    const group3 = getCoordInteractionGroup(groupName);
+    const group4 = getCoordInteractionGroup(groupName);
     const selectedIds = /* @__PURE__ */ new Set();
-    group3.forEach((entry) => {
+    group4.forEach((entry) => {
       if (entry.getPosition) {
         const pos = entry.getPosition();
         const elementCell = entry.element.closest('g[id^="cell-"]');
@@ -16143,7 +16697,7 @@
         }
       }
     });
-    group3.forEach((entry) => {
+    group4.forEach((entry) => {
       const id3 = entry.identifyThunk();
       let state3;
       if (selectedIds.size === 0) {
@@ -16157,27 +16711,27 @@
     });
   }
   function applyClearInteraction(groupName) {
-    const group3 = getCoordInteractionGroup(groupName);
-    group3.forEach((entry) => {
+    const group4 = getCoordInteractionGroup(groupName);
+    group4.forEach((entry) => {
       const state3 = entry.respondToClear();
       applyStateClass(entry.element, state3);
     });
   }
   var attachCoordinatedInteractionThunked = (element3) => (identifyThunk) => (respondToHover) => (respondToBrush) => (respondToClear) => (positionThunk) => (groupName) => () => {
-    const group3 = groupName;
+    const group4 = groupName;
     const getPosition = positionThunk && positionThunk.value0 ? positionThunk.value0 : null;
-    const fields = { element: element3, identifyThunk, respondToHover, respondToBrush, respondToClear, getPosition, group: group3, stale: false };
+    const fields = { element: element3, identifyThunk, respondToHover, respondToBrush, respondToClear, getPosition, group: group4, stale: false };
     const existing = element3.__hatsInteraction;
     if (existing) {
-      if (existing.group !== group3) {
+      if (existing.group !== group4) {
         removeEntry(getCoordInteractionGroup(existing.group), existing);
-        getCoordInteractionGroup(group3).push(existing);
+        getCoordInteractionGroup(group4).push(existing);
       }
       Object.assign(existing, fields);
       return;
     }
     element3.__hatsInteraction = fields;
-    getCoordInteractionGroup(group3).push(fields);
+    getCoordInteractionGroup(group4).push(fields);
     if (element3.__hatsInteractionListening) return;
     element3.__hatsInteractionListening = true;
     element3.addEventListener("mouseenter", function(event) {
@@ -16193,7 +16747,7 @@
   };
   var activeBrushes = /* @__PURE__ */ new Map();
   var attachCoordinatedBrushThunked = (element3) => (extent) => (groupName) => () => {
-    const group3 = groupName;
+    const group4 = groupName;
     let brushRect = null;
     function getBrushRect() {
       if (!brushRect) {
@@ -16274,12 +16828,12 @@
           cancelAnimationFrame(pendingBrushFrame);
           pendingBrushFrame = null;
         }
-        applyBrushInteraction(group3, box, sourceCell);
+        applyBrushInteraction(group4, box, sourceCell);
       } else if (!pendingBrushFrame) {
         pendingBrushFrame = requestAnimationFrame(() => {
           pendingBrushFrame = null;
           lastBrushTime = performance.now();
-          applyBrushInteraction(group3, box, sourceCell);
+          applyBrushInteraction(group4, box, sourceCell);
         });
       }
     });
@@ -16292,13 +16846,13 @@
       const rect = getBrushRect();
       if (event.target !== element3 && event.target !== rect) return;
       selectionRect.setAttribute("visibility", "hidden");
-      applyClearInteraction(group3);
+      applyClearInteraction(group4);
     });
-    const handle = { element: element3, selectionRect, group: group3 };
-    if (!activeBrushes.has(group3)) {
-      activeBrushes.set(group3, []);
+    const handle = { element: element3, selectionRect, group: group4 };
+    if (!activeBrushes.has(group4)) {
+      activeBrushes.set(group4, []);
     }
-    activeBrushes.get(group3).push(handle);
+    activeBrushes.get(group4).push(handle);
   };
 
   // output/Hylograph.Transition.Tick/index.js
@@ -17172,10 +17726,10 @@
   };
 
   // output/Hylograph.HATS.InterpreterTick/index.js
-  var bind9 = /* @__PURE__ */ bind(bindEffect);
-  var append15 = /* @__PURE__ */ append(semigroupArray);
-  var map30 = /* @__PURE__ */ map(functorArray);
-  var pure15 = /* @__PURE__ */ pure(applicativeEffect);
+  var bind10 = /* @__PURE__ */ bind(bindEffect);
+  var append16 = /* @__PURE__ */ append(semigroupArray);
+  var map31 = /* @__PURE__ */ map(functorArray);
+  var pure16 = /* @__PURE__ */ pure(applicativeEffect);
   var unwrap5 = /* @__PURE__ */ unwrap();
   var map112 = /* @__PURE__ */ map(functorMaybe);
   var map210 = /* @__PURE__ */ map(functorEffect);
@@ -17184,14 +17738,14 @@
   var $$void8 = /* @__PURE__ */ $$void(functorEffect);
   var traverse_8 = /* @__PURE__ */ traverse_(applicativeEffect)(foldableArray);
   var traverseWithIndex2 = /* @__PURE__ */ traverseWithIndex(traversableWithIndexArray)(applicativeEffect);
-  var insert6 = /* @__PURE__ */ insert(ordString);
+  var insert7 = /* @__PURE__ */ insert(ordString);
   var foldM3 = /* @__PURE__ */ foldM(monadEffect);
   var fromFoldable7 = /* @__PURE__ */ fromFoldable3(foldableArray)(ordString);
-  var difference3 = /* @__PURE__ */ difference2(ordString);
+  var difference4 = /* @__PURE__ */ difference2(ordString);
   var intersection3 = /* @__PURE__ */ intersection2(ordString);
   var member3 = /* @__PURE__ */ member2(ordString);
   var fromFoldable1 = /* @__PURE__ */ fromFoldable(ordString)(foldableArray);
-  var lookup7 = /* @__PURE__ */ lookup(ordString);
+  var lookup9 = /* @__PURE__ */ lookup(ordString);
   var tooltipTriggerToInt = function(v) {
     if (v instanceof OnHover) {
       return 0;
@@ -17274,7 +17828,7 @@
           var childResults = concatMap(go2)(children2);
           var $83 = isLeaf || includeInternal;
           if ($83) {
-            return append15([node])(childResults);
+            return append16([node])(childResults);
           }
           ;
           return childResults;
@@ -17303,7 +17857,7 @@
               ;
               return [];
             })();
-            return append15(thisNode)(go2(append15(v.value0.tail)(children2)));
+            return append16(thisNode)(go2(append16(v.value0.tail)(children2)));
           }
           ;
           throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 615, column 14 - line 622, column 43): " + [v.constructor.name]);
@@ -17330,7 +17884,7 @@
     }
     ;
     if (v instanceof WithContext) {
-      return map30(function(v1) {
+      return map31(function(v1) {
         return v1.datum;
       })(v.value0);
     }
@@ -17524,7 +18078,7 @@
   var appendTo = function(p2) {
     return function(child) {
       return function __do2() {
-        appendChild(toNode2(child))(toNode2(p2))();
+        appendChild(toNode(child))(toNode(p2))();
         return unit;
       };
     };
@@ -17538,11 +18092,11 @@
               return function(easing) {
                 return function(v) {
                   if (v instanceof StaticAttr && v.value0 === "textContent") {
-                    return pure15(Nothing.value);
+                    return pure16(Nothing.value);
                   }
                   ;
                   if (v instanceof ThunkedAttr && v.value0 === "textContent") {
-                    return pure15(Nothing.value);
+                    return pure16(Nothing.value);
                   }
                   ;
                   if (v instanceof StaticAttr) {
@@ -17686,7 +18240,7 @@
                       to: toVal
                     };
                     if ($135.from instanceof Just && $135.to instanceof Just) {
-                      return pure15(new Just({
+                      return pure16(new Just({
                         attrName: v.value0,
                         from: $135.from.value0,
                         to: $135.to.value0,
@@ -17697,7 +18251,7 @@
                       }));
                     }
                     ;
-                    return pure15(Nothing.value);
+                    return pure16(Nothing.value);
                   }
                   ;
                   if (v instanceof ThunkedAttr) {
@@ -17708,7 +18262,7 @@
                       to: toVal
                     };
                     if ($142.from instanceof Just && $142.to instanceof Just) {
-                      return pure15(new Just({
+                      return pure16(new Just({
                         attrName: v.value0,
                         from: $142.from.value0,
                         to: $142.to.value0,
@@ -17719,7 +18273,7 @@
                       }));
                     }
                     ;
-                    return pure15(Nothing.value);
+                    return pure16(Nothing.value);
                   }
                   ;
                   throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 487, column 59 - line 500, column 26): " + [v.constructor.name]);
@@ -17739,7 +18293,7 @@
             return function(phaseSpec) {
               return function(idx) {
                 if (phaseSpec.transition instanceof Nothing) {
-                  return pure15([]);
+                  return pure16([]);
                 }
                 ;
                 if (phaseSpec.transition instanceof Just) {
@@ -17760,7 +18314,7 @@
           return function(phaseSpec) {
             return function(idx) {
               if (phaseSpec.transition instanceof Nothing) {
-                return pure15([]);
+                return pure16([]);
               }
               ;
               if (phaseSpec.transition instanceof Just) {
@@ -17781,7 +18335,7 @@
             return function(phaseSpec) {
               return function(idx) {
                 if (phaseSpec.transition instanceof Nothing) {
-                  return pure15([]);
+                  return pure16([]);
                 }
                 ;
                 if (phaseSpec.transition instanceof Just) {
@@ -17802,9 +18356,9 @@
           return function(b2) {
             return {
               selections: union3(a2.selections)(b2.selections),
-              entering: append15(a2.entering)(b2.entering),
-              updating: append15(a2.updating)(b2.updating),
-              exiting: append15(a2.exiting)(b2.exiting)
+              entering: append16(a2.entering)(b2.entering),
+              updating: append16(a2.updating)(b2.updating),
+              exiting: append16(a2.exiting)(b2.exiting)
             };
           };
         };
@@ -17821,7 +18375,7 @@
             if (v instanceof StaticAttr) {
               var v1 = fromString(v.value1);
               if (v1 instanceof Just) {
-                return pure15(unit);
+                return pure16(unit);
               }
               ;
               if (v1 instanceof Nothing) {
@@ -17835,7 +18389,7 @@
               var value14 = v.value1(unit);
               var v1 = fromString(value14);
               if (v1 instanceof Just) {
-                return pure15(unit);
+                return pure16(unit);
               }
               ;
               if (v1 instanceof Nothing) {
@@ -18001,7 +18555,7 @@
                           var childMaps = traverse3(goWithDatum(el))(itemTree.value0.children)();
                           return {
                             element: el,
-                            childSelections: foldl2(union3)(empty2)(map30(function(v) {
+                            childSelections: foldl2(union3)(empty2)(map31(function(v) {
                               return v.selections;
                             })(childMaps)),
                             transitions,
@@ -18031,7 +18585,7 @@
         var goWithDatum = function(p2) {
           return function(v) {
             if (v instanceof Empty) {
-              return pure15(emptyResult);
+              return pure16(emptyResult);
             }
             ;
             if (v instanceof Elem) {
@@ -18050,15 +18604,15 @@
                 var items2 = runEnumeration(foldSpec.enumerate);
                 return function __do2() {
                   var results = traverseWithIndex2(renderEnteringItem(p2)(foldSpec.name)(foldSpec.keyFn)(foldSpec.template)(foldSpec.gup))(items2)();
-                  var elements = map30(function(v1) {
+                  var elements = map31(function(v1) {
                     return v1.element;
                   })(results);
-                  var childMaps = foldl2(union3)(empty2)(map30(function(v1) {
+                  var childMaps = foldl2(union3)(empty2)(map31(function(v1) {
                     return v1.childSelections;
                   })(results));
                   return {
-                    selections: insert6(foldSpec.name)(elements)(childMaps),
-                    entering: append15([catMaybes(map30(function(v1) {
+                    selections: insert7(foldSpec.name)(elements)(childMaps),
+                    entering: append16([catMaybes(map31(function(v1) {
                       return v1.transitions;
                     })(results))])(concatMap(function(v1) {
                       return v1.nested;
@@ -18100,7 +18654,7 @@
           return function(domIdx) {
             return function(v) {
               if (v instanceof Empty) {
-                return pure15({
+                return pure16({
                   result: emptyResult,
                   elementsCreated: 0
                 });
@@ -18138,7 +18692,7 @@
               if (v instanceof MkFold) {
                 return runSomeFold(v.value0)(function(spec) {
                   var items2 = runEnumeration(spec.enumerate);
-                  var newKeys = fromFoldable7(map30(spec.keyFn)(items2));
+                  var newKeys = fromFoldable7(map31(spec.keyFn)(items2));
                   var tagName2 = elementTypeToTagName(spec.elementType);
                   return function __do2() {
                     var existingEls = getChildElementsForFold(p2)(tagName2)(spec.name)();
@@ -18152,12 +18706,12 @@
                       };
                     })(existingEls)();
                     var anchor = foldAnchor(p2)(existingEls)(domIdx)();
-                    var existingKeys = fromFoldable7(map30(function(v1) {
+                    var existingKeys = fromFoldable7(map31(function(v1) {
                       return v1.key;
                     })(existingKeysAndEls));
-                    var enterKeys = difference3(newKeys)(existingKeys);
+                    var enterKeys = difference4(newKeys)(existingKeys);
                     var updateKeys = intersection3(newKeys)(existingKeys);
-                    var exitKeys = difference3(existingKeys)(newKeys);
+                    var exitKeys = difference4(existingKeys)(newKeys);
                     var exitTransitions = traverseWithIndex2(function(exitIdx) {
                       return function(v1) {
                         var $217 = member3(v1.key)(exitKeys);
@@ -18194,7 +18748,7 @@
                           throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 183, column 16 - line 196, column 27): " + [spec.gup.constructor.name]);
                         }
                         ;
-                        return pure15(Nothing.value);
+                        return pure16(Nothing.value);
                       };
                     })(existingKeysAndEls)();
                     var updateTransitions = traverseWithIndex2(function(updateIdx) {
@@ -18263,13 +18817,13 @@
                           }
                           ;
                           if (v2 instanceof Nothing) {
-                            return pure15(Nothing.value);
+                            return pure16(Nothing.value);
                           }
                           ;
                           throw new Error("Failed pattern match at Hylograph.HATS.InterpreterTick (line 203, column 16 - line 241, column 36): " + [v2.constructor.name]);
                         }
                         ;
-                        return pure15(Nothing.value);
+                        return pure16(Nothing.value);
                       };
                     })(existingKeysAndEls)();
                     var enterItems = filter(function(d) {
@@ -18279,16 +18833,16 @@
                     var updateKeysAndEls = filter(function(v1) {
                       return member3(v1.key)(updateKeys);
                     })(existingKeysAndEls);
-                    var updateElements = map30(function(v1) {
+                    var updateElements = map31(function(v1) {
                       return v1.element;
                     })(updateKeysAndEls);
-                    var enterElements = map30(function(v1) {
+                    var enterElements = map31(function(v1) {
                       return v1.element;
                     })(enterResults);
-                    var childMaps = foldl2(union3)(empty2)(map30(function(v1) {
+                    var childMaps = foldl2(union3)(empty2)(map31(function(v1) {
                       return v1.childSelections;
                     })(enterResults));
-                    var elementByKey = fromFoldable1(append15(map30(function(v1) {
+                    var elementByKey = fromFoldable1(append16(map31(function(v1) {
                       return new Tuple(v1.key, v1.element);
                     })(updateKeysAndEls))(zipWith(function(d) {
                       return function(r) {
@@ -18296,7 +18850,7 @@
                       };
                     })(enterItems)(enterResults)));
                     var inDataOrder = mapMaybe(function(d) {
-                      return lookup7(spec.keyFn(d))(elementByKey);
+                      return lookup9(spec.keyFn(d))(elementByKey);
                     })(items2);
                     placeInDataOrder(p2)(inDataOrder)(anchor)();
                     var lingering = length(catMaybes(exitTransitions));
@@ -18308,13 +18862,13 @@
                         return inDataOrder;
                       }
                       ;
-                      return append15(updateElements)(enterElements);
+                      return append16(updateElements)(enterElements);
                     })();
-                    var selections = insert6(spec.name)(selected3)(childMaps);
+                    var selections = insert7(spec.name)(selected3)(childMaps);
                     return {
                       result: {
                         selections,
-                        entering: append15([catMaybes(map30(function(v1) {
+                        entering: append16([catMaybes(map31(function(v1) {
                           return v1.transitions;
                         })(enterResults))])(concatMap(function(v1) {
                           return v1.nested;
@@ -18360,7 +18914,7 @@
     return function(tree) {
       return function __do2() {
         var doc = (function __do3() {
-          var $254 = bind9(windowImpl)(document2)();
+          var $254 = bind10(windowImpl)(document2)();
           return toDocument($254);
         })();
         var container = selectElement2(selector)(doc)();
@@ -18391,39 +18945,39 @@
       return val;
     };
   };
-  var bind10 = /* @__PURE__ */ bind(bindHalogenM);
+  var bind11 = /* @__PURE__ */ bind(bindHalogenM);
   var get2 = /* @__PURE__ */ get(monadStateHalogenM);
   var for_3 = /* @__PURE__ */ for_(applicativeHalogenM)(foldableMaybe);
   var bind16 = /* @__PURE__ */ bind(bindEffect);
   var discard5 = /* @__PURE__ */ discard(discardUnit);
-  var pure16 = /* @__PURE__ */ pure(applicativeEffect);
+  var pure17 = /* @__PURE__ */ pure(applicativeEffect);
   var discard23 = /* @__PURE__ */ discard5(bindHalogenM);
   var modify_3 = /* @__PURE__ */ modify_2(monadStateHalogenM);
   var bind22 = /* @__PURE__ */ bind(bindMaybe);
-  var map31 = /* @__PURE__ */ map(functorMaybe);
-  var show8 = /* @__PURE__ */ show(showInt);
+  var map32 = /* @__PURE__ */ map(functorMaybe);
+  var show9 = /* @__PURE__ */ show(showInt);
   var map113 = /* @__PURE__ */ map(functorArray);
-  var elem5 = /* @__PURE__ */ elem2(eqString);
+  var elem6 = /* @__PURE__ */ elem2(eqString);
   var $$void9 = /* @__PURE__ */ $$void(functorEffect);
   var eq14 = /* @__PURE__ */ eq(eqRecipe);
   var eq22 = /* @__PURE__ */ eq(eqForm);
-  var mapFlipped9 = /* @__PURE__ */ mapFlipped(functorArray);
+  var mapFlipped10 = /* @__PURE__ */ mapFlipped(functorArray);
   var max16 = /* @__PURE__ */ max(ordInt);
-  var value13 = /* @__PURE__ */ value12(isPropString);
-  var append16 = /* @__PURE__ */ append(semigroupArray);
-  var type_19 = /* @__PURE__ */ type_18(isPropInputType);
+  var value13 = /* @__PURE__ */ value(isPropString);
+  var append17 = /* @__PURE__ */ append(semigroupArray);
+  var type_19 = /* @__PURE__ */ type_(isPropInputType);
   var show1 = /* @__PURE__ */ show(showNumber);
   var nub3 = /* @__PURE__ */ nub(ordForm);
   var when5 = /* @__PURE__ */ when(applicativeEffect);
   var unwrap6 = /* @__PURE__ */ unwrap();
   var min10 = /* @__PURE__ */ min(ordNumber);
-  var pure17 = /* @__PURE__ */ pure(applicativeHalogenM);
+  var pure18 = /* @__PURE__ */ pure(applicativeHalogenM);
   var void1 = /* @__PURE__ */ $$void(functorHalogenM);
   var gets2 = /* @__PURE__ */ gets(monadStateHalogenM);
   var notEq5 = /* @__PURE__ */ notEq(eqForm);
   var forever2 = /* @__PURE__ */ forever(monadRecHalogenM);
   var traverse4 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
-  var mod7 = /* @__PURE__ */ mod(euclideanRingInt);
+  var mod9 = /* @__PURE__ */ mod(euclideanRingInt);
   var Wall = /* @__PURE__ */ (function() {
     function Wall2() {
     }
@@ -18673,18 +19227,18 @@
   var wall = /* @__PURE__ */ every(/* @__PURE__ */ depthOf(thumbNode));
   var stopObserving = function(dictMonadAff) {
     var liftEffect7 = liftEffect(monadEffectHalogenM(dictMonadAff.MonadEffect0()));
-    return bind10(get2)(function(state3) {
+    return bind11(get2)(function(state3) {
       return for_3(state3.unobserve)(function(ref2) {
         return liftEffect7(function __do2() {
           var stop = read(ref2)();
           stop();
-          return write(pure16(unit))(ref2)();
+          return write(pure17(unit))(ref2)();
         });
       });
     });
   };
   var stopDrifting = function(dictMonadAff) {
-    return bind10(get2)(function(state3) {
+    return bind11(get2)(function(state3) {
       return discard23(for_3(state3.drift)(kill))(function() {
         return modify_3(function(v) {
           var $123 = {};
@@ -18703,7 +19257,7 @@
   };
   var routeOf = function(hash3) {
     return fromMaybe(Wall.value)(bind22(stripPrefix("#/c/")(hash3))(function(slug) {
-      return map31(Creature.create)(fromSlug(slug));
+      return map32(Creature.create)(fromSlug(slug));
     }));
   };
   var renderWall = /* @__PURE__ */ (function() {
@@ -18719,16 +19273,16 @@
       };
     })(wall);
     var card = function(entry) {
-      return a([class_("card"), href4("#/c/" + toSlug(entry.recipe))])([div4([class_("thumb"), id2("thumb-" + show8(entry.index))])([]), div4([class_("card-name")])([text5(binomial(entry.recipe))]), div4([class_("card-recipe")])([text5(print(entry.recipe))])]);
+      return a([class_("card"), href("#/c/" + toSlug(entry.recipe))])([div4([class_("thumb"), id2("thumb-" + show9(entry.index))])([]), div4([class_("card-name")])([text(binomial(entry.recipe))]), div4([class_("card-recipe")])([text(print(entry.recipe))])]);
     };
     var section2 = function(title4) {
       return function(blurb) {
         return function(entries) {
-          return section([class_("wall-section")])([h2_([text5(title4), span3([class_("count")])([text5(" " + show8(length(entries)))])]), p([class_("blurb")])([text5(blurb)]), div4([class_("cards")])(map113(card)(entries))]);
+          return section([class_("wall-section")])([h2_([text(title4), span3([class_("count")])([text(" " + show9(length(entries)))])]), p([class_("blurb")])([text(blurb)]), div4([class_("cards")])(map113(card)(entries))]);
         };
       };
     };
-    return div4([class_("wall")])([header([class_("wall-head")])([h1_([text5("Chimerae")]), p([class_("motto")])([text5("\u201CYour data scientists were so preoccupied with whether they could, they didn\u2019t stop to think whether they should.\u201D"), span3([class_("after")])([text5(" After Dr Ian Malcolm")])])]), div4([id2("hero"), class_("hero-figure")])([]), div4([class_("wall-intro")])([p([class_("lede")])([text5("A hierarchy drawn in a different form at each level. Every creature on this wall is the same data (flare, cut at two levels) and a recipe of a line or two naming which form each level takes; nothing else differs. There are "), strong_([text5(show8(length(wall)))]), text5(" of them, generated, not designed. Most are useless. Some might not be.")]), p([class_("lede lede--small")])([text5("Drawn with HATS, where a drawing is a value: each form hands each child a room, whatever form the child takes, and every creature can turn into any other point by point. Open one and step through them with \u2190 and \u2192, breed it, or let it drift.")])]), section2("Pure forms")("One form all the way down: the parents.")(filter(isPure)(indexed)), section2("Griffins")("Two forms, the seam at the first or second level.")(filter(function(entry) {
+    return div4([class_("wall")])([header([class_("wall-head")])([h1_([text("Chimerae")]), p([class_("motto")])([text("\u201CYour data scientists were so preoccupied with whether they could, they didn\u2019t stop to think whether they should.\u201D"), span3([class_("after")])([text(" After Dr Ian Malcolm")])])]), div4([id2("hero"), class_("hero-figure")])([]), div4([class_("wall-intro")])([p([class_("lede")])([text("A hierarchy drawn in a different form at each level. Every creature on this wall is the same data (flare, cut at two levels) and a recipe of a line or two naming which form each level takes; nothing else differs. There are "), strong_([text(show9(length(wall)))]), text(" of them, generated, not designed. Most are useless. Some might not be.")]), p([class_("lede lede--small")])([text("Drawn with HATS, where a drawing is a value: each form hands each child a room, whatever form the child takes, and every creature can turn into any other point by point. Open one and step through them with \u2190 and \u2192, breed it, or let it drift.")])]), section2("Pure forms")("One form all the way down: the parents.")(filter(isPure)(indexed)), section2("Griffins")("Two forms, the seam at the first or second level.")(filter(function(entry) {
       return length(formsOf(entry.recipe)) === 2;
     })(indexed)), section2("Chimerae")("Three forms, a level each.")(filter(function(entry) {
       return length(formsOf(entry.recipe)) === 3;
@@ -18736,17 +19290,17 @@
   })();
   var librariesNode = /* @__PURE__ */ annotate(libraries);
   var isTyping = function(event) {
-    return pure16((function() {
+    return pure17((function() {
       var v = bind22(target5(toEvent(event)))(fromEventTarget);
       if (v instanceof Just) {
-        return elem5(tagName(v.value0))(["INPUT", "SELECT", "TEXTAREA"]);
+        return elem6(tagName(v.value0))(["INPUT", "SELECT", "TEXTAREA"]);
       }
       ;
       if (v instanceof Nothing) {
         return false;
       }
       ;
-      throw new Error("Failed pattern match at Chimera.Main (line 471, column 23 - line 473, column 19): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Chimera.Main (line 480, column 23 - line 482, column 19): " + [v.constructor.name]);
     })());
   };
   var flareNode = /* @__PURE__ */ annotate(flare);
@@ -18759,12 +19313,12 @@
       return librariesNode;
     }
     ;
-    throw new Error("Failed pattern match at Chimera.Main (line 78, column 15 - line 80, column 29): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Chimera.Main (line 80, column 15 - line 82, column 29): " + [v.constructor.name]);
   };
   var drawThumb = function(id3) {
     var v = bind22(bind22(stripPrefix("thumb-")(id3))(fromString2))(index(wall));
     if (v instanceof Nothing) {
-      return pure16(unit);
+      return pure17(unit);
     }
     ;
     if (v instanceof Just) {
@@ -18774,7 +19328,7 @@
       })(grow(colouringFor(v.value0))(v.value0)(thumbNode)(thumbRoom))));
     }
     ;
-    throw new Error("Failed pattern match at Chimera.Main (line 521, column 16 - line 523, column 131): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Chimera.Main (line 530, column 16 - line 532, column 131): " + [v.constructor.name]);
   };
   var datasetName = function(v) {
     if (v instanceof Flare) {
@@ -18785,7 +19339,7 @@
       return "the Hylograph libraries, by module";
     }
     ;
-    throw new Error("Failed pattern match at Chimera.Main (line 73, column 15 - line 75, column 52): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Chimera.Main (line 75, column 15 - line 77, column 52): " + [v.constructor.name]);
   };
   var renderCreature = function(state3) {
     return function(v) {
@@ -18798,10 +19352,10 @@
           })(state3.shown.value0.body.seams);
           var $135 = $$null(state3.shown.value0.body.seams);
           if ($135) {
-            return [li_([text5("None: one form all the way down.")])];
+            return [li_([text("None: one form all the way down.")])];
           }
           ;
-          return mapFlipped9(grouped)(function(seam) {
+          return mapFlipped10(grouped)(function(seam) {
             var those = filter(function(s) {
               return eq22(s.above)(seam.above) && eq22(s.below)(seam.below);
             })(state3.shown.value0.body.seams);
@@ -18810,14 +19364,14 @@
                 return acc + s.waste;
               };
             })(0)(those) / toNumber(max16(1)(length(those)));
-            return li_([text5(name(seam.above) + (" \u2192 " + (name(seam.below) + (": " + (show8(length(those)) + ((function() {
+            return li_([text(name(seam.above) + (" \u2192 " + (name(seam.below) + (": " + (show9(length(those)) + ((function() {
               var $136 = length(those) === 1;
               if ($136) {
                 return " node";
               }
               ;
               return " nodes";
-            })() + ", ")))))), strong_([text5(show8(round2(mean * 100)) + "%")]), text5(" of each room unused")]);
+            })() + ", ")))))), strong_([text(show9(round2(mean * 100)) + "%")]), text(" of each room unused")]);
           });
         }
         ;
@@ -18825,12 +19379,12 @@
       })();
       var formSelect = function(current) {
         return function(act) {
-          return select3([onValueChange(act)])(mapFlipped9(forms)(function(form2) {
-            return option([value13(name(form2)), selected2(eq22(form2)(current))])([text5(name(form2))]);
+          return select([onValueChange(act)])(mapFlipped10(forms)(function(form2) {
+            return option([value13(name(form2)), selected(eq22(form2)(current))])([text(name(form2))]);
           }));
         };
       };
-      var restRow = div4([class_("band band--rest")])([formSelect(v.rest)(SetRest.create), span3([class_("rest-note")])([text5("all the way down")])]);
+      var restRow = div4([class_("band band--rest")])([formSelect(v.rest)(SetRest.create), span3([class_("rest-note")])([text("all the way down")])]);
       var colouring = fromMaybe(colouringFor(v))(state3.colouring);
       var swatch = function(index4) {
         return function(palette) {
@@ -18841,17 +19395,17 @@
             }
             ;
             return "swatch";
-          })()), title2(palette.name), onClick2(function(v1) {
+          })()), title(palette.name), onClick2(function(v1) {
             return new ChoosePalette(index4);
-          })])(mapFlipped9(palette.colours)(function(c) {
-            return span3([style2("background:" + css(c))])([]);
+          })])(mapFlipped10(palette.colours)(function(c) {
+            return span3([style("background:" + css(c))])([]);
           }));
         };
       };
       var band = function(index4) {
         return function(b2) {
-          return div4([class_("band")])([formSelect(b2.form)(SetBandForm.create(index4)), select3([onValueChange(SetBandLevels.create(index4))])(mapFlipped9(range2(1)(4))(function(n) {
-            return option([value13(show8(n)), selected2(n === b2.levels)])([text5(show8(n) + (function() {
+          return div4([class_("band")])([formSelect(b2.form)(SetBandForm.create(index4)), select([onValueChange(SetBandLevels.create(index4))])(mapFlipped10(range2(1)(4))(function(n) {
+            return option([value13(show9(n)), selected(n === b2.levels)])([text(show9(n) + (function() {
               var $139 = n === 1;
               if ($139) {
                 return " level";
@@ -18861,16 +19415,17 @@
             })())]);
           })), button([class_("remove"), onClick2(function(v1) {
             return new RemoveBand(index4);
-          })])([text5("\xD7")])]);
+          })])([text("\xD7")])]);
         };
       };
+      var glyph = nameOf(v);
       return div4([class_("creature")])([nav([class_("creature-nav")])([button([class_("nav-step"), onClick2(function(v1) {
         return new Step3(-1 | 0);
-      })])([text5("\u2190 previous")]), a([class_("nav-top"), href4("#/")])([text5("\u2191 all " + show8(length(wall)))]), button([class_("nav-step"), onClick2(function(v1) {
+      })])([text("\u2190 previous")]), a([class_("nav-top"), href("#/")])([text("\u2191 all " + show9(length(wall)))]), button([class_("nav-step"), onClick2(function(v1) {
         return new Step3(1);
-      })])([text5("next \u2192")])]), header([class_("creature-head")])([h1_([text5(binomial(v))]), div4([class_("steps")])([button([class_("breed"), onClick2(function(v1) {
+      })])([text("next \u2192")])]), header([class_("creature-head")])([div4([class_("names")])([h1_([text(binomial(v))]), div4([class_("rebus-name")])([rebus(30)(glyph), span3([class_("alias")])([text(glyph.alias)])])]), div4([class_("steps")])([button([class_("breed"), onClick2(function(v1) {
         return Breed.value;
-      })])([text5("Breed")]), button([class_((function() {
+      })])([text("Breed")]), button([class_((function() {
         var $140 = isJust(state3.drift);
         if ($140) {
           return "drift on";
@@ -18879,7 +19434,7 @@
         return "drift";
       })()), onClick2(function(v1) {
         return ToggleDrift.value;
-      })])([text5((function() {
+      })])([text((function() {
         var $141 = isJust(state3.drift);
         if ($141) {
           return "Stop drifting";
@@ -18888,13 +19443,13 @@
         return "Drift";
       })())]), button([onClick2(function(v1) {
         return new Save(Svg.value);
-      })])([text5("Save SVG")]), button([onClick2(function(v1) {
+      })])([text("Save SVG")]), button([onClick2(function(v1) {
         return new Save(Png.value);
-      })])([text5("Save PNG")])])]), div4([class_("creature-body")])([div4([id2("creature"), class_("creature-figure")])([]), aside([class_("recipe")])([h2_([text5("Recipe")]), div4([class_("bands")])(append16(mapWithIndex2(band)(v.bands))([restRow])), button([class_("add"), onClick2(function(v1) {
+      })])([text("Save PNG")])])]), div4([class_("creature-body")])([div4([id2("creature"), class_("creature-figure")])([]), aside([class_("recipe")])([h2_([text("Recipe")]), div4([class_("bands")])(append17(mapWithIndex2(band)(v.bands))([restRow])), button([class_("add"), onClick2(function(v1) {
         return AddBand.value;
-      })])([text5("+ a level")]), h2_([text5("As text")]), input2([class_("draft"), value13(state3.draft), onValueInput(EditDraft.create), onValueChange(function(v1) {
+      })])([text("+ a level")]), h2_([text("As text")]), input([class_("draft"), value13(state3.draft), onValueInput(EditDraft.create), onValueChange(function(v1) {
         return UseDraft.value;
-      })]), h2_([text5("Data")]), div4([class_("datasets")])(mapFlipped9([Flare.value, Libraries.value])(function(dataset) {
+      })]), h2_([text("Data")]), div4([class_("datasets")])(mapFlipped10([Flare.value, Libraries.value])(function(dataset) {
         return button([class_((function() {
           var $142 = eq32(dataset)(state3.dataset);
           if ($142) {
@@ -18904,8 +19459,8 @@
           return "off";
         })()), onClick2(function(v1) {
           return new ChooseDataset(dataset);
-        })])([text5(datasetName(dataset))]);
-      })), p([class_("count-note")])([text5(show8(size2(hierarchyOf(state3.dataset))) + (" nodes, " + (show8(depthOf(hierarchyOf(state3.dataset))) + " levels below the root")))]), h2_([text5("Colour")]), div4([class_("palettes")])(mapWithIndex2(swatch)(palettes2)), div4([class_("offset")])([input2([type_19(InputRange.value), min9(0), max15(1), step3(new Step(0.01)), value13(show1(colouring.offset)), onValueInput(TurnOffset.create)]), button([class_((function() {
+        })])([text(datasetName(dataset))]);
+      })), p([class_("count-note")])([text(show9(size2(hierarchyOf(state3.dataset))) + (" nodes, " + (show9(depthOf(hierarchyOf(state3.dataset))) + " levels below the root")))]), h2_([text("Colour")]), div4([class_("palettes")])(mapWithIndex2(swatch)(palettes2)), div4([class_("offset")])([input([type_19(InputRange.value), min7(0), max11(1), step2(new Step(0.01)), value13(show1(colouring.offset)), onValueInput(TurnOffset.create)]), button([class_((function() {
         var $143 = isJust(state3.colouring);
         if ($143) {
           return "own";
@@ -18914,17 +19469,17 @@
         return "own on";
       })()), onClick2(function(v1) {
         return OwnColours.value;
-      })])([text5("its own colours")])]), p([class_("count-note")])([text5(maybe("")(function(p2) {
+      })])([text("its own colours")])]), p([class_("count-note")])([text(maybe("")(function(p2) {
         return p2.name + (function() {
           var $144 = p2.plate > 0;
           if ($144) {
-            return ", plate " + show8(p2.plate);
+            return ", plate " + show9(p2.plate);
           }
           ;
           return "";
         })();
-      })(index(palettes2)(colouring.palette)))]), h2_([text5("Seams")]), ul([class_("seams")])(seamItems), h2_([text5("Its forms")]), ul([class_("form-notes")])(mapFlipped9(nub3(formsOf(v)))(function(form2) {
-        return li_([strong_([text5(name(form2))]), text5(": " + describe(form2))]);
+      })(index(palettes2)(colouring.palette)))]), h2_([text("Seams")]), ul([class_("seams")])(seamItems), h2_([text("Its forms")]), ul([class_("form-notes")])(mapFlipped10(nub3(formsOf(v)))(function(form2) {
+        return li_([strong_([text(name(form2))]), text(": " + describe(form2))]);
       }))])])]);
     };
   };
@@ -18938,7 +19493,7 @@
         return [new Tuple("creature", renderCreature(state3)(state3.route.value0))];
       }
       ;
-      throw new Error("Failed pattern match at Chimera.Main (line 157, column 46 - line 159, column 64): " + [state3.route.constructor.name]);
+      throw new Error("Failed pattern match at Chimera.Main (line 159, column 46 - line 161, column 64): " + [state3.route.constructor.name]);
     })());
   };
   var creatureSize = {
@@ -18965,11 +19520,11 @@
                   size: creatureSize,
                   titled: true
                 })(blend(eased)(from3)(to))))();
-                return when5(t < 1)($$void9(bind16(windowImpl)(requestAnimationFrame2($lazy_frame(517)))))();
+                return when5(t < 1)($$void9(bind16(windowImpl)(requestAnimationFrame2($lazy_frame(526)))))();
               })();
             };
           });
-          var frame = $lazy_frame(508);
+          var frame = $lazy_frame(517);
           return frame();
         };
       };
@@ -18986,7 +19541,7 @@
   var show$prime = function(dictMonadAff) {
     var liftEffect7 = liftEffect(monadEffectHalogenM(dictMonadAff.MonadEffect0()));
     return function(r) {
-      return bind10(get2)(function(state3) {
+      return bind11(get2)(function(state3) {
         var previous = (function() {
           if (state3.shown instanceof Just && eq32(state3.shown.value0.dataset)(state3.dataset)) {
             return new Just(state3.shown.value0.body);
@@ -19030,7 +19585,7 @@
                 return morph(generation)(previous.value0)(body2);
               }
               ;
-              throw new Error("Failed pattern match at Chimera.Main (line 494, column 53 - line 499, column 44): " + [previous.constructor.name]);
+              throw new Error("Failed pattern match at Chimera.Main (line 503, column 53 - line 508, column 44): " + [previous.constructor.name]);
             })());
           });
         });
@@ -19044,19 +19599,19 @@
     var stopObserving1 = stopObserving(dictMonadAff);
     var liftAff2 = liftAff(monadAffHalogenM(dictMonadAff));
     var stopDrifting1 = stopDrifting(dictMonadAff);
-    var redraw = bind10(get2)(function(state3) {
+    var redraw = bind11(get2)(function(state3) {
       if (state3.route instanceof Creature) {
         return show$prime1(state3.route.value0);
       }
       ;
       if (state3.route instanceof Wall) {
-        return pure17(unit);
+        return pure18(unit);
       }
       ;
-      throw new Error("Failed pattern match at Chimera.Main (line 459, column 5 - line 461, column 24): " + [state3.route.constructor.name]);
+      throw new Error("Failed pattern match at Chimera.Main (line 468, column 5 - line 470, column 24): " + [state3.route.constructor.name]);
     });
     var recolour = function(f) {
-      return bind10(get2)(function(state3) {
+      return bind11(get2)(function(state3) {
         if (state3.route instanceof Creature) {
           return discard23(modify_3(function(v) {
             var $157 = {};
@@ -19075,26 +19630,26 @@
         }
         ;
         if (state3.route instanceof Wall) {
-          return pure17(unit);
+          return pure18(unit);
         }
         ;
-        throw new Error("Failed pattern match at Chimera.Main (line 452, column 5 - line 456, column 24): " + [state3.route.constructor.name]);
+        throw new Error("Failed pattern match at Chimera.Main (line 461, column 5 - line 465, column 24): " + [state3.route.constructor.name]);
       });
     };
     var go2 = function(r) {
       return liftEffect7(bind16(bind16(windowImpl)(location))(setHash("/c/" + toSlug(r))));
     };
     var editRecipe = function(f) {
-      return bind10(get2)(function(state3) {
+      return bind11(get2)(function(state3) {
         if (state3.route instanceof Creature) {
           return go2(f(state3.route.value0));
         }
         ;
         if (state3.route instanceof Wall) {
-          return pure17(unit);
+          return pure18(unit);
         }
         ;
-        throw new Error("Failed pattern match at Chimera.Main (line 446, column 5 - line 448, column 24): " + [state3.route.constructor.name]);
+        throw new Error("Failed pattern match at Chimera.Main (line 455, column 5 - line 457, column 24): " + [state3.route.constructor.name]);
       });
     };
     var at = function(i2) {
@@ -19104,8 +19659,8 @@
     };
     return function(v) {
       if (v instanceof Initialize2) {
-        return bind10(liftEffect7($$new(0)))(function(generation) {
-          return bind10(liftEffect7($$new(pure16(unit))))(function(unobserve) {
+        return bind11(liftEffect7($$new(0)))(function(generation) {
+          return bind11(liftEffect7($$new(pure17(unit))))(function(unobserve) {
             return discard23(modify_3(function(v1) {
               var $164 = {};
               for (var $165 in v1) {
@@ -19119,10 +19674,10 @@
               $164.unobserve = new Just(unobserve);
               return $164;
             }))(function() {
-              return bind10(liftEffect7(windowImpl))(function(w) {
+              return bind11(liftEffect7(windowImpl))(function(w) {
                 return discard23(void1(subscribe2(eventListener2("hashchange")(toEventTarget(w))($$const(new Just(HashChanged.value))))))(function() {
                   return discard23(void1(subscribe2(eventListener2("keydown")(toEventTarget(w))((function() {
-                    var $226 = map31(Key.create);
+                    var $226 = map32(Key.create);
                     return function($227) {
                       return $226(fromEvent($227));
                     };
@@ -19137,10 +19692,10 @@
       }
       ;
       if (v instanceof HashChanged) {
-        return bind10(liftEffect7(bind16(bind16(windowImpl)(location))(hash2)))(function(hash3) {
+        return bind11(liftEffect7(bind16(bind16(windowImpl)(location))(hash2)))(function(hash3) {
           return discard23(stopObserving1)(function() {
             var route = routeOf(hash3);
-            return bind10(gets2(function(v1) {
+            return bind11(gets2(function(v1) {
               return v1.route;
             }))(function(previous) {
               return discard23(modify_3(function(v1) {
@@ -19157,7 +19712,7 @@
               }))(function() {
                 return discard23((function() {
                   if (previous instanceof Creature && route instanceof Creature) {
-                    return pure17(unit);
+                    return pure18(unit);
                   }
                   ;
                   return liftEffect7(bind16(windowImpl)(scroll(0)(0)));
@@ -19180,8 +19735,8 @@
                           return discard23(void1(liftEffect7(rerender("#hero")(hero(cladeNode)(thumbNode)(function(r) {
                             return bind16(bind16(windowImpl)(location))(setHash("/c/" + toSlug(r)));
                           })))))(function() {
-                            return bind10(get2)(function(state3) {
-                              return bind10(liftEffect7(observe(".thumb")({
+                            return bind11(get2)(function(state3) {
+                              return bind11(liftEffect7(observe(".thumb")({
                                 enter: drawThumb,
                                 leave: function(id3) {
                                   return clearContainer("#" + id3);
@@ -19214,7 +19769,7 @@
                       });
                     }
                     ;
-                    throw new Error("Failed pattern match at Chimera.Main (line 338, column 5 - line 351, column 16): " + [route.constructor.name]);
+                    throw new Error("Failed pattern match at Chimera.Main (line 347, column 5 - line 360, column 16): " + [route.constructor.name]);
                   });
                 });
               });
@@ -19236,16 +19791,16 @@
           $182.dataset = v.value0;
           return $182;
         }))(function() {
-          return bind10(get2)(function(state3) {
+          return bind11(get2)(function(state3) {
             if (state3.route instanceof Creature) {
               return show$prime1(state3.route.value0);
             }
             ;
             if (state3.route instanceof Wall) {
-              return pure17(unit);
+              return pure18(unit);
             }
             ;
-            throw new Error("Failed pattern match at Chimera.Main (line 356, column 5 - line 358, column 24): " + [state3.route.constructor.name]);
+            throw new Error("Failed pattern match at Chimera.Main (line 365, column 5 - line 367, column 24): " + [state3.route.constructor.name]);
           });
         });
       }
@@ -19312,7 +19867,7 @@
       }
       ;
       if (v instanceof Save) {
-        return bind10(get2)(function(state3) {
+        return bind11(get2)(function(state3) {
           if (state3.route instanceof Creature) {
             return liftEffect7((function() {
               if (v.value0 instanceof Svg) {
@@ -19323,26 +19878,26 @@
                 return savePng("#creature")(filenameFor(state3.route.value0) + ".png");
               }
               ;
-              throw new Error("Failed pattern match at Chimera.Main (line 381, column 34 - line 383, column 61): " + [v.value0.constructor.name]);
+              throw new Error("Failed pattern match at Chimera.Main (line 390, column 34 - line 392, column 61): " + [v.value0.constructor.name]);
             })());
           }
           ;
           if (state3.route instanceof Wall) {
-            return pure17(unit);
+            return pure18(unit);
           }
           ;
-          throw new Error("Failed pattern match at Chimera.Main (line 380, column 5 - line 384, column 24): " + [state3.route.constructor.name]);
+          throw new Error("Failed pattern match at Chimera.Main (line 389, column 5 - line 393, column 24): " + [state3.route.constructor.name]);
         });
       }
       ;
       if (v instanceof ToggleDrift) {
-        return bind10(get2)(function(state3) {
+        return bind11(get2)(function(state3) {
           if (state3.drift instanceof Just) {
             return stopDrifting1;
           }
           ;
           if (state3.drift instanceof Nothing) {
-            return bind10(fork(forever2(discard23(liftAff2(delay(4e3)))(function() {
+            return bind11(fork(forever2(discard23(liftAff2(delay(4e3)))(function() {
               return handleAction(dictMonadAff)(Wander.value);
             }))))(function(fiber) {
               return modify_3(function(v1) {
@@ -19360,19 +19915,19 @@
             });
           }
           ;
-          throw new Error("Failed pattern match at Chimera.Main (line 388, column 5 - line 394, column 43): " + [state3.drift.constructor.name]);
+          throw new Error("Failed pattern match at Chimera.Main (line 397, column 5 - line 403, column 43): " + [state3.drift.constructor.name]);
         });
       }
       ;
       if (v instanceof Wander) {
-        return bind10(liftEffect7(random))(function(chance) {
+        return bind11(liftEffect7(random))(function(chance) {
           return for_3(index(wall)(floor2(chance * toNumber(length(wall)))))(go2);
         });
       }
       ;
       if (v instanceof Key) {
-        return bind10(get2)(function(state3) {
-          return bind10(liftEffect7(isTyping(v.value0)))(function(typing) {
+        return bind11(get2)(function(state3) {
+          return bind11(liftEffect7(isTyping(v.value0)))(function(typing) {
             if (state3.route instanceof Creature && !typing) {
               var v1 = key(v.value0);
               if (v1 === "ArrowLeft") {
@@ -19383,10 +19938,10 @@
                 return handleAction(dictMonadAff)(new Step3(1));
               }
               ;
-              return pure17(unit);
+              return pure18(unit);
             }
             ;
-            return pure17(unit);
+            return pure18(unit);
           });
         });
       }
@@ -19427,14 +19982,14 @@
       }
       ;
       if (v instanceof UseDraft) {
-        return bind10(get2)(function(state3) {
+        return bind11(get2)(function(state3) {
           return for_3(parse(state3.draft))(go2);
         });
       }
       ;
       if (v instanceof Breed) {
-        return bind10(get2)(function(state3) {
-          return bind10(liftEffect7(traverse4($$const(random))(range2(0)(6))))(function(chances) {
+        return bind11(get2)(function(state3) {
+          return bind11(liftEffect7(traverse4($$const(random))(range2(0)(6))))(function(chances) {
             var pick = function(c) {
               return fromMaybe({
                 bands: [],
@@ -19450,7 +20005,7 @@
                 return pick(at(5)(chances));
               }
               ;
-              throw new Error("Failed pattern match at Chimera.Main (line 427, column 16 - line 429, column 36): " + [state3.route.constructor.name]);
+              throw new Error("Failed pattern match at Chimera.Main (line 436, column 16 - line 438, column 36): " + [state3.route.constructor.name]);
             })();
             var child = breed(mother)(pick(at(6)(chances)))(chances);
             return go2(child);
@@ -19459,24 +20014,24 @@
       }
       ;
       if (v instanceof Step3) {
-        return bind10(get2)(function(state3) {
+        return bind11(get2)(function(state3) {
           if (state3.route instanceof Creature) {
             var here = fromMaybe(0)(findIndex(function(v1) {
               return eq14(v1)(state3.route.value0);
             })(wall));
             var count = length(wall);
-            return for_3(index(wall)(mod7(mod7(here + v.value0 | 0)(count) + count | 0)(count)))(go2);
+            return for_3(index(wall)(mod9(mod9(here + v.value0 | 0)(count) + count | 0)(count)))(go2);
           }
           ;
           if (state3.route instanceof Wall) {
-            return pure17(unit);
+            return pure18(unit);
           }
           ;
-          throw new Error("Failed pattern match at Chimera.Main (line 435, column 5 - line 441, column 24): " + [state3.route.constructor.name]);
+          throw new Error("Failed pattern match at Chimera.Main (line 444, column 5 - line 450, column 24): " + [state3.route.constructor.name]);
         });
       }
       ;
-      throw new Error("Failed pattern match at Chimera.Main (line 316, column 16 - line 441, column 24): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Chimera.Main (line 325, column 16 - line 450, column 24): " + [v.constructor.name]);
     };
   };
   var app = function(dictMonadAff) {
