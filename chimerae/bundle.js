@@ -485,11 +485,11 @@
 
   // output/Data.Ord/foreign.js
   var unsafeCompareImpl = function(lt) {
-    return function(eq4) {
+    return function(eq5) {
       return function(gt) {
         return function(x) {
           return function(y) {
-            return x < y ? lt : x === y ? eq4 : gt;
+            return x < y ? lt : x === y ? eq5 : gt;
           };
         };
       };
@@ -788,11 +788,11 @@
   };
   var clamp = function(dictOrd) {
     var min1 = min(dictOrd);
-    var max17 = max(dictOrd);
+    var max18 = max(dictOrd);
     return function(low2) {
       return function(hi) {
         return function(x) {
-          return min1(hi)(max17(low2)(x));
+          return min1(hi)(max18(low2)(x));
         };
       };
     };
@@ -8214,6 +8214,8 @@
 
   // output/Chimera.Body/index.js
   var max9 = /* @__PURE__ */ max(ordNumber);
+  var eq4 = /* @__PURE__ */ eq(eqForm);
+  var max12 = /* @__PURE__ */ max(ordInt);
   var notEq3 = /* @__PURE__ */ notEq(eqForm);
   var notEq12 = /* @__PURE__ */ notEq(eqRoomKind);
   var mapFlipped5 = /* @__PURE__ */ mapFlipped(functorArray);
@@ -8281,8 +8283,8 @@
               return atan2(p2.y - style4.value0.y)(p2.x - style4.value0.x);
             };
             var fromAngle = (function() {
-              var $22 = radius(a2) < 0.5;
-              if ($22) {
+              var $25 = radius(a2) < 0.5;
+              if ($25) {
                 return angle(b2);
               }
               ;
@@ -8295,7 +8297,7 @@
             };
           }
           ;
-          throw new Error("Failed pattern match at Chimera.Body (line 112, column 26 - line 133, column 113): " + [style4.constructor.name]);
+          throw new Error("Failed pattern match at Chimera.Body (line 119, column 26 - line 140, column 113): " + [style4.constructor.name]);
         };
       };
     };
@@ -8314,13 +8316,20 @@
                 return max9(0)(1 - area(received) / area(granted));
               }
               ;
-              throw new Error("Failed pattern match at Chimera.Body (line 107, column 3 - line 109, column 63): " + [granted.constructor.name, received.constructor.name]);
+              throw new Error("Failed pattern match at Chimera.Body (line 114, column 3 - line 116, column 63): " + [granted.constructor.name, received.constructor.name]);
             };
           };
           var go2 = function(parent2) {
             return function(v) {
               return function(granted) {
                 var form2 = formAt(recipe2)(v.depth);
+                var levels = (function() {
+                  if (parent2 instanceof Just && eq4(parent2.value0.form)(form2)) {
+                    return max12(1)(parent2.value0.levels - 1 | 0);
+                  }
+                  ;
+                  return v.height + 1 | 0;
+                })();
                 var received = receive(form2)(granted);
                 var seam = (function() {
                   if (parent2 instanceof Just && notEq3(parent2.value0.form)(form2)) {
@@ -8345,14 +8354,15 @@
                 });
                 var made = cut(form2)({
                   room: received,
-                  levels: v.height + 1 | 0,
+                  levels,
                   depth: v.depth,
                   weights
                 });
                 var here = {
                   form: form2,
                   style: made.link,
-                  anchor: made.anchor
+                  anchor: made.anchor,
+                  levels
                 };
                 var link3 = (function() {
                   if (parent2 instanceof Nothing) {
@@ -8363,7 +8373,7 @@
                     return [linkFrom(parent2.value0.style)(parent2.value0.anchor)(made.anchor)(v.key)];
                   }
                   ;
-                  throw new Error("Failed pattern match at Chimera.Body (line 96, column 14 - line 98, column 78): " + [parent2.constructor.name]);
+                  throw new Error("Failed pattern match at Chimera.Body (line 103, column 14 - line 105, column 78): " + [parent2.constructor.name]);
                 })();
                 var mark2 = {
                   key: v.key,
@@ -8387,7 +8397,7 @@
                       return 1;
                     }
                     ;
-                    throw new Error("Failed pattern match at Chimera.Body (line 84, column 17 - line 87, column 23): " + [made.ink.constructor.name]);
+                    throw new Error("Failed pattern match at Chimera.Body (line 91, column 17 - line 94, column 23): " + [made.ink.constructor.name]);
                   })(),
                   stroke: (function() {
                     if (made.ink instanceof Dot) {
@@ -9510,7 +9520,7 @@
   var max10 = /* @__PURE__ */ max(ordInt);
   var maximum3 = /* @__PURE__ */ maximum(ordInt)(foldableArray);
   var mapFlipped7 = /* @__PURE__ */ mapFlipped(functorArray);
-  var max12 = /* @__PURE__ */ max(ordNumber);
+  var max13 = /* @__PURE__ */ max(ordNumber);
   var prune = function(deepest) {
     var total = function(v) {
       if ($$null(v.children)) {
@@ -9650,7 +9660,7 @@
                   })(),
                   value: (function() {
                     if (isLeaf) {
-                      return max12(1e-3)(v1.value);
+                      return max13(1e-3)(v1.value);
                     }
                     ;
                     return sum12(mapFlipped7(laid.done)(function(v2) {
@@ -18962,7 +18972,7 @@
   var eq14 = /* @__PURE__ */ eq(eqRecipe);
   var eq22 = /* @__PURE__ */ eq(eqForm);
   var mapFlipped10 = /* @__PURE__ */ mapFlipped(functorArray);
-  var max16 = /* @__PURE__ */ max(ordInt);
+  var max17 = /* @__PURE__ */ max(ordInt);
   var value13 = /* @__PURE__ */ value(isPropString);
   var append17 = /* @__PURE__ */ append(semigroupArray);
   var type_19 = /* @__PURE__ */ type_(isPropInputType);
@@ -19363,7 +19373,7 @@
               return function(s) {
                 return acc + s.waste;
               };
-            })(0)(those) / toNumber(max16(1)(length(those)));
+            })(0)(those) / toNumber(max17(1)(length(those)));
             return li_([text(name(seam.above) + (" \u2192 " + (name(seam.below) + (": " + (show9(length(those)) + ((function() {
               var $136 = length(those) === 1;
               if ($136) {
