@@ -17,6 +17,7 @@ Renamed from `hylograph-sites` on 2026-04-24 to reflect its actual role (it hold
 | `widgets/` | widgets.hylograph.net ² | `hylograph-widgets` | ✗ (manual wrangler) | #244 |
 | `liquid-purescript/` | liquid-purescript.hylograph.net | `liquid-purescript` | ✗ (`quartermaster publish`) | #247 |
 | `zoo/` | zoo.hylograph.net ³ | `hylograph-zoo` | ✗ (manual wrangler) | #266 |
+| `chimerae/` | chimerae.hylograph.net ⁴ | `hylograph-chimerae` | ✗ (manual wrangler) | |
 | `triggerfish/` | trigger-fish.app | `trigger-fish-app` | ✗ (`quartermaster publish`) ⁵ | — |
 | `triggerfish-vetula/` | vetula.trigger-fish.app | `trigger-fish-vetula` | ✗ (`quartermaster publish`) ⁵ | — |
 | `triggerfish-odonus/` | odonus.trigger-fish.app | `trigger-fish-odonus` | ✗ (`quartermaster publish`) ⁵ | — |
@@ -29,6 +30,8 @@ Renamed from `hylograph-sites` on 2026-04-24 to reflect its actual role (it hold
 ¹ signal-box is the Polyglot flagship demo ("Make Illegal States Unrepresentable", static, five pages). Its CF project name and git-connected status are assumed/unconfirmed — verify before relying on them.
 
 ³ zoo is **The Morphism Zoo** (source: `purescript-hylograph-showcases/morphism-zoo`, tracker #81): the recursion schemes of `matryoshka`, each with a Story (children's book, Tenniel plates), a Watch (step-by-step playback) and an Anatomy (Tufte/Sigil) view. It's entirely static. First published 2026-11-29. To rebuild, run `make bundle plates` in the source repo, then copy `public/{index.html,style.css,bundle.js}`, `public/vendor/*.css`, `public/plates/web/*.jpg` and `public/plates/CREDITS.md` here, keeping the same layout. Don't copy the 2400 px originals. Deploy with `npx wrangler pages deploy zoo --project-name hylograph-zoo --branch main`.
+
+⁴ chimerae is **Chimerae** (source: `purescript-hylograph-showcases/chimerae`, GitHub `afcondon/chimerae`): hierarchies drawn in a different form at each level, 4,913 generated creatures that morph into one another, coloured from Haeckel plates. Entirely static. First published 2026-11-30. To rebuild, run `make` in the source repo, copy `public/{index.html,style.css,bundle.js}` here, and deploy with `npx wrangler pages deploy chimerae --project-name hylograph-chimerae --branch main`.
 
 ⁴ rebus is the demo page for **Rebus** (`code-typography/rebus`, GitHub
 [`afcondon/purescript-rebus`](https://github.com/afcondon/purescript-rebus)), the
