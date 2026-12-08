@@ -18,6 +18,7 @@ Renamed from `hylograph-sites` on 2026-04-24 to reflect its actual role (it hold
 | `liquid-purescript/` | liquid-purescript.hylograph.net | `liquid-purescript` | ✗ (`quartermaster publish`) | #247 |
 | `zoo/` | zoo.hylograph.net ³ | `hylograph-zoo` | ✗ (manual wrangler) | #266 |
 | `chimerae/` | chimerae.hylograph.net ⁴ | `hylograph-chimerae` | ✗ (manual wrangler) | |
+| `showreel/` | showreel.andrewcondon.com (+ andrewcondon-showreel.pages.dev) | `andrewcondon-showreel` | ✗ (built by `node mocks/publish.mjs` in `museum`, then `npx wrangler pages deploy showreel --project-name andrewcondon-showreel --branch main`; `noindex`) | #322 |
 | `triggerfish/` | trigger-fish.app | `trigger-fish-app` | ✗ (`quartermaster publish`) ⁵ | — |
 | `triggerfish-vetula/` | vetula.trigger-fish.app | `trigger-fish-vetula` | ✗ (`quartermaster publish`) ⁵ | — |
 | `triggerfish-odonus/` | odonus.trigger-fish.app | `trigger-fish-odonus` | ✗ (`quartermaster publish`) ⁵ | — |

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cabinet of Curiosities</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  /* Set after The Elements of PureScript Style: one column of Georgia, spaced capitals, hairlines. */
+  * { box-sizing: border-box; }
+  html { font-size: 18px; }
+  :root { --w: min(62em, calc(100vw - 3em)); --gap: 3.4em; --left: calc((var(--w) - var(--gap)) / 2.12); }
+  body { font-family: Georgia, "Times New Roman", Times, serif; line-height: 1.75; color: #222; background: #fff; margin: 0; padding: 3em 0 62vh; }
+  .narrow { max-width: 36em; margin: 0 auto; padding: 0 1.5em; }
+  .wide { width: var(--w); margin: 0 auto; }
+  a { color: inherit; }
+  .title-page { text-align: center; margin: 5em 0 4em; }
+  .title-page h1 { font-size: 1.8em; font-weight: normal; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.35; margin: 0; }
+  .rule { display: block; width: 4em; height: 1px; background: #999; margin: 1.5em auto; }
+  .epigraph { font-style: italic; color: #666; font-size: 0.9em; margin: 0; }
+  .caps { font-size: 0.75em; font-weight: normal; letter-spacing: 0.2em; text-transform: uppercase; color: #888; margin: 0 0 1.25em; }
+  .toc { margin: 0 0 4em; }
+  .toc ol { list-style: none; padding: 0; margin: 0; }
+  .toc li { margin: 0.3em 0; font-size: 0.9em; display: flex; gap: 0.6em; align-items: baseline; }
+  .toc a { color: #333; text-decoration: none; }
+  .toc a:hover { border-bottom: 1px solid #aaa; }
+  .glyph { display: inline-flex; width: 1.15em; justify-content: center; flex: none; }
+  .glyph svg { height: 0.95em; width: auto; fill: var(--c); transition: fill .2s; }
+  .toc .glyph svg { height: 1em; }
+  h2 .glyph { margin-right: 0.7em; vertical-align: -0.12em; }
+  h2 .glyph svg { height: 1.25em; }
+  body.quiet .glyph svg { fill: #c4c4c4; }
+  body.quiet .toc li:hover .glyph svg, body.quiet section:hover h2 .glyph svg { fill: var(--c); }
+  .toc small { color: #999; font-size: 0.85em; font-style: italic; }
+  section { margin-top: 3.5em; padding-top: 2em; border-top: 1px solid #ddd; }
+  h2 { font-size: 0.8em; font-weight: normal; letter-spacing: 0.15em; text-transform: uppercase; color: #555; margin: 0 0 1.25em; }
+  section > p { color: #444; margin: 0 0 1em; }
+  main section { max-width: var(--left); }
+
+  /* The preface breaks out of the column: the opening on the left, the three ideas on the right. */
+  .preface { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 0 var(--gap); }
+  .preface h2 { grid-column: 1 / -1; }
+  .preface { padding-bottom: 12vh; }
+  .preface .opening p { color: #222; margin: 0 0 1em; }
+  .preface .ideas p { font-size: 0.84em; line-height: 1.62; color: #333; margin: 0 0 1em; }
+  @media (max-width: 54em) { .preface { display: block; } :root { --left: var(--w); } }
+
+  .ways { font-size: 0.85em; color: #666; margin: 0 0 1.5em; display: flex; gap: 1.6em; flex-wrap: wrap; }
+  .ways a { text-decoration-color: #ccc; text-underline-offset: 3px; }
+  .ways i { color: #999; }
+
+  /* Only the piece at the reading line says more than its name. */
+  .entry { position: relative; margin-top: 0.42em; }
+  .entry h3 { font-size: 1em; font-weight: normal; color: #555; margin: 0; line-height: 1.45; cursor: pointer; }
+  .entry .num { color: #aaa; }
+  @media (min-width: 68em) { .entry .num { position: absolute; right: calc(100% + 0.6em); font-size: 0.88em; top: 0.08em; } }
+  .entry .more { display: none; margin: 0 0 0.5em; color: #555; font-style: italic; line-height: 1.6; }
+  .entry .more.none { color: #bbb; font-style: italic; }
+  .entry .how { font-size: 0.82em; color: #888; font-style: italic; }
+  .entry .how a { font-style: normal; white-space: nowrap; color: #555; text-decoration-color: #ccc; text-underline-offset: 3px; }
+  .entry.at h3 { font-weight: bold; color: #222; }
+  .entry.at .num { color: #888; font-weight: normal; }
+  .entry .inline { display: none; width: 100%; margin: 0.4em 0 0.8em; border: 1px solid #e4e4e4; }
+
+  /* The one picture: in the right-hand column, its top held 30% down the window. */
+  body.choosing #glance img { cursor: pointer; outline: 2px solid hsl(28, 72%, 42%); outline-offset: 3px; }
+  #choosing { display: none; position: fixed; top: 1em; right: 1em; z-index: 5; font-size: 0.75em; color: #fff; background: hsl(28, 72%, 42%); padding: 0.35em 0.9em; border-radius: 2em; }
+  body.choosing #choosing { display: block; }
+  #glance { position: fixed; top: 30vh; left: calc(50% - var(--w) / 2 + var(--left) + var(--gap)); width: calc(var(--w) - var(--left) - var(--gap)); margin: 0; opacity: 0; transition: opacity .18s; pointer-events: none; }
+  #glance.on { pointer-events: auto; }
+  #glance.on { opacity: 1; }
+  #glance img { max-width: 100%; width: auto; height: auto; display: block; border: 1px solid #e4e4e4; max-height: calc(70vh - 4em); }
+  #glance figcaption { font-size: 0.72em; line-height: 1.4; color: #888; padding-top: 5px; font-style: italic; display: flex; justify-content: space-between; gap: 1em; }
+  #glance .said { display: none; margin-bottom: 0.8em; cursor: auto; }
+  #glance.piece .said { display: block; }
+  #glance .said h3 { font-size: 1em; font-weight: bold; margin: 0 0 0.15em; line-height: 1.4; }
+  #glance .said p { margin: 0; color: #555; font-style: italic; line-height: 1.6; }
+  #glance .said p.none { color: #bbb; }
+  #glance .said .how { font-size: 0.82em; color: #888; font-style: italic; }
+  #glance .said .how a { font-style: normal; white-space: nowrap; color: #555; text-decoration-color: #ccc; text-underline-offset: 3px; }
+  #glance.bare img, #glance.bare figcaption { display: none; }
+  @media (max-width: 54em) { #glance { display: none; } .entry.at .inline, .entry.at .more { display: block; } }
+
+  /* A quiet hint while scrolling: the space bar steps one stop at a time. */
+  #hint { position: fixed; left: 50%; bottom: 1.6em; transform: translate(-50%, 0.5em); font-size: 0.78em; letter-spacing: 0.02em; color: #f4f4f4; background: rgba(34,34,34,.92); border-radius: 2em; padding: 0.45em 1.2em; opacity: 0; pointer-events: none; transition: opacity .35s, transform .35s; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  #hint.on { opacity: 1; transform: translate(-50%, 0); }
+  #hint kbd { font: inherit; font-style: normal; color: #fff; border: 1px solid #777; border-bottom-width: 2px; border-radius: 3px; padding: 0 0.45em; margin: 0 0.15em; }
+</style>
+</head>
+<body>
+<div class="narrow">
+<div class="title-page">
+  <h1>The Cabinet<br>of Curiosities</h1>
+  <span class="rule"></span>
+  <p class="epigraph">15 months programming with Claude Code after 40 years ‘trad-coding’</p>
+</div>
+<nav class="toc"><p class="caps">Contents</p><ol id="toc"></ol></nav>
+</div>
+<div class="wide">
+<section class="preface" id="preface">
+  <h2>Preface</h2>
+  <div class="opening">
+    <p>This site showcases 15 months of programming with Claude Code and builds on 40 years of programming without Claude Code. I’m predominantly building libraries, applications and infrastructure to facilitate building larger projects. Along the way, I’ve found it both useful and gratifying to test these components by building showcases. This website gathers those together in a combination of CV and showreel.</p>
+    <p>I think of this work as being about three broad ideas about programming itself, with individual works often overlapping in their concerns.</p>
+  </div>
+  <div class="ideas">
+    <p><b>Understandability.</b> When things are simply too complex to grasp in their entirety, we turn to statistics or data visualisation as techniques to apprehend them, and Anscombe’s Quartet famously shows how the latter can surface information that the former hides. A lot of the work here concerns data visualisation in its broadest form, including its use for making control surfaces that are themselves pictures of the system they control.</p>
+    <p><b>Interchange.</b> Some representations of {programs, requirements, data} are clearer than others in some contexts. In a complex system we look for a separation of concerns, each with their own preferred representations, so we need ways to go back and forth between forms.</p>
+    <p><b>Constraint.</b> The idea that I often think of internally as “tensegrity for programs”, after Buckminster Fuller’s structures that stand because of the tension between their parts. One of our strengths as humans is our ability to hold contradictory ideas simultaneously in our heads, which facilitates imagination. Building systems requires resolving these contradictions, and we do this with proofs, tests, type systems and analytic tools, holding the system up, in tension. It seems to me that AI is similar in this regard: it imagines freely and contradicts itself freely, and therefore I think the techniques are useful even if we no longer code by hand.</p>
+  </div>
+</section>
+<main id="main"></main>
+</div>
+<div id="choosing">Choosing pictures: click a picture for the next; shift-click goes back. Saved as you go.</div>
+<div id="hint"><kbd>space</kbd> steps to the next, <kbd>shift</kbd><kbd>space</kbd> back</div>
+<figure id="glance"><div class="said"></div><img alt=""><figcaption><span></span><span></span></figcaption></figure>
+<script type="module">
+import { pieces, closeUps, el } from './common.mjs';
+import { about, families } from './about.mjs';
+import { glyphs } from './glyphs.mjs';
+
+// Each family's mark: one Font Awesome glyph in one of Rebus's eight hues, in place of the
+// roman numeral. ?glyphs=hover keeps them grey until the pointer is on them.
+const marks = {
+  hylograph: ['eye', 'hsl(214, 62%, 44%)'], triggerfish: ['music', 'hsl(188, 62%, 32%)'], minard: ['map', 'hsl(45, 80%, 36%)'],
+  polyglot: ['umbrella', 'hsl(262, 44%, 50%)'], 'code-typography': ['book', 'hsl(0, 62%, 44%)'],
+  'declarative-forms': ['scissors', 'hsl(322, 52%, 46%)'], infrastructure: ['plug', 'hsl(142, 55%, 32%)'],
+};
+const mark = (id) => { const [name, colour] = marks[id] ?? ['book', '#999'], g = glyphs[name]; return el('span', { class: 'glyph', style: `--c: ${colour}`, html: `<svg viewBox="${g.box}" aria-hidden="true"><path d="${g.d}"/></svg>` }); };
+if (new URLSearchParams(location.search).get('glyphs') === 'hover') document.body.classList.add('quiet');
+
+const lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
+// Pieces that can be seen but not yet visited.
+const privately = new Set(['tarot', 'radio']);
+const way = (p) => privately.has(p.id) ? 'still private' : ({ rig: 'film to come', film: 'a film', built: 'not yet open', teaser: 'to come' })[p.state] ?? 'not open';
+const web = (c) => c.src ?? 'clips/' + c.web;
+// Andrew's own choice of picture for a family (8 December): it is then the only one.
+const faces = { hylograph: 'the present hylograph.net', triggerfish: 'The Atlantis Gazette, trigger-fish.app', minard: 'Minard: one package, drawn as a map', polyglot: 'The acrostic of the old Polyglot PureScript site, a placeholder', 'declarative-forms': 'The envelope of Pattern 1966: art from Advance 5423, Vintage Patterns wiki, CC BY-SA', infrastructure: 'The Thames Tunnel, open to walkers: a lithograph in the Library of Congress, public domain', 'code-typography': 'The press, from Moxon’s Mechanick Exercises (1683): the frontispiece of The Composing Room' };
+// And his own picture for a piece, shown first.
+// tarot.jpg shows a few scanned card faces in a screenshot: Andrew is fine with that (8 December); the scans themselves still never ship with the app.
+const own = { radio: 'The stereo receiver, drawn', tarot: 'A reading in Calypso’s Tarot pane', marginalia: 'The Cambrian Explosion, the front page', components: 'The components page', classgrid: 'Eight hierarchies, twenty-four classes', 'flow-engines': 'Clamps: an insured loss through a reinsurance programme', specimen: 'effect, one of the books', chimerae: 'Chimerae', macondo: 'The generations, over a map of Colombia', brunel: 'Isambard Kingdom Brunel before the launching chains of the Great Eastern, Robert Howlett, 1857 (public domain)' };
+
+// The stops down the page: each family's heading and each piece. Which picture each one
+// shows is kept in this browser.
+// One picture per piece. Which one is kept in mocks/picks.json (served at /picks); with ?choose
+// in the address a click on the picture steps to the next and saves it there.
+const choosing = false;
+// A pick is the picture's file name, so it survives the clips being re-ordered.
+const fileOf = (c) => c.src ?? c.web, pickOf = (key, cuts) => Math.max(0, cuts.findIndex(c => fileOf(c) === chosen[key]));
+const chosen = await fetch('picks.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+if (choosing) document.body.classList.add('choosing');
+const stops = [];
+let n = 0;
+// Teasers: projects named in a family's list with a line but no link, until they are ready to
+// show. The lines are Claude's drafts (8 December), kept modest on purpose.
+const teasers = {
+  infrastructure: [
+    ['brunel', 'Brunel', 'One webapp over provisioning, builds and the running services, assembled from surfaces proven on their own.'],
+    ['bosun', 'Bosun', 'A typed process supervisor: a deployment is written as a typed spec, then started, watched and restarted.'],
+    ['quartermaster', 'Quartermaster', 'Bosun’s companion for provisioning: what makes a machine able to run the services in the first place.'],
+    ['raker', 'Raker', 'A morning review over the project tracker: what changed yesterday, and what might come next.'],
+    ['worklog-server', 'The worklog server', 'Daily worklogs and notes, served as feeds for an ordinary newsreader.'],
+    ['portfolio', 'The PureScript portfolio', 'Every PureScript package, checkout and pin across the machines, and what a change to one obliges downstream.'],
+    ['final-frontier', 'FinalFrontier', 'What code development takes up on each machine’s disk, in any language, and what reclaiming it would cost.'],
+  ],
+};
+for (const list of Object.values(teasers)) for (const [tid, , line] of list) about[tid] ??= ['', line];
+
+families.forEach((family, k) => {
+  const id = family.name.toLowerCase().replace(/\W+/g, '-');
+  const mine = [...family.has.map(x => pieces.find(p => p.id === x)).filter(Boolean),
+    ...(teasers[id] ?? []).map(([tid, name]) => ({ id: tid, name, url: null, state: 'teaser', captures: [] }))];
+  document.getElementById('toc').append(el('li', {}, mark(id), el('a', { href: '#' + id }, family.name), el('small', {}, family.sub.split(':')[0].toLowerCase().replace(/purescript/g, 'PureScript'))));
+  const heading = el('h2', {}, mark(id), family.name);
+  // A family has a picture too, while its heading and paragraph are under the glass: any of
+  // its pieces' close-ups, stepped through by clicking, with the piece named in the caption.
+  const album = faces[id] ? [{ src: `families/${id}.jpg`, caption: faces[id] }] : mine.flatMap(p => closeUps(p).map(c => ({ ...c, caption: p.name + (c.caption ? ': ' + c.caption : '') })));
+  stops.push({ node: heading, key: 'family:' + id, cuts: album, shown: pickOf('family:' + id, album) });
+  document.getElementById('main').append(el('section', { id },
+    heading,
+    el('p', {}, family.text ?? lorem),
+    el('p', { class: 'ways' },
+      el('i', {}, '▸ The film of this family, to come'),
+      family.site ? el('a', { href: family.site }, family.site.replace('https://', '')) : el('i', {}, 'no site of its own yet')),
+    ...mine.map(p => {
+      const cuts = [...(own[p.id] ? [{ src: `families/${p.id}.jpg`, caption: own[p.id] }] : []), ...closeUps(p)], [, line] = about[p.id] ?? ['', ''];
+      const head = el('h3', {}, el('span', { class: 'num' }, `${++n}. `), p.name);
+      const entry = el('div', { class: 'entry' }, head,
+        el('p', { class: 'more' + (line ? '' : ' none') }, line || 'A line to be written.', ' ',
+          p.url ? el('span', { class: 'how' }, el('a', { href: p.url }, 'Open it')) : el('span', { class: 'how' }, way(p) + '.')),
+        cuts.length ? el('img', { class: 'inline', 'data-src': web(cuts[0]), alt: '' }) : '');
+      stops.push({ node: head, entry, name: p.name, key: p.id, cuts, shown: pickOf(p.id, cuts) });
+      head.addEventListener('click', () => scrollTo({ top: scrollY + head.getBoundingClientRect().top - innerHeight * 0.5 + 14, behavior: 'smooth' }));
+      return entry;
+    })));
+});
+
+const glance = document.getElementById('glance'), picture = glance.querySelector('img'), said = glance.querySelector('.said'), [words, counter] = glance.querySelectorAll('figcaption span');
+let at = null;
+// Under the picture: for a piece, its name and its line (the same words the narrow layout shows
+// under the name), then the picture's own caption. A piece with no picture shows the words alone.
+const show = () => {
+  const c = at?.cuts?.[at.shown % at.cuts.length], piece = !!at?.entry;
+  glance.classList.toggle('on', !!c || piece);
+  glance.classList.toggle('piece', piece);
+  glance.classList.toggle('bare', piece && !c);
+  if (piece) said.replaceChildren(el('h3', {}, at.name), at.entry.querySelector('.more').cloneNode(true));
+  if (!c) return;
+  // The words sit at a fixed place, so the picture takes whatever height is left below them.
+  picture.style.maxHeight = Math.max(120, innerHeight - picture.getBoundingClientRect().top - 48) + 'px';
+  picture.src = web(c); words.textContent = c.caption ?? ''; counter.textContent = choosing && at.cuts.length > 1 ? `${at.shown % at.cuts.length + 1} of ${at.cuts.length}` : '';
+};
+// The glass is the middle of the window, wherever the pointer is: the stop under it is the
+// last one whose name has reached that line.
+const read = () => {
+  const line = innerHeight * 0.5 + 16;
+  let now = null;
+  for (const stop of stops) { if (stop.node.getBoundingClientRect().top <= line) now = stop; else break; }
+  if (now === at) return;
+  at?.entry?.classList.remove('at');
+  at = now;
+  at?.entry?.classList.add('at');
+  const inline = at?.entry?.querySelector('img[data-src]');
+  if (inline && matchMedia('(max-width: 54em)').matches) { inline.src = inline.dataset.src; inline.removeAttribute('data-src'); }
+  show();
+};
+picture.addEventListener('click', (event) => { if (!choosing || !at?.cuts?.length) return; at.shown = (at.shown + (event.shiftKey ? -1 : 1) + at.cuts.length) % at.cuts.length; chosen[at.key] = fileOf(at.cuts[at.shown]); fetch('/picks', { method: 'POST', body: JSON.stringify(chosen, null, 1) }); show(); });
+// The space bar steps one stop at a time, bringing the next name to the glass, so the
+// pictures do not fly by. Steps pressed while one is still moving add up.
+const toGlass = (stop) => scrollTo({ top: scrollY + stop.node.getBoundingClientRect().top - innerHeight * 0.5 + 14, behavior: 'smooth' });
+let aim = null, settle = 0;
+addEventListener('keydown', (event) => {
+  if (event.key !== ' ' || event.metaKey || event.ctrlKey || event.altKey || event.target.closest?.('input, textarea, select, button, [contenteditable]')) return;
+  event.preventDefault();
+  const from = aim ?? (at ? stops.indexOf(at) : -1);
+  aim = Math.max(0, Math.min(stops.length - 1, from + (event.shiftKey ? -1 : 1)));
+  toGlass(stops[aim]);
+  lastStep = Date.now(); hint.classList.remove('on');
+});
+// The hint shows on arrival and whenever the page is scrolled by hand, and keeps quiet for half a
+// minute after space has been used.
+const hint = document.getElementById('hint');
+let lastStep = 0, quiet = 0;
+const tell = (ms) => { hint.classList.add('on'); clearTimeout(quiet); quiet = setTimeout(() => hint.classList.remove('on'), ms); };
+setTimeout(() => tell(4500), 1200);
+addEventListener('scroll', () => {
+  clearTimeout(settle); settle = setTimeout(() => { aim = null; }, 180);
+  if (aim !== null || Date.now() - lastStep < 30000) return;
+  tell(3500);
+}, { passive: true });
+addEventListener('scroll', read, { passive: true }); addEventListener('resize', () => { read(); show(); }); read();
+</script>
+</body>
+</html>
