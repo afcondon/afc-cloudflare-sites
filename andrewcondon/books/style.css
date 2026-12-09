@@ -1,0 +1,231 @@
+/*
+ * Books - Parr/Badger editorial style
+ * 100x50 grid for precise element placement
+ */
+
+:root {
+  --cream: #f5f2eb;
+  --warm-gray: #b8b3a8;
+  --charcoal: #2a2a28;
+  --ink: #1a1a18;
+
+  --cols: 100;
+  --rows: 50;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Dupla', Georgia, serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  overflow: hidden;
+}
+
+main {
+  width: 100%;
+  height: 100dvh;
+  position: relative;
+}
+
+/* Each spread is a full-page grid canvas */
+.spread {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+
+  padding: 2vmin;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.spread.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Fake book gutter - subtle shadow down center */
+.spread::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4rem;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0,0,0,0.03) 35%,
+    rgba(0,0,0,0.06) 50%,
+    rgba(0,0,0,0.03) 65%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Elements placed by grid coordinates */
+.spread > * {
+  /* Default to auto-placement if not specified */
+}
+
+.spread img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top left;
+
+  /* Blend white backgrounds into cream page */
+  mix-blend-mode: multiply;
+
+  /* Subtle shadow to pop off the page */
+  filter: drop-shadow(2px 2px 8px rgba(0,0,0,0.12));
+}
+
+/* Text blocks */
+.spread .text h2 {
+  font-family: 'Kapra Neue', sans-serif;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  text-transform: lowercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25em;
+}
+
+.spread .text .meta {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--warm-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1em;
+}
+
+.spread .text p {
+  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* Placeholder for undesigned spreads */
+.spread .placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--warm-gray);
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+/* Navigation */
+.book-nav {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+
+.book-nav:hover {
+  opacity: 1;
+}
+
+.book-nav button {
+  font-family: inherit;
+  font-size: 1.25rem;
+  color: var(--charcoal);
+  background: transparent;
+  border: 1px solid var(--warm-gray);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+
+.book-nav button:hover {
+  border-color: var(--charcoal);
+}
+
+.book-nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.book-nav .position {
+  font-size: 0.75rem;
+  color: var(--warm-gray);
+  min-width: 3rem;
+  text-align: center;
+}
+
+/* Click hint - subtle */
+.spread::after {
+  content: 'click to view full book';
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  font-size: 0.7rem;
+  color: var(--warm-gray);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.spread:hover::after {
+  opacity: 0.6;
+}
+
+/* Mobile: collapse to single column flow */
+@media (max-width: 768px) {
+  .spread {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    padding-bottom: 5rem;
+    overflow-y: auto;
+  }
+
+  .spread > * {
+    /* Reset grid placement */
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  .spread img {
+    width: 100%;
+    height: auto;
+    max-height: 50vh;
+    object-fit: contain;
+  }
+
+  .book-nav {
+    bottom: 1rem;
+    background: var(--cream);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+  }
+
+  .spread::before {
+    display: none;
+  }
+}

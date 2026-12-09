@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Correfoc</title>
+  <link rel="stylesheet" href="../shared/fonts.css">
+  <style>
+    :root {
+      --cream: #f5f2eb;
+      --text: #2a2a28;
+      --meta: #888;
+      --gutter: 0.8rem;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Dupla', Georgia, serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+    .spread {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+    .spread::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3rem;
+      transform: translateX(-50%);
+      background: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.03) 35%, rgba(0,0,0,0.06) 50%, rgba(0,0,0,0.03) 65%, transparent 100%);
+      pointer-events: none;
+      z-index: 10;
+    }
+    .page {
+      padding: 3vh 2.5vw;
+      overflow: hidden;
+    }
+    .page.left { padding-right: 2vw; }
+    .page.right { padding-left: 2vw; }
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      min-height: 0;
+    }
+    .text {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding-top: 3.5rem;
+    }
+    .text h2 {
+      font-family: 'Kapra Neue', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      text-transform: lowercase;
+    }
+    .text .meta {
+      font-size: 1rem;
+      color: var(--meta);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .text p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* Left: text column + stacked images */
+    .page.left {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      grid-template-rows: 28vh 1fr 1fr auto;
+      gap: var(--gutter);
+    }
+    .page.left .text-main {
+      grid-column: 1;
+      grid-row: 1 / 3;
+    }
+    .page.left .text-small {
+      grid-column: 1;
+      grid-row: 3 / 5;
+    }
+    .page.left .cover { grid-column: 2; grid-row: 1; min-height: 25vh; }
+    .page.left .rosa { grid-column: 2; grid-row: 2; }
+    .page.left .fireking { grid-column: 2; grid-row: 3; }
+    .page.left .text-bottom { grid-column: 2; grid-row: 4; }
+
+    /* Right: two stacked spreads */
+    .page.right {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: var(--gutter);
+    }
+  </style>
+</head>
+<body>
+  <a href="./" style="position:fixed;top:1rem;left:1rem;font-size:1.4rem;color:#2a2a28;text-decoration:none;z-index:200;background:rgba(245,242,235,0.85);padding:0.3rem 0.7rem;border-radius:4px;line-height:1;">←</a>
+  <section class="spread">
+    <div class="page left">
+      <div class="text text-main">
+        <h2>correfoc</h2>
+        <p class="meta">Barcelona, 2017</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante ipsum primis in faucibus orci luctus.</p>
+        <p>Proin vel magna non nisi gravida vehicula. Integer efficitur sapien sit amet nunc.</p>
+      </div>
+      <div class="text text-small">
+        <p>Sed dignissim lacus vitae urna tincidunt, vel pharetra nibh consequat.</p>
+      </div>
+      <img class="cover" src="images/Library - 29 of 38.jpeg" alt="Cover">
+      <img class="rosa" src="images/Library - 32 of 38.jpeg" alt="Rosa">
+      <img class="fireking" src="images/Library - 33 of 38.jpeg" alt="Fire King">
+      <div class="text text-bottom">
+        <p>Nullam auctor mauris vel risus tincidunt.</p>
+      </div>
+    </div>
+    <div class="page right">
+      <img src="images/Library - 30 of 38.jpeg" alt="Spread">
+      <img src="images/Library - 31 of 38.jpeg" alt="Spread">
+    </div>
+  </section>
+</body>
+</html>

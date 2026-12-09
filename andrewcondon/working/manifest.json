@@ -1,0 +1,12 @@
+{
+  "title": "Currently",
+  "intro": "A handful of long-running efforts, in my own words. Each block is one umbrella; its size echoes how many sub-projects it holds. Click through for the full picture.",
+  "projects": [
+    { "id": 125, "slug": "hylograph",   "title": "Hylograph",                "kicker": "purely functional data visualisation",  "color": "red" },
+    { "id": 133, "slug": "humboldt",    "title": "Humboldt",                 "kicker": "code cartography",                       "color": "yellow" },
+    { "id": 223, "slug": "atlantis",    "title": "Atlantis",                 "kicker": "music — live-coding to composition", "color": "blue" },
+    { "id": 136, "slug": "infovore",    "title": "Infovore",                 "kicker": "personal data lake",                     "color": "black" },
+    { "id": 134, "slug": "polyglot",    "title": "Polyglot, ports & preludes", "kicker": "PureScript resources",                "color": "white" },
+    { "id": 132, "slug": "shapedsteer", "title": "ShapedSteer",              "kicker": "next project",                           "color": "white", "teaser": true }
+  ]
+}

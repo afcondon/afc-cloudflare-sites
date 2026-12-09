@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShapedSteer — currently — andrew condon</title>
+  <link rel="stylesheet" href="../shared/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="report accent-white">
+  <main>
+    <a class="back" href="./">← currently</a>
+    <header class="report-head">
+      <p class="report-kicker">next project</p>
+      <h1>ShapedSteer</h1>
+    </header>
+
+    <div class="report-grid">
+      <section class="report-summary">
+      <p class="teaser-note">Not yet started — the next thing. </p>
+      <p>A typed DAG workbench in PureScript, positioned as the synthesis point of the four named clusters in Andrew's wider vision (Atlas, Polyfacetic REPL, Hylograph paradigm, Personal data sovereignty). The thesis: the DAG is a universal substrate, and the projections we already build separately — notebooks, spreadsheets, project boards, agent workflows, build graphs — are five faces of the same shape. Aspirational today; implementation is pre-intensive.</p>
+      <p>Nodes are computations with typed inputs/outputs; edges are typed dependencies. Five views over one DAG: notebook (topo-sorted compute), grid/spreadsheet (cells), kanban/gantt (tasks), human-AI agent flow (claim/submit/approve), build (scheduler + traces via Build Systems à la Carte). Multiple executors — human and AI — can claim nodes concurrently with a typed status lifecycle. Excel roundtrip is in scope (.xlsx → DAG → edit → export).</p>
+      <p>Eight-layer architecture with strict downward dependencies: Data Structures (0) → Language (1) → Build Systems (2) → Unified DSL, finally-tagless with multiple interpreters (3) → DAG Core (4) → External Bridges, effects live here (5) → Halogen Application (6) → Demo &amp; Generated (7). Layers 0–4 pure, no Effect/Aff. All visualisation via Hylograph libraries; no raw D3.</p>
+      <p>State (2026-05-02, pre-intensive): scaffolding compiles and the foundational modules exist, but the 8-week intensive has not started. ~4 known architectural violations to resolve, Lang.Eval (~1500 lines) needs splitting, the Halogen views (NotebookView, KanbanView, GridView) exist but aren't wired end-to-end. Intensive plan in docs/intensive-plan.md targets all five faces plus a dogfooding exit criterion: can ShapedSteer manage its own next phase of development. Prerequisite is the Hylograph + Minard + Polyglot release wave (release-plan-2026.md).</p>
+      <p>Why it matters in the broader frame: if the DAG substrate is right, ShapedSteer becomes the place where the rest of the universe — Marginalia projects, Atelier sessions, Minard architectural views, polyfacetic-REPL musical fragments — can be modelled as graphs of typed nodes with appropriate projections, with Claude as a peer executor. The synthesis is the long-term ambition; the intensive is the next concrete move.</p>
+      </section>
+
+      <aside class="report-stats">
+        <div class="bignum"><span class="n">9</span><span class="l">sub-projects</span></div>
+        <div class="substat">9 direct</div>
+        <div class="statusbar"><span class="seg seg-active" style="flex:2" title="2 active"></span><span class="seg seg-blocked" style="flex:2" title="2 blocked"></span><span class="seg seg-someday" style="flex:5" title="5 someday"></span></div>
+      <ul class="legend"><li><span class="dot seg-active"></span>2 active</li><li><span class="dot seg-blocked"></span>2 blocked</li><li><span class="dot seg-someday"></span>5 someday</li></ul>
+      </aside>
+    </div>
+
+    <section class="report-children">
+      <h3>Sub-projects</h3>
+      <ul class="children">
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">Async Evaluation Architecture</span>
+            
+            <span class="child-status seg-active">active</span>
+          </div>
+          <p class="child-desc">Backend service for process management + build execution</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">Bosun</span>
+            
+            <span class="child-status seg-active">active</span>
+          </div>
+          <p class="child-desc">Bosun is a typed deployment-DAG tool: you author a deployment as a typed PureScript spec, and it validates, plans, and reconciles it — compiled to a native Go binary via the purescript-go backend (it doubles as that backend's MVP-gating showcase). It is a standalone proof-of-concept in the ShapedSteer family: the deployment-domain instantiation of the unified-DAG vision, where services are nodes, dependsOn are typed edges, launchers are executors, and a Build-Systems-a-la-Carte rebuilder reconciles only what is stale (down / unhealthy / config-drifted), giving Terraform-style plan/apply rather than blind restarts. One typed spec round-trips to docker-compose.yml, launchd plists, the SDI registry, and Sankey / status-grid views. A headline goal is demonstrating Make-Illegal-States-Unrepresentable and Parse-Don't-Validate for DevOps config: validation parses into a tighter type in which dependency cycles, dangling deps, and port collisions have no representation, so plan/apply are total by construction. Currently designed in full; the repo was just created at ShapedSteer/bosun; next is a design doc, then a Stage-1 implementation (emit + validate + plan — fully synchronous and differential-testable against the hand-written compose file).</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">ShapedSteer Intensive</span>
+            
+            <span class="child-status seg-blocked">blocked</span>
+          </div>
+          <p class="child-desc">8-week development sprint for typed DAG workbench. Blocked on Minard release</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">ShapedSteer Pre-work</span>
+            
+            <span class="child-status seg-blocked">blocked</span>
+          </div>
+          <p class="child-desc">Meta-planning: multi-agent workflow, dev server architecture, worklogs</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">Functional Spreadsheet</span>
+            
+            <span class="child-status seg-someday">someday</span>
+          </div>
+          <p class="child-desc">Spreadsheet as comonad using Store, recursion schemes, lenses</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">MVP Verticals</span>
+            
+            <span class="child-status seg-someday">someday</span>
+          </div>
+          <p class="child-desc">Four verticals: Spreadsheet, Notebook, Kanban/Gantt, AI Agent</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">Typed Cells Design</span>
+            
+            <span class="child-status seg-someday">someday</span>
+          </div>
+          <p class="child-desc">Typed PureScript lambda compilation into cells</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">Unified DAG Vision</span>
+            
+            <span class="child-status seg-someday">someday</span>
+          </div>
+          <p class="child-desc">Typed DAGs as universal substrate (like Unix byte streams)</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">Unified Data DSL</span>
+            
+            <span class="child-status seg-someday">someday</span>
+          </div>
+          <p class="child-desc">Finally-tagless DSL with Eval, Deps, Pretty, CodeGen interpreters</p>
+        </li></ul>
+    </section>
+
+    <footer class="colophon"><p>Generated 2026-06-14 from my project tracker.</p></footer>
+  </main>
+</body>
+</html>

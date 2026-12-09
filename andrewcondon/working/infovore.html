@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infovore — currently — andrew condon</title>
+  <link rel="stylesheet" href="../shared/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="report accent-black">
+  <main>
+    <a class="back" href="./">← currently</a>
+    <header class="report-head">
+      <p class="report-kicker">personal data lake</p>
+      <h1>Infovore</h1>
+    </header>
+
+    <div class="report-grid">
+      <section class="report-summary">
+      <p>Self-hosted infrastructure for digital sovereignty: personal data archive (Infovore), backup, web presence, chat, and RSS/worklog serving. The goal is to disentangle from corporate cloud and run as much as possible from the MacMini via TailScale.</p>
+      </section>
+
+      <aside class="report-stats">
+        <div class="bignum"><span class="n">14</span><span class="l">sub-projects</span></div>
+        <div class="substat">12 direct, 2 deeper</div>
+        <div class="statusbar"><span class="seg seg-active" style="flex:5" title="5 active"></span><span class="seg seg-done" style="flex:1" title="1 done"></span><span class="seg seg-someday" style="flex:2" title="2 someday"></span><span class="seg seg-idea" style="flex:5" title="5 idea"></span><span class="seg seg-dormant" style="flex:1" title="1 dormant"></span></div>
+      <ul class="legend"><li><span class="dot seg-active"></span>5 active</li><li><span class="dot seg-done"></span>1 done</li><li><span class="dot seg-someday"></span>2 someday</li><li><span class="dot seg-idea"></span>5 idea</li><li><span class="dot seg-dormant"></span>1 dormant</li></ul>
+      </aside>
+    </div>
+
+    <section class="report-children">
+      <h3>Sub-projects</h3>
+      <ul class="children">
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">HeresiarchHalogen</span>
+            
+            <span class="child-status seg-active">active</span>
+          </div>
+          <p class="child-desc">Possibly the old pre-Claude attempt at andrewcondon.com/heresiarch.com, superseded by the Claude-authored version on Cloudflare. Needs investigation to confirm — if it is the old version, should be marked defunct.</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">Infovore Data Sources</span>
+            <span class="child-sub" title="2 of its own sub-projects">2</span>
+            <span class="child-status seg-active">active</span>
+          </div>
+          <p class="child-desc">Personal data archive consolidating 58 years of digital material — music (149K tracks), photos (~145K), books, podcasts, apps, manuals, recipes, quotes, garden — and, since June 2026, the **system of record for life-realm projects**: `life-projects/{woodworking,house,garden}/*.md`, one frontmatter-markdown file per project. That folder is the bare reference ProjectSource in the press-vs-title model — Marginalia's server reads it straight off disk at request time and federates it into the newspaper Register alongside the engineering DuckDB, so life projects live here but still appear in the paper. Frontmatter carries title/domain/status/created/updated plus tracker_id (the federated identity) and optional parent_tracker_id (nesting).
+
+**MacMini is the only running instance.** It hosts the Crucial4TB SSD with the actual media files, runs `tools/webapp/server.py` on `*:8090` as the `net.hylograph.infovore` LaunchAgent, exposes the dashboard via Tailscale at http://andrews-mac-mini:8090, and is the only machine BackBlaze covers. Its checkout pulls over SSH (deploy key added 2026-06-10) and is what the marginalia press reads life-projects from.
+
+**MBP is the code editor — nothing runs there.** Repo at infovore-larder-db. Workflow: edit → `scripts/deploy-to-macmini.sh` (rsync, excludes `data/`) → kickstart the LaunchAgent → test via Tailscale URL. The MBP carries no `data/` by design.
+
+Per-category sqlite DBs in `data/&lt;category&gt;/*.db` summarised by `/api/stats`; each viewer is a self-contained static dir under `tools/&lt;category&gt;/&lt;tool&gt;/` mounted at `/t/&lt;slug&gt;/`. Adding a category: ingester populates the DB, register a tool tile, dashboard auto-renders.
+
+Near-term: Music Finder viewer (FTS5 search across 149K tracks, dual-mode playback). Eventually: real personal-tracking feeds (finance from bank export, health) land here in the per-domain SQLite idiom — the tracker's finance/sports rows are demo fixtures, not data.
+
+---
+Personal data archive consolidating 58 years of digital material — music (149K tracks), photos (~145K), books, podcasts, apps, manuals, recipes, quotes, garden, projects.
+
+**MacMini is the only running instance.** It hosts the Crucial4TB SSD with the actual media files, runs `tools/webapp/server.py` on `*:8090` as the `net.hylograph.infovore` LaunchAgent (since 2026-04-26), exposes the dashboard via Tailscale at `http://andrews-mac-mini:8090` for laptop and phone access, and is the only machine BackBlaze covers (data + code).
+
+**MBP is the code editor — nothing runs there.** Repo lives at `infovore-larder-db`. Workflow: edit → `scripts/deploy-to-macmini.sh` (rsync, excludes `data/`) → `launchctl kickstart -k gui/501/net.hylograph.infovore` on the MacMini → test via the Tailscale URL. The MBP carries no `data/` directory by design — keeping it would mean drifting unbacked-up state.
+
+Per-category sqlite DBs in `data/&lt;category&gt;/*.db` summarised by `/api/stats`; each viewer (Walk Map, Photo Finder, Apps Triage, Books, Manuals) is a self-contained static dir under `tools/&lt;category&gt;/&lt;tool&gt;/` mounted at `/t/&lt;slug&gt;/`. Adding a category means: ingester populates the DB, register a tool tile, the dashboard auto-renders.
+
+Near-term: Music Finder viewer — fast FTS5-backed search across the 149K tracks plus dual-mode playback (HTML5 audio in browser, server-side `afplay` on the MacMini for stereo).</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">nextcloud-mutual-backup</span>
+            
+            <span class="child-status seg-active">active</span>
+          </div>
+          <p class="child-desc">Mutual backup plan with P.: symmetric discs (4TB Crucial SSD each), send him a disc for his setup in Boston. Also aspiration to run Nextcloud on the MacMini. Need to investigate current status and whether Nextcloud and the mutual backup strategy are compatible or should be separate projects.</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">worklog-server</span>
+            
+            <span class="child-status seg-active">active</span>
+          </div>
+          <p class="child-desc">Python server that serves worklogs and knowledge base docs from various projects as RSS/Atom feeds, validated with NetNewsWire. Dovetails with the Project Tracker — should surface KB content into project cards. The RSS approach (drip-drip-drip of Claude session output as feed items) is appealing. Needs brainstorming session on how to integrate with the project tracker.</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">MacMini service supervision</span>
+            
+            <span class="child-status seg-someday">someday</span>
+          </div>
+          <p class="child-desc">A DeepStar-like supervisor for the MacMini's always-on services — motivated by the whisper sidecar silently crash-looping ~294,000 times over a month (May–June 2026) with nothing noticing until dictation was wanted. The mini runs six-plus LaunchAgents with no health surface: marginalia api/frontend/whisper, infovore, infovore-files, plus Tailscale itself (which sometimes just stops, severing the tailnet while LAN stays up). Shape: along the lines of DeepStar (#191, the live-coding rig's tier-1 supervisor — up/down/status/restart/logs over a service roster), running on the mini and watching its roster: is each agent up, is its port answering, is Tailscale connected; surface a status page (candidate: a Deployments/health row in the newspaper) and possibly auto-remediate the known failure modes (Tailscale up when stopped). Related: the launchd wrapper backoff scripts already record failure counts that nothing reads — a supervisor could alert on them. Cheap detection over silent rot, same instinct as the Brunel hygiene axis.</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">Shared human/Claude KB conventions</span>
+            
+            <span class="child-status seg-someday">someday</span>
+          </div>
+          <p class="child-desc">Plan a small KB design pass: where Claude deposits notes, frontmatter discipline, how the index regenerates, how stale entries get demoted. Triggered by a 2026-04-26 review of LightRAG (https://lightrag.github.io) — the retrieval substrate is the easy part; the hard part is the human-and-agent write-loop, conventions, and avoiding entropy. Andrew flagged disk-space concern: without a way to compact learnings + conversations, the KB plus Claude's auto-memory could grow unbounded. Pickup target: next week (2026-05-04 or later). See KB note: purescript-polyglot/docs/kb/research/lightrag-and-shared-kb-2026-04-26.md.</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">Connector inventory</span>
+            
+            <span class="child-status seg-idea">idea</span>
+          </div>
+          <p class="child-desc">Make a complete inventory of all connectors and adapters:
+- PSUs for computers and phones, USB converters etc, Ethernet USBC
+- stereo to mono, headphone splitters
+- audio cables
+- plug adapters
+- IEC cables and the like
+
+Need to print and attach labels to all this stuff, create a map of the connections covered and understand what is and isn't present.</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">de-Google, de-Apple, Deee-lite</span>
+            
+            <span class="child-status seg-idea">idea</span>
+          </div>
+          <p class="child-desc">A project to track the various ways in which i'm tied in to the American tech giants and/or just tied into services where i don't control my data
+* Proton mail replacement for Google gmail (in progress)
+* Proton or other replacement for 1Password
+* Instapaper (done)
+* Quotebook (done)
+* Apple Notes (mostly done)
+*</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">Multi-host topology — schema + tooling</span>
+            
+            <span class="child-status seg-idea">idea</span>
+          </div>
+          <p class="child-desc">Make Marginalia, SDI, and the `/marginalia` skill aware that services live on different hosts (MBP, MacMini, Cloudflare, …) instead of assuming local single-machine deployment. Existing schema has a vestigial `environment` text field on `project_servers` that's defaulted to NULL = 'mbp-native' and not consumed anywhere; promote to first-class with structured values.
+
+Scope: add `host` (tagged enum: `mbp`/`macmini`/`cloudflare`/…) and `tailscale_name` (routable address) to `project_servers`. Backfill known services. Update SDI to spawn only ports whose `host` matches its own machine and respond with a redirect for others. Update the marginalia slash command so its default API URL comes from config rather than hardcoded `localhost:3100`. Add a JSON cache layer in SDI and the marginalia skill so transient inability to reach the canonical Marginalia API (degraded Tailscale, machine asleep) doesn't break local tooling — last-known registry is good enough for spawn decisions.
+
+Unblocks the in-place migration of Marginalia itself to MacMini (sibling project). Order: schema first → tooling consumers updated → migration → cache layer hardened.</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">Narrow-grant file daemon for Infovore-served files</span>
+            
+            <span class="child-status seg-idea">idea</span>
+          </div>
+          <p class="child-desc">Generalised approach to giving Infovore (and similar Python services on the MacMini) access to TCC-protected paths without granting Full Disk Access to `python3` itself. Instead of wrapping the FastAPI server as a code-signed `.app` bundle (the original framing — see below), build a small dedicated Go daemon (`infovore-files`) whose sole job is HTTP file serving from configured roots like `/Volumes/Crucial4TB/Music`. Infovore proxies or 302-redirects file requests to the daemon. The daemon is the only thing that needs FDA — auditable in ~100 lines, single-purpose, narrow stable signing identity.
+
+Generality: the daemon's config is a simple `prefix → absolute-path` map. Photos, videos, GPX, anything else that lives under `/Volumes/Crucial4TB/...` and needs HTTP serving plugs in by adding a root. One TCC grant covers all current and future viewers.
+
+First use: unblocks Music Finder's browser playback (paused in `project_music_finder_paused` memory). After that, can fold in any future viewer that needs protected-path bytes.</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">Marginalia migration to MacMini (in-place replace demo)</span>
+            
+            <span class="child-status seg-done">done</span>
+          </div>
+          <p class="child-desc">Move Marginalia from MBP-canonical to MacMini-canonical. The MacMini already runs the three Marginalia LaunchAgents (api/frontend/whisper) but pointed at a demo DuckDB created when showing it to someone else. In-place replacement: stop the demo, swap in the real `tracker.duckdb` from the MBP, restart, confirm Tailscale accessibility from MBP and phone.
+
+Why: same logic as Infovore — MacMini is the always-on machine, gets BackBlaze coverage, accessible via Tailscale from any device, and Marginalia is critical infrastructure being relied on daily. Trade-off: MBP-side tooling pays a Tailscale hop (sub-5ms) on every Marginalia call.
+
+Dependency: should land after the multi-host schema + tooling work (sibling project) so MBP-side consumers (`/marginalia` skill, SDI) already understand a non-local API URL by the time the move happens. Hard cutover; keep the MBP Marginalia DuckDB as a backup until validated.</p>
+        </li>
+        <li class="child">
+          <div class="child-head">
+            <span class="child-name">mattermost-tailscale</span>
+            
+            <span class="child-status seg-dormant">dormant</span>
+          </div>
+          <p class="child-desc">MatterMost running in Docker on the MacMini, served via TailScale. Migrated from private Slack with P. Working and in use. Long-term, would prefer something more tightly integrated with AI — possibly converging with the Project Tracker.</p>
+        </li></ul>
+    </section>
+
+    <footer class="colophon"><p>Generated 2026-06-14 from my project tracker.</p></footer>
+  </main>
+</body>
+</html>

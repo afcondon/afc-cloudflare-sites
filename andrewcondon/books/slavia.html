@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slavia</title>
+  <link rel="stylesheet" href="../shared/fonts.css">
+  <style>
+    :root {
+      --cream: #f5f2eb;
+      --text: #2a2a28;
+      --meta: #888;
+      --gutter: 0.8rem;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Dupla', Georgia, serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    .spread {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+
+    /* Fake book gutter */
+    .spread::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3rem;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(0,0,0,0.03) 35%,
+        rgba(0,0,0,0.06) 50%,
+        rgba(0,0,0,0.03) 65%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .page {
+      padding: 3vh 2.5vw;
+      overflow: hidden;
+    }
+
+    .page.left {
+      padding-right: 2vw;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      grid-template-rows: 12vh 12vh 1fr 1fr;
+      gap: var(--gutter);
+    }
+
+    .page.right {
+      padding-left: 2vw;
+      display: grid;
+      grid-template-rows: 1fr 1fr auto 15vh;
+      gap: var(--gutter);
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      min-height: 0;
+    }
+
+    .text {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1rem;
+      padding-top: 3.5rem;
+    }
+
+    .text h2 {
+      font-family: 'Kapra Neue', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      text-transform: lowercase;
+    }
+
+    .text .meta {
+      font-size: 1rem;
+      color: var(--meta);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .text p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* Left page layout */
+    .page.left .text {
+      grid-column: 1;
+      grid-row: 1 / 5;
+    }
+
+    .page.left .row-covers {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+      gap: var(--gutter);
+      max-height: 12vh;
+    }
+    .page.left .row-covers img { flex: 1; min-width: 0; }
+
+    .page.left .row-spreads {
+      grid-column: 2;
+      grid-row: 2;
+      display: flex;
+      gap: var(--gutter);
+      max-height: 12vh;
+    }
+    .page.left .row-spreads img { flex: 1; min-width: 0; }
+
+    .page.left .large-g {
+      grid-column: 2;
+      grid-row: 3;
+    }
+
+    .page.left .large-h {
+      grid-column: 2;
+      grid-row: 4;
+    }
+
+    /* Right page layout */
+    .page.right .top-spread {
+      grid-row: 1;
+    }
+
+    .page.right .mid-spread {
+      grid-row: 2;
+    }
+
+    .page.right .text {
+      grid-row: 3;
+    }
+
+    .page.right .bottom-row {
+      grid-row: 4;
+      display: flex;
+      gap: var(--gutter);
+    }
+    .page.right .bottom-row img { min-width: 0; }
+
+    /* Portrait-landscape-landscape ratio */
+    .page.right .bottom-row .portrait {
+      flex: 0.6;
+    }
+    .page.right .bottom-row .landscape {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <a href="./" style="position:fixed;top:1rem;left:1rem;font-size:1.4rem;color:#2a2a28;text-decoration:none;z-index:200;background:rgba(245,242,235,0.85);padding:0.3rem 0.7rem;border-radius:4px;line-height:1;">←</a>
+
+  <section class="spread">
+    <!-- LEFT PAGE -->
+    <div class="page left">
+      <div class="text">
+        <h2>slavia</h2>
+        <p class="meta">Six folios, 2018–2019</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.</p>
+        <p>Proin vel magna non nisi gravida vehicula. Integer efficitur sapien sit amet nunc luctus, at placerat libero scelerisque.</p>
+        <p>Sed dignissim lacus vitae urna tincidunt, vel pharetra nibh consequat. Nullam auctor mauris vel risus.</p>
+      </div>
+
+      <!-- Row 1: H(1), Z(7), C(4) - covers -->
+      <div class="row-covers">
+        <img src="images/Library - 1 of 38.jpeg" alt="Headshot">
+        <img src="images/Library - 7 of 38.jpeg" alt="Zen">
+        <img src="images/Library - 4 of 38.jpeg" alt="Couples">
+      </div>
+
+      <!-- Row 2: LC(17), N(10), M(14) - spreads -->
+      <div class="row-spreads">
+        <img src="images/Library - 17 of 38.jpeg" alt="Living Colour">
+        <img src="images/Library - 10 of 38.jpeg" alt="Nuits">
+        <img src="images/Library - 14 of 38.jpeg" alt="Motor">
+      </div>
+
+      <!-- G: Baldur/Zen 15 -->
+      <img class="large-g" src="images/Library - 15 of 38.jpeg" alt="Zen spread">
+
+      <!-- H: Pau 5 -->
+      <img class="large-h" src="images/Library - 5 of 38.jpeg" alt="Pau spread">
+    </div>
+
+    <!-- RIGHT PAGE -->
+    <div class="page right">
+      <!-- Top: Couples 8 -->
+      <img class="top-spread" src="images/Library - 8 of 38.jpeg" alt="Couples spread">
+
+      <!-- Mid: Nuits 19 -->
+      <img class="mid-spread" src="images/Library - 19 of 38.jpeg" alt="Nuits">
+
+      <div class="text">
+        <p>Cras lacinia, nulla at accumsan sollicitudin, mauris arcu posuere nisl, vel euismod dolor nunc eu magna. Duis volutpat leo nec felis finibus cursus.</p>
+      </div>
+
+      <!-- Bottom row: 9 (portrait), 18, 6 (landscape) -->
+      <div class="bottom-row">
+        <img class="portrait" src="images/Library - 9 of 38.jpeg" alt="Couples">
+        <img class="landscape" src="images/Library - 18 of 38.jpeg" alt="Nuit">
+        <img class="landscape" src="images/Library - 6 of 38.jpeg" alt="Color">
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

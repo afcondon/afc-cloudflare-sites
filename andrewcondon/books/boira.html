@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boira</title>
+  <link rel="stylesheet" href="../shared/fonts.css">
+  <style>
+    :root {
+      --cream: #f5f2eb;
+      --text: #2a2a28;
+      --meta: #888;
+      --gutter: 0.8rem;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Dupla', Georgia, serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+    .spread {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+    .spread::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3rem;
+      transform: translateX(-50%);
+      background: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.03) 35%, rgba(0,0,0,0.06) 50%, rgba(0,0,0,0.03) 65%, transparent 100%);
+      pointer-events: none;
+      z-index: 10;
+    }
+    .page {
+      padding: 3vh 2.5vw;
+      overflow: hidden;
+    }
+    .page.left { padding-right: 2vw; }
+    .page.right { padding-left: 2vw; }
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      min-height: 0;
+    }
+    .text {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding-top: 3.5rem;
+    }
+    .text h2 {
+      font-family: 'Kapra Neue', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      text-transform: lowercase;
+    }
+    .text .meta {
+      font-size: 1rem;
+      color: var(--meta);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .text p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* Left: text+image top, empty middle, large 37 bottom */
+    .page.left {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      grid-template-rows: auto 1fr 45vh;
+      gap: var(--gutter);
+    }
+    .page.left .text-main {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .page.left .cover {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    /* row 2 is empty space */
+    .page.left .bottom {
+      grid-column: 1 / 3;
+      grid-row: 3;
+    }
+
+    /* Right: small 35, small 36, large 38 aligned with 37 */
+    .page.right {
+      display: grid;
+      grid-template-rows: 1fr 1fr 45vh;
+      gap: var(--gutter);
+    }
+    .page.right img {
+      min-height: 0;
+      max-height: 100%;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <a href="./" style="position:fixed;top:1rem;left:1rem;font-size:1.4rem;color:#2a2a28;text-decoration:none;z-index:200;background:rgba(245,242,235,0.85);padding:0.3rem 0.7rem;border-radius:4px;line-height:1;">←</a>
+  <section class="spread">
+    <div class="page left">
+      <div class="text text-main">
+        <h2>boira</h2>
+        <p class="meta">Fog studies, 2021</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante ipsum primis in faucibus orci luctus.</p>
+        <p>Proin vel magna non nisi gravida vehicula. Integer efficitur sapien sit amet nunc.</p>
+      </div>
+      <img class="cover" src="images/Library - 34 of 38.jpeg" alt="Cover">
+      <img class="bottom" src="images/Library - 37 of 38.jpeg" alt="">
+    </div>
+    <div class="page right">
+      <img src="images/Library - 35 of 38.jpeg" alt="">
+      <img src="images/Library - 36 of 38.jpeg" alt="">
+      <img src="images/Library - 38 of 38.jpeg" alt="">
+    </div>
+  </section>
+</body>
+</html>

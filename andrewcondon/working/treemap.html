@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minard for Marginalia — treemap probe</title>
+<!--
+  DISPOSABLE VISUAL PROBE for the Marginalia #235 tree.json contract.
+  Vanilla JS squarify (Bruls/Huizing/van Wijk), no deps, reads ./tree.json.
+  Purpose: judge whether the {nodes,edges} shape + value weighting makes a
+  good Mondrian treemap BEFORE porting Minard's PureScript treemap. Throwaway.
+-->
+<style>
+  :root{
+    --cream:#f5f2eb; --ink:#16140f; --muted:#6b665d;
+    --d-programming:#1d54b8;   /* blue   */
+    --d-music:#e23b2e;         /* red    */
+    --d-infrastructure:#16140f;/* black  */
+    --d-house:#f6c700;         /* yellow */
+    --d-woodworking:#cdbfa3;   /* tan    */
+    --d-garden:#2e8b57;        /* green  */
+    --d-null:#9a948a;          /* synthetic root */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Dupla',system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+  header{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;padding:.9rem 1.2rem;border-bottom:3px solid var(--ink)}
+  header h1{font-weight:100;font-size:1.5rem;letter-spacing:-0.01em}
+  header .crumbs{font-size:.85rem;color:var(--muted)}
+  header .crumbs a{color:var(--d-programming);text-decoration:none;cursor:pointer}
+  header .crumbs a:hover{text-decoration:underline}
+  header .spacer{margin-left:auto}
+  header button{font:inherit;font-size:.8rem;border:1px solid var(--ink);background:var(--cream);padding:.25rem .7rem;cursor:pointer;border-radius:2px}
+  header button.on{background:var(--ink);color:var(--cream)}
+  #wrap{position:relative}
+  svg{display:block;width:100vw;height:calc(100vh - 56px)}
+  .cell{cursor:pointer}
+  .cell rect{stroke:var(--ink);stroke-width:1.2;transition:filter .12s}
+  .cell.container>rect{fill:none;stroke-width:2}
+  .cell:hover>rect{filter:brightness(1.08)}
+  .label{font-size:11px;font-weight:400;pointer-events:none;dominant-baseline:hanging}
+  .label.big{font-size:13px;font-weight:300}
+  .val{font-size:10px;opacity:.7;pointer-events:none}
+  .edge{fill:none;pointer-events:none}
+  .edge.related{stroke:#6b665d;stroke-width:1.4;stroke-dasharray:4 3;opacity:.75}
+  .edge.blocks{stroke:#e23b2e;stroke-width:2;opacity:.85}
+  .edge.feeds_into{stroke:#1d54b8;stroke-width:1.8;opacity:.8}
+  .edge.informs{stroke:#2e8b57;stroke-width:1.6;opacity:.8}
+  #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--cream);font-size:.78rem;padding:.35rem .55rem;border-radius:3px;max-width:22rem;opacity:0;transition:opacity .1s;line-height:1.4}
+  .legend{display:flex;gap:.8rem;font-size:.72rem;color:var(--muted);flex-wrap:wrap}
+  .legend i{display:inline-block;width:.7rem;height:.7rem;border:1px solid var(--ink);vertical-align:-1px;margin-right:.25rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Minard <span style="font-weight:300;color:var(--muted)">for Marginalia</span></h1>
+  <nav class="crumbs" id="crumbs"></nav>
+  <div class="spacer"></div>
+  <div class="legend" id="legend"></div>
+  <button id="edgeToggle">dependency arcs</button>
+</header>
+<div id="wrap">
+  <svg id="svg"></svg>
+  <div id="tip"></div>
+</div>
+<script>
+const SVGNS='http://www.w3.org/2000/svg';
+const DOMAINS=['programming','music','infrastructure','house','woodworking','garden'];
+const PAD=3, HEADER=16, MINLABEL=34;
+const statusOpacity=s=>({active:1,blocked:.95,someday:.8,idea:.72,done:.6,dormant:.6,evolved:.5,defunct:.4}[s]??.85);
+const domainFill=d=>getComputedStyle(document.documentElement).getPropertyValue('--d-'+(d||'null')).trim();
+
+let DATA, EDGES, stack=[];           // stack = drill path of node ids (root last)
+let showEdges=false;
+const svg=document.getElementById('svg'), tip=document.getElementById('tip');
+
+// ---- squarify (worst-aspect-ratio row packing) -------------------------------
+function squarify(children, x, y, w, h){
+  // children: [{value,...}] ; returns same objects with .rect set
+  const out=[]; let i=0;
+  const items=children.slice();
+  function worst(row, side){
+    const s=row.reduce((a,c)=>a+c._v,0);
+    const max=Math.max(...row.map(c=>c._v)), min=Math.min(...row.map(c=>c._v));
+    const s2=s*s, side2=side*side;
+    return Math.max(side2*max/s2, s2/(side2*min));
+  }
+  function layoutRow(row, x, y, w, h, horizontal){
+    const s=row.reduce((a,c)=>a+c._v,0);
+    let off=0;
+    for(const c of row){
+      const frac=s? c._v/s : 0;
+      if(horizontal){ const cw=w*frac; c.rect={x:x+off,y,w:cw,h}; off+=cw; }
+      else { const ch=h*frac; c.rect={x,y:y+off,w,h:ch}; off+=ch; }
+    }
+  }
+  let rx=x, ry=y, rw=w, rh=h;
+  while(i<items.length){
+    const horizontal = rw>=rh;       // lay the next row along the shorter side
+    const side = horizontal? rh : rw;
+    let row=[items[i]]; i++;
+    while(i<items.length){
+      const test=row.concat(items[i]);
+      if(worst(test, side) <= worst(row, side)){ row.push(items[i]); i++; }
+      else break;
+    }
+    const rowSum=row.reduce((a,c)=>a+c._v,0);
+    const total=items.slice(i-row.length).reduce((a,c)=>a+c._v,0); // remaining incl row
+    const frac= total? rowSum/total : 0;
+    if(horizontal){
+      const bh=rh*frac; layoutRow(row, rx, ry, rw, bh, true); ry+=bh; rh-=bh;
+    } else {
+      const bw=rw*frac; layoutRow(row, rx, ry, bw, rh, false); rx+=bw; rw-=bw;
+    }
+    out.push(...row);
+  }
+  return out;
+}
+
+function layout(node, x, y, w, h, depth){
+  node._x=x; node._y=y; node._w=w; node._h=h; node._depth=depth;
+  const kids=node.children||[];
+  if(!kids.length||w<2||h<2) return;
+  // normalise values onto this rect's area
+  const area=w*h, sum=kids.reduce((a,c)=>a+c.value,0)||1;
+  for(const c of kids) c._v=c.value/sum*area;
+  const reserve = (depth>=0 && w>60 && h>HEADER+8) ? HEADER : 0;  // header strip for label
+  const ix=x+PAD, iy=y+reserve+PAD, iw=Math.max(0,w-2*PAD), ih=Math.max(0,h-reserve-2*PAD);
+  // rescale _v to the inset area
+  const iarea=iw*ih;
+  for(const c of kids) c._v=c.value/sum*iarea;
+  squarify(kids, ix, iy, iw, ih);
+  for(const c of kids) layout(c, c.rect.x, c.rect.y, c.rect.w, c.rect.h, depth+1);
+}
+
+// ---- render ------------------------------------------------------------------
+function currentRoot(){ let n=DATA; for(const id of stack) n=(n.children||[]).find(c=>c.id===id)||n; return n; }
+const byId={};
+function index(n){ byId[n.id]=n; (n.children||[]).forEach(index); }
+
+function draw(){
+  const root=currentRoot();
+  const W=svg.clientWidth, H=svg.clientHeight;
+  // strip old _ layout coords by re-laying from this root
+  root._v=W*H;
+  layout(root, 0, 0, W, H, 0);
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const drawn=[];
+  (function walk(n){
+    if(n!==root){
+      const r=n._w, h=n._h;
+      if(r<1||h<1) return;
+      const isContainer=(n.children||[]).length>0;
+      const g=el('g',{class:'cell'+(isContainer?' container':''), 'data-id':n.id});
+      g.appendChild(el('rect',{x:n._x,y:n._y,width:Math.max(0,n._w-0.5),height:Math.max(0,n._h-0.5),
+        fill:isContainer?'none':domainFill(n.domain),
+        'fill-opacity':statusOpacity(n.status),
+        stroke: isContainer? domainFill(n.domain):'#16140f'}));
+      if(n._w>MINLABEL && n._h>14){
+        const big=n._w>120&&n._h>40;
+        const t=el('text',{x:n._x+4,y:n._y+3,class:'label'+(big?' big':''),
+          fill: labelColor(n, isContainer)});
+        t.textContent=clip(n.name, n._w);
+        g.appendChild(t);
+        if(!isContainer && n._h>30){
+          const v=el('text',{x:n._x+4,y:n._y+(big?22:18),class:'val',fill:labelColor(n,false)});
+          v.textContent=n.value;
+          g.appendChild(v);
+        }
+      }
+      g.addEventListener('click',e=>{e.stopPropagation(); if(isContainer){stack.push(n.id); render();}});
+      g.addEventListener('mousemove',e=>showTip(e,n));
+      g.addEventListener('mouseleave',hideTip);
+      svg.appendChild(g);
+    }
+    (n.children||[]).forEach(walk);
+  })(root);
+
+  if(showEdges) drawEdges(root, W, H);
+  drawCrumbs();
+}
+
+function labelColor(n, isContainer){
+  if(isContainer) return domainFill(n.domain)==='#16140f'? '#16140f' : domainFill(n.domain);
+  const f=domainFill(n.domain);
+  return (f==='#16140f'||f==='#1d54b8'||f==='#e23b2e'||f==='#2e8b57')? '#faf8f3' : '#16140f';
+}
+function clip(s, w){ const max=Math.floor(w/6.2); return s.length>max? s.slice(0,Math.max(1,max-1))+'…':s; }
+
+function drawEdges(root, W, H){
+  // only edges whose endpoints are both currently visible cells
+  const vis=new Set(); (function v(n){ if(n!==root) vis.add(n.id); (n.children||[]).forEach(v); })(root);
+  const center=n=>({x:n._x+n._w/2, y:n._y+n._h/2});
+  for(const e of EDGES){
+    if(!vis.has(e.source)||!vis.has(e.target)) continue;
+    const a=center(byId[e.source]), b=center(byId[e.target]);
+    const mx=(a.x+b.x)/2, my=(a.y+b.y)/2 - Math.hypot(b.x-a.x,b.y-a.y)*0.18;
+    const p=el('path',{class:'edge '+e.type, d:`M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`});
+    svg.appendChild(p);
+  }
+}
+
+function drawCrumbs(){
+  const c=document.getElementById('crumbs'); c.innerHTML='';
+  const path=[DATA]; let n=DATA; for(const id of stack){ n=(n.children||[]).find(x=>x.id===id); path.push(n); }
+  path.forEach((node,i)=>{
+    if(i) c.appendChild(document.createTextNode(' / '));
+    if(i<path.length-1){ const a=document.createElement('a'); a.textContent=node.name;
+      a.onclick=()=>{ stack=stack.slice(0,i); render(); }; c.appendChild(a); }
+    else c.appendChild(document.createTextNode(node.name));
+  });
+}
+
+function showTip(e,n){
+  tip.innerHTML=`<b>${n.name}</b><br>${n.domain||'—'} · ${n.status||'—'} · value ${n.value}` +
+    ((n.children||[]).length? ` · ${n.children.length} direct`:'');
+  tip.style.opacity=1;
+  const r=svg.getBoundingClientRect();
+  tip.style.left=(e.clientX-r.left+12)+'px'; tip.style.top=(e.clientY-r.top+12)+'px';
+}
+function hideTip(){ tip.style.opacity=0; }
+
+function el(name,attrs){ const e=document.createElementNS(SVGNS,name); for(const k in attrs) e.setAttribute(k,attrs[k]); return e; }
+function render(){ draw(); }
+
+document.getElementById('edgeToggle').addEventListener('click',function(){ showEdges=!showEdges; this.classList.toggle('on',showEdges); render(); });
+svg.addEventListener('click',()=>{ if(stack.length){ stack.pop(); render(); } }); // background click = up
+window.addEventListener('resize',render);
+
+function buildLegend(){
+  const L=document.getElementById('legend');
+  L.innerHTML=DOMAINS.map(d=>`<span><i style="background:var(--d-${d})"></i>${d}</span>`).join('');
+}
+
+fetch('./tree.json').then(r=>r.json()).then(j=>{
+  DATA=j.nodes; EDGES=j.edges||[]; index(DATA); buildLegend(); render();
+}).catch(err=>{
+  document.body.insertAdjacentHTML('beforeend',
+    `<p style="padding:2rem;color:#e23b2e">Could not load tree.json — run <code>node working/tree.mjs</code> first and serve this dir over http. (${err})</p>`);
+});
+</script>
+</body>
+</html>
