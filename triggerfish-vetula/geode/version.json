@@ -1,0 +1,20 @@
+{
+  "version": "c95e3aec3f",
+  "files": [
+    "loader.js",
+    "geode-worklet.js",
+    "firmwares.js",
+    "wasm/calcite.wasm",
+    "wasm/celestine.wasm",
+    "wasm/galena.wasm",
+    "wasm/halite.wasm",
+    "wasm/magnetite.wasm",
+    "wasm/mica-poly.wasm",
+    "wasm/mica.wasm",
+    "wasm/obsidian-kit.wasm",
+    "wasm/obsidian-parts.wasm",
+    "wasm/obsidian-poly.wasm",
+    "wasm/obsidian.wasm",
+    "wasm/opal.wasm"
+  ]
+}
